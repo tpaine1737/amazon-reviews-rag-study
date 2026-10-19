@@ -1,0 +1,33 @@
+{
+  "construction_version": "docs-v1",
+  "chunking_version": "chunk-v1",
+  "config_sha256": "fc9266a93c5e4cc90f629b1ed13781fcff17285375a83acf2e176db1b92aee86",
+  "corpus_fingerprint": "2a0795d2b6dbd996e2636e01a5dee44e06c14910c630eb9b008b820c756aaddd",
+  "settings": {
+    "body_max_tokens": 320,
+    "overlap_tokens": 40,
+    "identity_prefix_max_tokens": 64,
+    "identity_prefix_label": "Product title: "
+  },
+  "counts": {
+    "documents": 36794,
+    "review_documents": 25000,
+    "metadata_documents": 11794,
+    "chunks": 39585,
+    "review_chunks": 25269,
+    "metadata_chunks": 14316,
+    "reviews_split": 217,
+    "metadata_split": 1687,
+    "identity_prefixes": 24998,
+    "identity_prefixes_truncated": 52
+  },
+  "encoder_tokens_with_special": {
+    "median": 87,
+    "max": 386,
+    "limit": 512
+  },
+  "files": {
+    "data/index/documents.jsonl": "99f1ad11be196c68bad55611be1e7d4356c9a90ee85cac0743a2ae2e9120800d",
+    "data/index/chunks.jsonl": "6e8d584354c22d070bae63d2bbcdd76c3a87ca1120d9c24fd87048aa077eae12"
+  }
+}

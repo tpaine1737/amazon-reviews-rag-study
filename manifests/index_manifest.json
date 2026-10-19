@@ -1,0 +1,63 @@
+{
+  "index_version": "index-v1",
+  "built_at_utc": "2026-10-19T08:28:01+00:00",
+  "config_sha256": "fc9266a93c5e4cc90f629b1ed13781fcff17285375a83acf2e176db1b92aee86",
+  "corpus_fingerprint": "2a0795d2b6dbd996e2636e01a5dee44e06c14910c630eb9b008b820c756aaddd",
+  "chunks_sha256": "6e8d584354c22d070bae63d2bbcdd76c3a87ca1120d9c24fd87048aa077eae12",
+  "embedding": {
+    "model": "BAAI/bge-base-en-v1.5",
+    "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+    "modules": [
+      "Transformer",
+      "Pooling",
+      "Normalize"
+    ],
+    "device": "mps:0",
+    "batch_size": 32,
+    "dtype": "float32",
+    "normalized": true,
+    "dim": 768,
+    "query_instruction": "Represent this sentence for searching relevant passages: ",
+    "seconds": 366.3,
+    "chunks_per_second": 108.1
+  },
+  "vectors_sha256": "4cdab5c729186f57dd64451878420a7cfe067b782fc9ce759a0ae3c5ee9a5a1b",
+  "lancedb": {
+    "version": "0.40.0",
+    "path": "data/index/lancedb",
+    "table": "chunks",
+    "table_version": 1,
+    "rows": 39585,
+    "metric": "cosine",
+    "ann_index": null
+  },
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.14.1",
+    "sentence_transformers": "6.1.0",
+    "platform": "macOS-27.0.1-arm64-arm-64bit"
+  },
+  "checks": {
+    "row_count_matches": true,
+    "schema_matches": true,
+    "probe_results_identical_after_reopen": true,
+    "vectors_finite_and_unit_norm": true
+  },
+  "probe_top3": {
+    "Does this supplement help with sleep?": [
+      "r275952:c00",
+      "r182906:c00",
+      "r099059:c00"
+    ],
+    "Are these leggings true to size?": [
+      "r000012:c00",
+      "r233659:c00",
+      "m-B07W51YFGQ:c00"
+    ],
+    "What is the warranty on this massager?": [
+      "r175440:c00",
+      "r464055:c00",
+      "m-B00BU91XSI:c00"
+    ]
+  }
+}

@@ -168,12 +168,93 @@ reviews exceed 320 tokens and 0.18% exceed 512, so the planned 320-token chunkin
 reviews. With 25,000 reviews + 11,794 metadata documents (~37K documents before chunking) the full
 embedding pass should take about 3–4 minutes on MPS.
 
+## Dense RAG baseline (Stage 3–4)
+
+Input: the GPT 6 Stage 3–4 integrated report
+([stage3-4-integrated-research-report-tr.md](stage3-4-integrated-research-report-tr.md)). All
+parameters live in [`configs/baseline.toml`](../configs/baseline.toml); every run stores the
+resolved config and its SHA-256.
+
+**Conflict re-decided:** the report specified `gemini-3.8-flash` via the Interactions API. The user
+kept `gemini-3.5-flash-lite` via `generateContent` (3.8 Flash allows 20 requests/day on this
+account; the 3.5 Lite path is already smoke-tested and stateless).
+
+**New decisions (user):**
+
+| Area | Decision |
+|---|---|
+| Representation | Separate review and metadata documents. Review embedding text = metadata product title as identity prefix (≤64 BGE tokens incl. label) + labelled review title/text. Star-template titles ("Five Stars", 13.1% of reviews) are kept as written. |
+| Output contract | The report's four-field JSON (`answer`, `answer_status` answered/partial/abstained, `citations`, `limitation`), response-local labels S1…Sn mapped to source IDs, prompts RAG-P1 and NR-P1 verbatim, ≤180 words; a local validator flags contract problems and never repairs. |
+| Token counting | Local estimate (BGE tokens × 1.2) against the 3,000-token evidence budget; Gemini `countTokens` only if the estimate exceeds it; each response's real prompt-token count is recorded for reconciliation. |
+
+**Adopted from the report without change** (consistent with earlier decisions): pinned BGE (CLS,
+fp32, normalised), LanceDB exact cosine without ANN, 10 recorded candidates and 5 packed chunks,
+order by (cosine distance, chunk_id) with over-fetch for boundary ties, no reranker / MMR / query
+rewrite / filters / quotas / full metadata attachment, whole-group packing dropped from the bottom
+with no backfill, rating/date/verified shown to the model but not embedded, `user_id` never shown,
+RAG called even with empty evidence, one transient retry per request (global reserve 20),
+completed answers never regenerated for quality, requests cached by content fingerprint.
+
+### Documents and chunks (docs-v1 / chunk-v1)
+
+[`manifests/documents_manifest.json`](../manifests/documents_manifest.json):
+
+| | Value |
+|---|---:|
+| Documents (reviews / metadata) | 36,794 (25,000 / 11,794) |
+| Chunks (reviews / metadata) | 39,585 (25,269 / 14,316) |
+| Documents split into several chunks (reviews / metadata) | 217 / 1,687 |
+| Review chunks with identity prefix / prefixes truncated | 24,998 / 52 |
+| Encoder tokens incl. special tokens (median / max / limit) | 87 / 386 / 512 |
+
+Metadata bodies render title, features, description, details (sorted keys) and listing snapshot
+values (price at crawl, listing average rating with rating count) as labelled lines; lines are packed
+whole into ≤320-token chunks and only a single over-long line is windowed. Chunk text is cut from
+the source string by tokenizer offsets, so casing and punctuation are preserved.
+
+### Index (index-v1)
+
+[`manifests/index_manifest.json`](../manifests/index_manifest.json): 39,585 rows embedded with the
+pinned BGE (modules Transformer → Pooling → Normalize) on MPS, batch 32, float32, in 366 s
+(108 chunks/s; metadata chunks are longer than the pilot's reviews). LanceDB 0.40.0 table version 1,
+cosine, no ANN index; vectors SHA-256 `4cdab5c7…`. Acceptance checks pass: row count, schema,
+finite unit-norm vectors, identical probe results after closing and reopening the table.
+
+### Retrieval, packing and generation (pack-v1, RAG-P1 / NR-P1)
+
+- `rag_assessment.retrieval`: exact search over the whole index, 50 rows over-fetched and sorted by
+  (distance, chunk_id) with automatic widening if the 10th-place distance ties the last row read;
+  top 10 recorded, top 5 packed. Labels S1…Sn per canonical source in order of first appearance;
+  a review group adds its product's title as a separate `identity_prefix` metadata segment the
+  first time that product appears; a metadata hit that repeats an already shown title shows only
+  its new lines. The packet stores candidates, omissions with reasons, segments, the citation map
+  (label → source, chunks, spans, origin), the exact context text and its SHA-256, and token counts.
+- `rag_assessment.generation`: RAG-P1 / NR-P1 verbatim, shared JSON schema (with the
+  `answer_status` enum), `thinking_level=LOW`, 2,048-token output cap, 90 s timeout, no sampling
+  parameters, no tools or history. Validator flags: malformed JSON, missing/extra fields, unknown
+  label, citation list ≠ inline order, no inline citation in a non-abstention, NR citation, over
+  180 words. Every HTTP attempt goes to [`runs/api_ledger.jsonl`](../runs/api_ledger.jsonl);
+  completed requests are cached by request fingerprint (cache not committed; run records are).
+
+### Technical acceptance check (`runs/technical-20261019T082834Z`)
+
+Three technical probes, not evaluation questions; 6 generation calls, all completed.
+
+| Probe | Top-5 types | B (RAG-P1) | NR (NR-P1) |
+|---|---|---|---|
+| T1 leggings fit/comfort | 1 metadata + 4 reviews | answered, cites S2/S5, valid | answered with unsupported generalisations ("reviewers generally report…") |
+| T2 boiling point of mercury (out of scope) | 5 unrelated metadata | abstained, valid | answered (629.88 K) |
+| T3 HoMedics Jet Spa warranty | 2 metadata + 3 reviews | correct "2-year warranty" but no inline [S1] → flags `no_inline_citation`, `citation_list_mismatch` | abstained |
+
+Token reconciliation with 4 `countTokens` calls: RAG-P1 system prompt 646 Gemini tokens; evidence
+blocks are 1.06–1.19 Gemini tokens per BGE token, so the 1.2 factor is a conservative estimate
+(T2, with many numbers and symbols, comes closest). Real prompt usage matches the parts
+(T1: 646 + 777 + question/wrapper ≈ 1,453). No thought tokens were reported at `LOW`.
+
 ## Not decided yet
 
-- Document builder details (identity header, metadata field rendering, chunk overlap) — the Stage 1
-  report's starting values (320-token body, ≤64-token identity header, 40-token overlap) are the
-  default; template titles such as "Five Stars" may be worth handling there.
-- Who annotates answers and claims (human, assisted, or saved LLM-judge verdicts).
+- Who annotates answers and claims (human, assisted, or saved LLM-judge verdicts); the report
+  assumes human annotation and zero model judges.
 - Whether the question split is product-disjoint (optional per the Stage 2 report).
 - How much source evidence the assessment ZIP carries: the dataset has no explicit redistribution
   licence, so the plan is checksum-verified rebuild + the evidence passages used in saved outputs.
@@ -184,6 +265,8 @@ embedding pass should take about 3–4 minutes on MPS.
   GPT 6 at the user's request ([stage 1](stage1-research-report-tr.md),
   [stage 2](stage2-data-research-report-tr.md)).
 - The 50+20 language audit labels were assigned by Claude, not by an independent human annotator.
+- The Stage 3–4 integrated research report (including the RAG-P1 / NR-P1 prompt templates used
+  verbatim) was generated with GPT 6 ([stage 3–4](stage3-4-integrated-research-report-tr.md)).
 - The task breakdown was reviewed with Codex.
 - Verification of the report, the data profiling, and the code in this repository were produced
   with Claude Code (Claude Opus 5.5); every decision above was confirmed by the user.

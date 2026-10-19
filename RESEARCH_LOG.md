@@ -81,4 +81,40 @@ language audit. Exact-byte dedup finds 5,130 duplicates vs 5,131 with the Stage 
 records masked. Audit: 48/50 English reviews, 6/50 star-template titles, thin metadata for most
 products, `categories` empty everywhere. Embedding pilot re-run on corpus-v1: MPS ~200 texts/s.
 
+## 2026-10-19 — Stage 3–4: representation, retrieval and generation baseline
+
+**Input:** Stage 3–4 integrated report (GPT 6,
+[docs/stage3-4-integrated-research-report-tr.md](docs/stage3-4-integrated-research-report-tr.md)),
+written before the corpus existed. Measured first on corpus-v1: star-template review titles 13.1%,
+identity prefix median 28 BGE tokens (52 over 64), 13.6% of metadata documents over 320 tokens,
+~39K chunks expected, five packed chunks ≤ ~2.1K tokens so the 3,000-token evidence cap is not
+expected to bind.
+
+**Conflict re-decided:** report generator `gemini-3.8-flash` + Interactions vs ours; user kept
+`gemini-3.5-flash-lite` + `generateContent` (20 RPD on 3.8 Flash).
+
+**New decisions (user):** title identity prefix in review embeddings with template titles kept;
+the report's four-field output contract with S-labels and RAG-P1/NR-P1 prompts verbatim; local
+token estimate with `countTokens` only above budget and usage reconciliation.
+
+**Primary sources consulted via the report and used for design choices:** Lost in the Middle
+(context length/position → fixed k=5 and recorded order), ALCE and AIS (citation correctness vs
+answer correctness → label validity checked locally, support left to annotation), Sufficient
+Context and Selective QA (abstention measured with coverage, no score threshold), Dense X Retrieval
+and the NAACL 2025 semantic-chunking study (simple token windows instead of semantic chunking).
+
+**Built:** docs-v1/chunk-v1 (36,794 documents, 39,585 chunks), index-v1 (BGE on MPS, 366 s,
+LanceDB exact cosine, reopen checks pass), pack-v1 retrieval/packing, RAG-P1/NR-P1 generation with
+validator, ledger and cache.
+
+**Technical acceptance check** (`runs/technical-20261019T082834Z`, 3 technical probes, not
+evaluation questions): 6/6 calls completed. RAG abstained on the out-of-scope probe while NR
+answered from model knowledge; on the answerable probe NR produced unsupported generalisations; one
+RAG answer was correct but omitted its inline citation and was flagged by the validator. Token
+calibration with 4 `countTokens` calls: 1.06–1.19 Gemini tokens per BGE token in evidence, so the
+1.2 estimate factor is kept.
+
+**API calls so far:** Gemini generation 11 (5 smoke + 6 technical), Gemini countTokens 4,
+OpenCode 1. All calls from the technical check onward are in `runs/api_ledger.jsonl`.
+
 No evaluation questions, baseline runs, hypotheses or predictions yet.

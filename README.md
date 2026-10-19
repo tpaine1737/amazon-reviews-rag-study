@@ -12,7 +12,7 @@ Stage 1 is in progress:
 - [x] Raw data downloaded and hashed; corpus-v1 frozen with review-level hash sampling (25,000 reviews, 11,794 products, 100% metadata match). Policy: [docs/data_policy.md](docs/data_policy.md).
 - [x] Embedding and LanceDB pilot run on the development machine.
 - [x] Gemini free-tier smoke test passed (gemini-3.5-flash-lite).
-- [ ] Document builder and full index.
+- [x] Dense RAG baseline: documents/chunks (docs-v1), BGE + LanceDB exact index, retrieval and evidence packets (pack-v1), RAG-P1 / NR-P1 generation with validation and run records. Settings: [configs/baseline.toml](configs/baseline.toml).
 - [ ] Evaluation set, baselines, experiments, report.
 
 Decisions and their chronology are in [RESEARCH_LOG.md](RESEARCH_LOG.md).
@@ -37,6 +37,16 @@ uv run python -m rag_assessment.corpus      # writes data/corpus/*.jsonl + manif
 
 The build is deterministic: the `corpus_fingerprint` in `manifests/corpus_manifest.json` and every file
 digest listed there must match after a rebuild. The rules are in [docs/data_policy.md](docs/data_policy.md).
+
+## Building the baseline index
+
+```bash
+uv run python -m rag_assessment.documents   # data/index/{documents,chunks}.jsonl + manifests/documents_manifest.json
+uv run python -m rag_assessment.index       # BGE embeddings + LanceDB table + manifests/index_manifest.json
+uv run python scripts/technical_check.py    # 6 live Gemini calls on 3 technical probes, output under runs/
+```
+
+All API attempts are appended to `runs/api_ledger.jsonl`.
 
 Optional diagnostics:
 

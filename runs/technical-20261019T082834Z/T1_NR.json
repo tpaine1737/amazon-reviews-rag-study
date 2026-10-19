@@ -1,0 +1,142 @@
+{
+ "run_id": "technical-20261019T082834Z",
+ "query_id": "T1",
+ "condition": "NR",
+ "purpose": "technical_check",
+ "question": "What do reviewers say about the fit and comfort of fleece-lined leggings?",
+ "prompt_version": "NR-P1",
+ "system_sha256": "782a95dc9c613032566d5600001541c4d7089c64df890cb5b3f430a74b310511",
+ "user_text": "QUESTION\nWhat do reviewers say about the fit and comfort of fleece-lined leggings?\nEND QUESTION",
+ "request_fingerprint": "43be7d65abf7eacceac124d0125a13a1d5b10f0c0d269f9a4534c52ae56c7307",
+ "config_sha256": "fc9266a93c5e4cc90f629b1ed13781fcff17285375a83acf2e176db1b92aee86",
+ "provider": "gemini-developer-api",
+ "endpoint": "generateContent",
+ "requested_model": "gemini-3.5-flash-lite",
+ "decoding": {
+  "thinking_level": "LOW",
+  "max_output_tokens": 2048,
+  "sampling_params": "not sent",
+  "seed": "not sent",
+  "tools": "none",
+  "history": "none"
+ },
+ "response_schema": {
+  "type": "object",
+  "properties": {
+   "answer": {
+    "type": "string"
+   },
+   "answer_status": {
+    "type": "string",
+    "enum": [
+     "answered",
+     "partial",
+     "abstained"
+    ]
+   },
+   "citations": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "limitation": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "answer",
+   "answer_status",
+   "citations",
+   "limitation"
+  ]
+ },
+ "packet_context_sha256": null,
+ "attempts": [
+  {
+   "attempt": 0,
+   "started_at": "2026-10-19T08:28:36+00:00",
+   "retry": false,
+   "latency_s": 1.27,
+   "transport_status": "ok",
+   "finish_reason": "STOP",
+   "block_reason": null,
+   "returned_model": "gemini-3.5-flash-lite",
+   "usage": {
+    "prompt": 488,
+    "output": 125,
+    "thoughts": null,
+    "total": 613
+   },
+   "raw_response": {
+    "sdk_http_response": {
+     "headers": {
+      "x-gemini-service-tier": "standard",
+      "content-type": "application/json; charset=UTF-8",
+      "vary": "Origin, X-Origin, Referer",
+      "content-encoding": "gzip",
+      "date": "Mon, 19 Oct 2026 08:28:37 GMT",
+      "server": "scaffolding on HTTPServer2",
+      "x-xss-protection": "0",
+      "x-frame-options": "SAMEORIGIN",
+      "x-content-type-options": "nosniff",
+      "server-timing": "gfet4t7; dur=1218",
+      "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+      "transfer-encoding": "chunked"
+     }
+    },
+    "candidates": [
+     {
+      "content": {
+       "parts": [
+        {
+         "text": "{\n  \"answer\": \"Reviewers generally report that fleece-lined leggings offer exceptional warmth and comfort during colder months. Many customers note that the soft inner lining provides a cozy feel, while the outer fabric maintains stretch and flexibility. However, opinions on fit can vary widely by brand and specific product, with some users noting issues with sizing consistency, waistbands rolling down, or compression levels.\",\n  \"answer_status\": \"answered\",\n  \"citations\": [],\n  \"limitation\": \"Fit and comfort feedback varies significantly across the wide range of different brands and specific products available on the market.\"\n}",
+         "thought_signature": "EmAKXgFpFH0TZboCck2DBOuFPOnxGSnC-m0s-GYBfTjC19QtcwSdFLwrVGlPnUzhAF5-mJeg3zZVPN-KE8UnoY55kLcRJ6bH_naUSkbxI7c_THTIo--afpUaenaRDT5bgbE="
+        }
+       ],
+       "role": "model"
+      },
+      "finish_reason": "STOP",
+      "index": 0
+     }
+    ],
+    "model_version": "gemini-3.5-flash-lite",
+    "response_id": "tNTVarvuKe3yvdIP2Lq3wQI",
+    "usage_metadata": {
+     "candidates_token_count": 125,
+     "prompt_token_count": 488,
+     "prompt_tokens_details": [
+      {
+       "modality": "TEXT",
+       "token_count": 488
+      }
+     ],
+     "total_token_count": 613
+    },
+    "automatic_function_calling_history": [],
+    "parsed": {
+     "answer": "Reviewers generally report that fleece-lined leggings offer exceptional warmth and comfort during colder months. Many customers note that the soft inner lining provides a cozy feel, while the outer fabric maintains stretch and flexibility. However, opinions on fit can vary widely by brand and specific product, with some users noting issues with sizing consistency, waistbands rolling down, or compression levels.",
+     "answer_status": "answered",
+     "citations": [],
+     "limitation": "Fit and comfort feedback varies significantly across the wide range of different brands and specific products available on the market."
+    }
+   }
+  }
+ ],
+ "selected_attempt": 0,
+ "provider_status": "completed",
+ "response_text": "{\n  \"answer\": \"Reviewers generally report that fleece-lined leggings offer exceptional warmth and comfort during colder months. Many customers note that the soft inner lining provides a cozy feel, while the outer fabric maintains stretch and flexibility. However, opinions on fit can vary widely by brand and specific product, with some users noting issues with sizing consistency, waistbands rolling down, or compression levels.\",\n  \"answer_status\": \"answered\",\n  \"citations\": [],\n  \"limitation\": \"Fit and comfort feedback varies significantly across the wide range of different brands and specific products available on the market.\"\n}",
+ "validation": {
+  "validation_status": "valid",
+  "flags": [],
+  "parsed": {
+   "answer": "Reviewers generally report that fleece-lined leggings offer exceptional warmth and comfort during colder months. Many customers note that the soft inner lining provides a cozy feel, while the outer fabric maintains stretch and flexibility. However, opinions on fit can vary widely by brand and specific product, with some users noting issues with sizing consistency, waistbands rolling down, or compression levels.",
+   "answer_status": "answered",
+   "citations": [],
+   "limitation": "Fit and comfort feedback varies significantly across the wide range of different brands and specific products available on the market."
+  },
+  "inline_labels": [],
+  "word_count": 80
+ },
+ "cache_hit": false
+}

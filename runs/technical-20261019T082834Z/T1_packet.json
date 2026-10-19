@@ -1,0 +1,352 @@
+{
+ "packet_version": "pack-v1",
+ "question": "What do reviewers say about the fit and comfort of fleece-lined leggings?",
+ "encoder_query": "Represent this sentence for searching relevant passages: What do reviewers say about the fit and comfort of fleece-lined leggings?",
+ "config_sha256": "fc9266a93c5e4cc90f629b1ed13781fcff17285375a83acf2e176db1b92aee86",
+ "corpus_fingerprint": "2a0795d2b6dbd996e2636e01a5dee44e06c14910c630eb9b008b820c756aaddd",
+ "index": {
+  "vectors_sha256": "4cdab5c729186f57dd64451878420a7cfe067b782fc9ce759a0ae3c5ee9a5a1b",
+  "table_version": 1
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "chunk_id": "m-B07W51YFGQ:c00",
+   "source_id": "m-B07W51YFGQ",
+   "source_type": "metadata",
+   "parent_asin": "B07W51YFGQ",
+   "cosine_distance": 0.3175075054168701
+  },
+  {
+   "rank": 2,
+   "chunk_id": "r000012:c00",
+   "source_id": "r000012",
+   "source_type": "review",
+   "parent_asin": "B07W51YFGQ",
+   "cosine_distance": 0.342953622341156
+  },
+  {
+   "rank": 3,
+   "chunk_id": "r348371:c00",
+   "source_id": "r348371",
+   "source_type": "review",
+   "parent_asin": "B07L4P377J",
+   "cosine_distance": 0.3471742272377014
+  },
+  {
+   "rank": 4,
+   "chunk_id": "r233659:c00",
+   "source_id": "r233659",
+   "source_type": "review",
+   "parent_asin": "B00ATIBE0S",
+   "cosine_distance": 0.38780730962753296
+  },
+  {
+   "rank": 5,
+   "chunk_id": "r135769:c00",
+   "source_id": "r135769",
+   "source_type": "review",
+   "parent_asin": "B08L692XDY",
+   "cosine_distance": 0.39089250564575195
+  },
+  {
+   "rank": 6,
+   "chunk_id": "r274483:c00",
+   "source_id": "r274483",
+   "source_type": "review",
+   "parent_asin": "B07ZQ21DVY",
+   "cosine_distance": 0.3914834260940552
+  },
+  {
+   "rank": 7,
+   "chunk_id": "r049509:c00",
+   "source_id": "r049509",
+   "source_type": "review",
+   "parent_asin": "B0BM4X61KG",
+   "cosine_distance": 0.39832770824432373
+  },
+  {
+   "rank": 8,
+   "chunk_id": "r243696:c00",
+   "source_id": "r243696",
+   "source_type": "review",
+   "parent_asin": "B01MG2GZM5",
+   "cosine_distance": 0.40123212337493896
+  },
+  {
+   "rank": 9,
+   "chunk_id": "r404883:c00",
+   "source_id": "r404883",
+   "source_type": "review",
+   "parent_asin": "B08L6875RR",
+   "cosine_distance": 0.40232765674591064
+  },
+  {
+   "rank": 10,
+   "chunk_id": "r248692:c00",
+   "source_id": "r248692",
+   "source_type": "review",
+   "parent_asin": "B08LDPQGYM",
+   "cosine_distance": 0.4038395881652832
+  }
+ ],
+ "search": {
+  "rows_read": 50,
+  "final_limit": 50,
+  "metric": "cosine",
+  "exact": true
+ },
+ "selected_chunk_ids": [
+  "m-B07W51YFGQ:c00",
+  "r000012:c00",
+  "r348371:c00",
+  "r233659:c00",
+  "r135769:c00"
+ ],
+ "omitted": [
+  {
+   "chunk_id": "r274483:c00",
+   "rank": 6,
+   "reason": "outside_final_k"
+  },
+  {
+   "chunk_id": "r049509:c00",
+   "rank": 7,
+   "reason": "outside_final_k"
+  },
+  {
+   "chunk_id": "r243696:c00",
+   "rank": 8,
+   "reason": "outside_final_k"
+  },
+  {
+   "chunk_id": "r404883:c00",
+   "rank": 9,
+   "reason": "outside_final_k"
+  },
+  {
+   "chunk_id": "r248692:c00",
+   "rank": 10,
+   "reason": "outside_final_k"
+  }
+ ],
+ "segments": [
+  {
+   "label": "S1",
+   "source_id": "m-B07W51YFGQ",
+   "source_type": "metadata",
+   "origin": "dense_hit",
+   "chunk_id": "m-B07W51YFGQ:c00",
+   "text": "[S1] Product listing metadata (parent_asin B07W51YFGQ)\nProduct title: Women's Fleece Lined Leggings High Waist Soft Full Length Leggings Pants Black\nFeature: 92% Polyester\nDetail - Date First Available: May 15, 2020\nListing average rating at crawl time: 3.1 from 28 ratings"
+  },
+  {
+   "label": "S2",
+   "source_id": "r000012",
+   "source_type": "review",
+   "origin": "dense_hit",
+   "chunk_id": "r000012:c00",
+   "text": "[S2] Customer review (product parent_asin B07W51YFGQ; this review's rating: 4/5; review date: 2019-09-20; verified purchase: no)\nReview title: Beware of the sizing on these\nReview text: For positives, these are really nice, soft leggings. Super stretchy, high waisted and a deep rich black color. For negatives, they are too small for me. I am 5'7\" and weigh about 150 lbs and they do not fit comfortably (definitely too tight). I will be washing them and giving them to my daughter in law who is much thinner. I really liked these, just too bad they aren't a tad more stretchier."
+  },
+  {
+   "label": "S3",
+   "source_id": "r348371",
+   "source_type": "review",
+   "origin": "dense_hit",
+   "chunk_id": "r348371:c00",
+   "text": "[S3] Customer review (product parent_asin B07L4P377J; this review's rating: 5/5; review date: 2019-12-31; verified purchase: yes)\nReview title: Warm and soft\nReview text: I love these, they are soft and warm. Work well in my LL Bean boots"
+  },
+  {
+   "label": "S4",
+   "source_id": "m-B07L4P377J",
+   "source_type": "metadata",
+   "origin": "identity_prefix",
+   "chunk_id": "r348371:c00",
+   "text": "[S4] Product listing metadata (parent_asin B07L4P377J): product title only\nProduct title: APELPES Cut-to-fit Wool Insoles, Cozy & Fluffy Premium Sheepskin Insoles Fleece Inserts for Men&Women(Three Colours) – 2 Pairs (Women's 5-10 B(M) US, Gray)"
+  },
+  {
+   "label": "S5",
+   "source_id": "r233659",
+   "source_type": "review",
+   "origin": "dense_hit",
+   "chunk_id": "r233659:c00",
+   "text": "[S5] Customer review (product parent_asin B00ATIBE0S; this review's rating: 4/5; review date: 2014-11-24; verified purchase: yes)\nReview title: Perfect for small or younger lady\nReview text: One size fits small legged women. Is what it should say haha. Looks comfy and warm. Fiancé didn't agree about the size of it though."
+  },
+  {
+   "label": "S6",
+   "source_id": "m-B00ATIBE0S",
+   "source_type": "metadata",
+   "origin": "identity_prefix",
+   "chunk_id": "r233659:c00",
+   "text": "[S6] Product listing metadata (parent_asin B00ATIBE0S): product title only\nProduct title: BestDealUSA Diamond Mesh Knitted Tights Women Stretchy Pants Winter Warm Knitted Leggings"
+  },
+  {
+   "label": "S7",
+   "source_id": "r135769",
+   "source_type": "review",
+   "origin": "dense_hit",
+   "chunk_id": "r135769:c00",
+   "text": "[S7] Customer review (product parent_asin B08L692XDY; this review's rating: 5/5; review date: 2021-09-29; verified purchase: yes)\nReview title: Perfect pick!\nReview text: It took forever to find the right ones and these are those! After reading reviews, no matter the brand, I did comb them out once a week to keep the sheerling from flattening in weird spots because that apparently happens no matter what. I bought a nice expensive pair of Duckfeet boots a size bigger to fit my thick socks and after the inner sheerling flattened I still needed these and they kept my feet so warm and helped with breaking the boots in. Good buy!"
+  },
+  {
+   "label": "S8",
+   "source_id": "m-B08L692XDY",
+   "source_type": "metadata",
+   "origin": "identity_prefix",
+   "chunk_id": "r135769:c00",
+   "text": "[S8] Product listing metadata (parent_asin B08L692XDY): product title only\nProduct title: Ailaka Women’s Premium Thick Sheepskin Insoles/Inserts, Warm Fluffy Fleece Wool Replacement Insoles for Shoes Boots Slippers"
+  }
+ ],
+ "citation_map": {
+  "S1": {
+   "segments": [
+    {
+     "chunk_id": "m-B07W51YFGQ:c00",
+     "origin": "dense_hit",
+     "field_paths": [
+      "title",
+      "features[0]",
+      "details.Date First Available",
+      "average_rating"
+     ],
+     "body_span": [
+      0,
+      218
+     ]
+    }
+   ],
+   "source_id": "m-B07W51YFGQ",
+   "source_type": "metadata",
+   "parent_asin": "B07W51YFGQ"
+  },
+  "S2": {
+   "segments": [
+    {
+     "chunk_id": "r000012:c00",
+     "origin": "dense_hit",
+     "field_paths": [
+      "title",
+      "text"
+     ],
+     "body_span": [
+      0,
+      451
+     ]
+    }
+   ],
+   "source_id": "r000012",
+   "source_type": "review",
+   "parent_asin": "B07W51YFGQ"
+  },
+  "S3": {
+   "segments": [
+    {
+     "chunk_id": "r348371:c00",
+     "origin": "dense_hit",
+     "field_paths": [
+      "title",
+      "text"
+     ],
+     "body_span": [
+      0,
+      108
+     ]
+    }
+   ],
+   "source_id": "r348371",
+   "source_type": "review",
+   "parent_asin": "B07L4P377J"
+  },
+  "S4": {
+   "segments": [
+    {
+     "chunk_id": "r348371:c00",
+     "origin": "identity_prefix",
+     "field_paths": [
+      "title"
+     ],
+     "truncated": false
+    }
+   ],
+   "source_id": "m-B07L4P377J",
+   "source_type": "metadata",
+   "parent_asin": "B07L4P377J"
+  },
+  "S5": {
+   "segments": [
+    {
+     "chunk_id": "r233659:c00",
+     "origin": "dense_hit",
+     "field_paths": [
+      "title",
+      "text"
+     ],
+     "body_span": [
+      0,
+      193
+     ]
+    }
+   ],
+   "source_id": "r233659",
+   "source_type": "review",
+   "parent_asin": "B00ATIBE0S"
+  },
+  "S6": {
+   "segments": [
+    {
+     "chunk_id": "r233659:c00",
+     "origin": "identity_prefix",
+     "field_paths": [
+      "title"
+     ],
+     "truncated": false
+    }
+   ],
+   "source_id": "m-B00ATIBE0S",
+   "source_type": "metadata",
+   "parent_asin": "B00ATIBE0S"
+  },
+  "S7": {
+   "segments": [
+    {
+     "chunk_id": "r135769:c00",
+     "origin": "dense_hit",
+     "field_paths": [
+      "title",
+      "text"
+     ],
+     "body_span": [
+      0,
+      502
+     ]
+    }
+   ],
+   "source_id": "r135769",
+   "source_type": "review",
+   "parent_asin": "B08L692XDY"
+  },
+  "S8": {
+   "segments": [
+    {
+     "chunk_id": "r135769:c00",
+     "origin": "identity_prefix",
+     "field_paths": [
+      "title"
+     ],
+     "truncated": false
+    }
+   ],
+   "source_id": "m-B08L692XDY",
+   "source_type": "metadata",
+   "parent_asin": "B08L692XDY"
+  }
+ },
+ "context_text": "[S1] Product listing metadata (parent_asin B07W51YFGQ)\nProduct title: Women's Fleece Lined Leggings High Waist Soft Full Length Leggings Pants Black\nFeature: 92% Polyester\nDetail - Date First Available: May 15, 2020\nListing average rating at crawl time: 3.1 from 28 ratings\n\n[S2] Customer review (product parent_asin B07W51YFGQ; this review's rating: 4/5; review date: 2019-09-20; verified purchase: no)\nReview title: Beware of the sizing on these\nReview text: For positives, these are really nice, soft leggings. Super stretchy, high waisted and a deep rich black color. For negatives, they are too small for me. I am 5'7\" and weigh about 150 lbs and they do not fit comfortably (definitely too tight). I will be washing them and giving them to my daughter in law who is much thinner. I really liked these, just too bad they aren't a tad more stretchier.\n\n[S3] Customer review (product parent_asin B07L4P377J; this review's rating: 5/5; review date: 2019-12-31; verified purchase: yes)\nReview title: Warm and soft\nReview text: I love these, they are soft and warm. Work well in my LL Bean boots\n\n[S4] Product listing metadata (parent_asin B07L4P377J): product title only\nProduct title: APELPES Cut-to-fit Wool Insoles, Cozy & Fluffy Premium Sheepskin Insoles Fleece Inserts for Men&Women(Three Colours) – 2 Pairs (Women's 5-10 B(M) US, Gray)\n\n[S5] Customer review (product parent_asin B00ATIBE0S; this review's rating: 4/5; review date: 2014-11-24; verified purchase: yes)\nReview title: Perfect for small or younger lady\nReview text: One size fits small legged women. Is what it should say haha. Looks comfy and warm. Fiancé didn't agree about the size of it though.\n\n[S6] Product listing metadata (parent_asin B00ATIBE0S): product title only\nProduct title: BestDealUSA Diamond Mesh Knitted Tights Women Stretchy Pants Winter Warm Knitted Leggings\n\n[S7] Customer review (product parent_asin B08L692XDY; this review's rating: 5/5; review date: 2021-09-29; verified purchase: yes)\nReview title: Perfect pick!\nReview text: It took forever to find the right ones and these are those! After reading reviews, no matter the brand, I did comb them out once a week to keep the sheerling from flattening in weird spots because that apparently happens no matter what. I bought a nice expensive pair of Duckfeet boots a size bigger to fit my thick socks and after the inner sheerling flattened I still needed these and they kept my feet so warm and helped with breaking the boots in. Good buy!\n\n[S8] Product listing metadata (parent_asin B08L692XDY): product title only\nProduct title: Ailaka Women’s Premium Thick Sheepskin Insoles/Inserts, Warm Fluffy Fleece Wool Replacement Insoles for Shoes Boots Slippers",
+ "context_sha256": "f92714d3b6be768c5cb9b1c99e1bcc0519b324fc8d014febcbc6830813a691d8",
+ "token_count": {
+  "bge_tokens": 726,
+  "estimate": 872,
+  "exact": null,
+  "method": "local_estimate",
+  "budget": 3000
+ }
+}

@@ -46,3 +46,6 @@ meta_Health_and_Personal_Care*
 .vscode/
 .idea/
 .DS_Store
+
+# Generation cache (duplicates the committed run records)
+runs/cache/

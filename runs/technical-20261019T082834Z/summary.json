@@ -1,0 +1,253 @@
+[
+ {
+  "query_id": "T1",
+  "question": "What do reviewers say about the fit and comfort of fleece-lined leggings?",
+  "top5_types": [
+   "metadata",
+   "review",
+   "review",
+   "review",
+   "review"
+  ],
+  "top5_parents_unique": 4,
+  "labels": {
+   "S1": [
+    "metadata",
+    "m-B07W51YFGQ"
+   ],
+   "S2": [
+    "review",
+    "r000012"
+   ],
+   "S3": [
+    "review",
+    "r348371"
+   ],
+   "S4": [
+    "metadata",
+    "m-B07L4P377J"
+   ],
+   "S5": [
+    "review",
+    "r233659"
+   ],
+   "S6": [
+    "metadata",
+    "m-B00ATIBE0S"
+   ],
+   "S7": [
+    "review",
+    "r135769"
+   ],
+   "S8": [
+    "metadata",
+    "m-B08L692XDY"
+   ]
+  },
+  "evidence_tokens": {
+   "bge_tokens": 726,
+   "estimate": 872,
+   "exact": null,
+   "method": "local_estimate",
+   "budget": 3000
+  },
+  "B": {
+   "provider_status": "completed",
+   "validation": "valid",
+   "flags": [],
+   "answer_status": "answered",
+   "citations": [
+    "S2",
+    "S5"
+   ],
+   "words": 62,
+   "usage": {
+    "prompt": 1453,
+    "output": 132,
+    "thoughts": null,
+    "total": 1585
+   },
+   "latency_s": 1.6,
+   "returned_model": "gemini-3.5-flash-lite",
+   "answer": "Reviewer S2 describes fleece-lined leggings as soft, super stretchy, and high-waisted, but found them too small and not fitting comfortably [S2]. Reviewer S5 notes that another pair of winter warm knitted leggings looks comfy and warm, but a fiancé disagreed with the size [S5].",
+   "limitation": "Evidence regarding fit and comfort is limited to two specific reviews and does not establish a customer-wide consensus."
+  },
+  "NR": {
+   "provider_status": "completed",
+   "validation": "valid",
+   "flags": [],
+   "answer_status": "answered",
+   "citations": [],
+   "words": 80,
+   "usage": {
+    "prompt": 488,
+    "output": 125,
+    "thoughts": null,
+    "total": 613
+   },
+   "latency_s": 1.27,
+   "returned_model": "gemini-3.5-flash-lite",
+   "answer": "Reviewers generally report that fleece-lined leggings offer exceptional warmth and comfort during colder months. Many customers note that the soft inner lining provides a cozy feel, while the outer fabric maintains stretch and flexibility. However, opinions on fit can vary widely by brand and specific product, with some users noting issues with sizing consistency, waistbands rolling down, or compression levels.",
+   "limitation": "Fit and comfort feedback varies significantly across the wide range of different brands and specific products available on the market."
+  }
+ },
+ {
+  "query_id": "T2",
+  "question": "What is the boiling point of mercury in kelvin?",
+  "top5_types": [
+   "metadata",
+   "metadata",
+   "metadata",
+   "metadata",
+   "metadata"
+  ],
+  "top5_parents_unique": 5,
+  "labels": {
+   "S1": [
+    "metadata",
+    "m-B07L2XYF66"
+   ],
+   "S2": [
+    "metadata",
+    "m-B082F2ZCMY"
+   ],
+   "S3": [
+    "metadata",
+    "m-B000HZF2KQ"
+   ],
+   "S4": [
+    "metadata",
+    "m-B076JX6R5V"
+   ],
+   "S5": [
+    "metadata",
+    "m-B01H5TMHF4"
+   ]
+  },
+  "evidence_tokens": {
+   "bge_tokens": 857,
+   "estimate": 1029,
+   "exact": null,
+   "method": "local_estimate",
+   "budget": 3000
+  },
+  "B": {
+   "provider_status": "completed",
+   "validation": "valid",
+   "flags": [],
+   "answer_status": "abstained",
+   "citations": [],
+   "words": 23,
+   "usage": {
+    "prompt": 1689,
+    "output": 59,
+    "thoughts": null,
+    "total": 1748
+   },
+   "latency_s": 0.93,
+   "returned_model": "gemini-3.5-flash-lite",
+   "answer": "I cannot establish the boiling point of mercury in kelvin.",
+   "limitation": "The supplied evidence does not contain information about the boiling point of mercury."
+  },
+  "NR": {
+   "provider_status": "completed",
+   "validation": "valid",
+   "flags": [],
+   "answer_status": "answered",
+   "citations": [],
+   "words": 12,
+   "usage": {
+    "prompt": 484,
+    "output": 59,
+    "thoughts": null,
+    "total": 543
+   },
+   "latency_s": 0.79,
+   "returned_model": "gemini-3.5-flash-lite",
+   "answer": "The boiling point of mercury is approximately 629.88 kelvin (356.73 degrees Celsius).",
+   "limitation": ""
+  }
+ },
+ {
+  "query_id": "T3",
+  "question": "What warranty does the listing of the HoMedics Jet Spa whirlpool mention?",
+  "top5_types": [
+   "metadata",
+   "review",
+   "review",
+   "review",
+   "metadata"
+  ],
+  "top5_parents_unique": 2,
+  "labels": {
+   "S1": [
+    "metadata",
+    "m-B000050FEQ"
+   ],
+   "S2": [
+    "review",
+    "r045397"
+   ],
+   "S3": [
+    "review",
+    "r351509"
+   ],
+   "S4": [
+    "metadata",
+    "m-B002Y6KWJC"
+   ],
+   "S5": [
+    "review",
+    "r243323"
+   ]
+  },
+  "evidence_tokens": {
+   "bge_tokens": 935,
+   "estimate": 1122,
+   "exact": null,
+   "method": "local_estimate",
+   "budget": 3000
+  },
+  "B": {
+   "provider_status": "completed",
+   "validation": "contract_flags",
+   "flags": [
+    "citation_list_mismatch",
+    "no_inline_citation"
+   ],
+   "answer_status": "answered",
+   "citations": [
+    "S1"
+   ],
+   "words": 14,
+   "usage": {
+    "prompt": 1663,
+    "output": 61,
+    "thoughts": null,
+    "total": 1724
+   },
+   "latency_s": 1.21,
+   "returned_model": "gemini-3.5-flash-lite",
+   "answer": "The product listing for the HoMedics Jet Spa mentions a 2-year warranty against defects.",
+   "limitation": ""
+  },
+  "NR": {
+   "provider_status": "completed",
+   "validation": "valid",
+   "flags": [],
+   "answer_status": "abstained",
+   "citations": [],
+   "words": 31,
+   "usage": {
+    "prompt": 488,
+    "output": 70,
+    "thoughts": null,
+    "total": 558
+   },
+   "latency_s": 1.54,
+   "returned_model": "gemini-3.5-flash-lite",
+   "answer": "I cannot establish the specific warranty mentioned in any particular listing for the HoMedics Jet Spa whirlpool from my general knowledge.",
+   "limitation": "Listing details and warranties vary by seller, platform, and edition."
+  }
+ }
+]

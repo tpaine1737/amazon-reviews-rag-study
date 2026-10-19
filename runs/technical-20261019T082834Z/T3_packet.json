@@ -1,0 +1,319 @@
+{
+ "packet_version": "pack-v1",
+ "question": "What warranty does the listing of the HoMedics Jet Spa whirlpool mention?",
+ "encoder_query": "Represent this sentence for searching relevant passages: What warranty does the listing of the HoMedics Jet Spa whirlpool mention?",
+ "config_sha256": "fc9266a93c5e4cc90f629b1ed13781fcff17285375a83acf2e176db1b92aee86",
+ "corpus_fingerprint": "2a0795d2b6dbd996e2636e01a5dee44e06c14910c630eb9b008b820c756aaddd",
+ "index": {
+  "vectors_sha256": "4cdab5c729186f57dd64451878420a7cfe067b782fc9ce759a0ae3c5ee9a5a1b",
+  "table_version": 1
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "chunk_id": "m-B000050FEQ:c00",
+   "source_id": "m-B000050FEQ",
+   "source_type": "metadata",
+   "parent_asin": "B000050FEQ",
+   "cosine_distance": 0.250338613986969
+  },
+  {
+   "rank": 2,
+   "chunk_id": "r045397:c00",
+   "source_id": "r045397",
+   "source_type": "review",
+   "parent_asin": "B000050FEQ",
+   "cosine_distance": 0.2861698269844055
+  },
+  {
+   "rank": 3,
+   "chunk_id": "r351509:c00",
+   "source_id": "r351509",
+   "source_type": "review",
+   "parent_asin": "B002Y6KWJC",
+   "cosine_distance": 0.30751341581344604
+  },
+  {
+   "rank": 4,
+   "chunk_id": "r243323:c00",
+   "source_id": "r243323",
+   "source_type": "review",
+   "parent_asin": "B000050FEQ",
+   "cosine_distance": 0.31601589918136597
+  },
+  {
+   "rank": 5,
+   "chunk_id": "m-B002Y6KWJC:c00",
+   "source_id": "m-B002Y6KWJC",
+   "source_type": "metadata",
+   "parent_asin": "B002Y6KWJC",
+   "cosine_distance": 0.3227519989013672
+  },
+  {
+   "rank": 6,
+   "chunk_id": "r430025:c00",
+   "source_id": "r430025",
+   "source_type": "review",
+   "parent_asin": "B002Y6KWJC",
+   "cosine_distance": 0.3247911334037781
+  },
+  {
+   "rank": 7,
+   "chunk_id": "r294847:c00",
+   "source_id": "r294847",
+   "source_type": "review",
+   "parent_asin": "B002Y6KWJC",
+   "cosine_distance": 0.32901912927627563
+  },
+  {
+   "rank": 8,
+   "chunk_id": "m-B00KCEEM94:c00",
+   "source_id": "m-B00KCEEM94",
+   "source_type": "metadata",
+   "parent_asin": "B00KCEEM94",
+   "cosine_distance": 0.3311229348182678
+  },
+  {
+   "rank": 9,
+   "chunk_id": "r337931:c00",
+   "source_id": "r337931",
+   "source_type": "review",
+   "parent_asin": "B002Y6KWJC",
+   "cosine_distance": 0.3315806984901428
+  },
+  {
+   "rank": 10,
+   "chunk_id": "r005355:c00",
+   "source_id": "r005355",
+   "source_type": "review",
+   "parent_asin": "B000050FEQ",
+   "cosine_distance": 0.3333321213722229
+  }
+ ],
+ "search": {
+  "rows_read": 50,
+  "final_limit": 50,
+  "metric": "cosine",
+  "exact": true
+ },
+ "selected_chunk_ids": [
+  "m-B000050FEQ:c00",
+  "r045397:c00",
+  "r351509:c00",
+  "r243323:c00",
+  "m-B002Y6KWJC:c00"
+ ],
+ "omitted": [
+  {
+   "chunk_id": "r430025:c00",
+   "rank": 6,
+   "reason": "outside_final_k"
+  },
+  {
+   "chunk_id": "r294847:c00",
+   "rank": 7,
+   "reason": "outside_final_k"
+  },
+  {
+   "chunk_id": "m-B00KCEEM94:c00",
+   "rank": 8,
+   "reason": "outside_final_k"
+  },
+  {
+   "chunk_id": "r337931:c00",
+   "rank": 9,
+   "reason": "outside_final_k"
+  },
+  {
+   "chunk_id": "r005355:c00",
+   "rank": 10,
+   "reason": "outside_final_k"
+  }
+ ],
+ "segments": [
+  {
+   "label": "S1",
+   "source_id": "m-B000050FEQ",
+   "source_type": "metadata",
+   "origin": "dense_hit",
+   "chunk_id": "m-B000050FEQ:c00",
+   "text": "[S1] Product listing metadata (parent_asin B000050FEQ)\nProduct title: HoMedics Jet-1 Jet Spa Whirlpool Spa\nFeature: Two powerful jets convert a bathtub into a whirlpool spa\nFeature: Control dial varies whirlpool, from powerful stream to gentle bubbles\nFeature: Bracket adjusts to fit any standard bathtub rim; suction cups hold securely\nFeature: ALCI power pack for safety; unit won't operate if immersed in water\nFeature: 2-year warranty against defects\nDescription: Product description\nDescription: Operates safely. The experience of a whirlpool without the expense.\nDescription: Amazon.com\nDescription: Portable and easy to install, this electric unit converts a bathtub into a whirlpool spa for heavenly relief from stress. Two powerful jets shoot air into the water, and a control dial permits a bather to vary the whirlpool action from a powerful stream to gentle bubbles. With an adjustable bracket, the unit fits on the rim of any standard-size bathtub; two large suction cups hold it securely in place. For safety, the unit comes with an ALCI (Appliance Leakage Circuit Interrupter) power pack that prevents the unit from operating under potentially dangerous conditions, such as being immersed in water for more than a few seconds. The unit's long power cord plugs into the ALCI power pack, and the power pack's long cord plugs into a wall socket. The whirlpool comes with a two-year warranty against defects.\nDescription: --Fred Brack\nDetail - Brand: Homedics"
+  },
+  {
+   "label": "S2",
+   "source_id": "r045397",
+   "source_type": "review",
+   "origin": "dense_hit",
+   "chunk_id": "r045397:c00",
+   "text": "[S2] Customer review (product parent_asin B000050FEQ; this review's rating: 2/5; review date: 2018-04-07; verified purchase: yes)\nReview title: I know it's only 50 or 60 bucks but you will probably be disappointed\nReview text: It's certainly not spa-quality. Unreasonable to expect that at fifty bucks but the experience isn't worth the time pulling the unit out and setting it up"
+  },
+  {
+   "label": "S3",
+   "source_id": "r351509",
+   "source_type": "review",
+   "origin": "dense_hit",
+   "chunk_id": "r351509:c00",
+   "text": "[S3] Customer review (product parent_asin B002Y6KWJC; this review's rating: 1/5; review date: 2017-01-18; verified purchase: yes)\nReview title: Not happy\nReview text: Only got to use twice and stopped working"
+  },
+  {
+   "label": "S4",
+   "source_id": "m-B002Y6KWJC",
+   "source_type": "metadata",
+   "origin": "identity_prefix",
+   "chunk_id": "r351509:c00",
+   "text": "[S4] Product listing metadata (parent_asin B002Y6KWJC): product title only\nProduct title: GentleJetSpa Mastex Luxury Bath Spa Oxygen-Ion Whirlpool Jet Spa"
+  },
+  {
+   "label": "S5",
+   "source_id": "r243323",
+   "source_type": "review",
+   "origin": "dense_hit",
+   "chunk_id": "r243323:c00",
+   "text": "[S5] Customer review (product parent_asin B000050FEQ; this review's rating: 4/5; review date: 2015-09-13; verified purchase: yes)\nReview title: This is a good product. I have two of them in the ...\nReview text: This is a good product. I have two of them in the tub, that is why I gave it a four star. One was not strong enough for me, so I bought two. still cheaper than paying 200.00 dollars for the Conair only spent 120 plus shipping."
+  },
+  {
+   "label": "S4",
+   "source_id": "m-B002Y6KWJC",
+   "source_type": "metadata",
+   "origin": "dense_hit",
+   "chunk_id": "m-B002Y6KWJC:c00",
+   "text": "[S4] Product listing metadata (parent_asin B002Y6KWJC)\nFeature: Jet water stream massage to massage away stress\nFeature: Bubble option for joyful comfort\nFeature: Working unit operates on DC12V low voltage, safe for the human body\nFeature: Working unit operates on DC12V low voltage, safe for the human body Working unit operates on DC12V low voltage, safe for the human body\nFeature: Adjustable jet nozzle to change stream to desired directions\nDescription: TURN YOUR BATHTUB INTO A RELAXING, REJUVENATING WHIRLPOOL SPA Reap the benefits of owning a home Jacuzzi with the Turbo Jet Air Bubble Spa Massager. This therapeutic jet spa fits right in your own bathtub and makes it feel like you are basking in a Jacuzzi. It creates hundreds of tiny swirling jet bubbles to help relieve tension and soothe sore muscles, aches, and strains.\nDetail - Country of Origin: China\nDetail - Date First Available: November 21, 2009\nDetail - Is Discontinued By Manufacturer: No\nDetail - Item model number: YM01\nDetail - Manufacturer: GentleJetSpa\nDetail - Product Dimensions: 12 x 8 x 3 inches; 2 Pounds\nListing price at crawl time (USD): 53.82\nListing average rating at crawl time: 3.4 from 300 ratings"
+  }
+ ],
+ "citation_map": {
+  "S1": {
+   "segments": [
+    {
+     "chunk_id": "m-B000050FEQ:c00",
+     "origin": "dense_hit",
+     "field_paths": [
+      "title",
+      "features[0]",
+      "features[1]",
+      "features[2]",
+      "features[3]",
+      "features[4]",
+      "description[0]",
+      "description[1]",
+      "description[2]",
+      "description[3]",
+      "description[4]",
+      "details.Brand"
+     ],
+     "body_span": [
+      0,
+      1415
+     ]
+    }
+   ],
+   "source_id": "m-B000050FEQ",
+   "source_type": "metadata",
+   "parent_asin": "B000050FEQ"
+  },
+  "S2": {
+   "segments": [
+    {
+     "chunk_id": "r045397:c00",
+     "origin": "dense_hit",
+     "field_paths": [
+      "title",
+      "text"
+     ],
+     "body_span": [
+      0,
+      250
+     ]
+    }
+   ],
+   "source_id": "r045397",
+   "source_type": "review",
+   "parent_asin": "B000050FEQ"
+  },
+  "S3": {
+   "segments": [
+    {
+     "chunk_id": "r351509:c00",
+     "origin": "dense_hit",
+     "field_paths": [
+      "title",
+      "text"
+     ],
+     "body_span": [
+      0,
+      78
+     ]
+    }
+   ],
+   "source_id": "r351509",
+   "source_type": "review",
+   "parent_asin": "B002Y6KWJC"
+  },
+  "S4": {
+   "segments": [
+    {
+     "chunk_id": "r351509:c00",
+     "origin": "identity_prefix",
+     "field_paths": [
+      "title"
+     ],
+     "truncated": false
+    },
+    {
+     "chunk_id": "m-B002Y6KWJC:c00",
+     "origin": "dense_hit",
+     "field_paths": [
+      "features[0]",
+      "features[1]",
+      "features[2]",
+      "features[3]",
+      "features[4]",
+      "description[0]",
+      "details.Country of Origin",
+      "details.Date First Available",
+      "details.Is Discontinued By Manufacturer",
+      "details.Item model number",
+      "details.Manufacturer",
+      "details.Product Dimensions",
+      "price",
+      "average_rating"
+     ],
+     "body_span": [
+      80,
+      1213
+     ]
+    }
+   ],
+   "source_id": "m-B002Y6KWJC",
+   "source_type": "metadata",
+   "parent_asin": "B002Y6KWJC"
+  },
+  "S5": {
+   "segments": [
+    {
+     "chunk_id": "r243323:c00",
+     "origin": "dense_hit",
+     "field_paths": [
+      "title",
+      "text"
+     ],
+     "body_span": [
+      0,
+      307
+     ]
+    }
+   ],
+   "source_id": "r243323",
+   "source_type": "review",
+   "parent_asin": "B000050FEQ"
+  }
+ },
+ "context_text": "[S1] Product listing metadata (parent_asin B000050FEQ)\nProduct title: HoMedics Jet-1 Jet Spa Whirlpool Spa\nFeature: Two powerful jets convert a bathtub into a whirlpool spa\nFeature: Control dial varies whirlpool, from powerful stream to gentle bubbles\nFeature: Bracket adjusts to fit any standard bathtub rim; suction cups hold securely\nFeature: ALCI power pack for safety; unit won't operate if immersed in water\nFeature: 2-year warranty against defects\nDescription: Product description\nDescription: Operates safely. The experience of a whirlpool without the expense.\nDescription: Amazon.com\nDescription: Portable and easy to install, this electric unit converts a bathtub into a whirlpool spa for heavenly relief from stress. Two powerful jets shoot air into the water, and a control dial permits a bather to vary the whirlpool action from a powerful stream to gentle bubbles. With an adjustable bracket, the unit fits on the rim of any standard-size bathtub; two large suction cups hold it securely in place. For safety, the unit comes with an ALCI (Appliance Leakage Circuit Interrupter) power pack that prevents the unit from operating under potentially dangerous conditions, such as being immersed in water for more than a few seconds. The unit's long power cord plugs into the ALCI power pack, and the power pack's long cord plugs into a wall socket. The whirlpool comes with a two-year warranty against defects.\nDescription: --Fred Brack\nDetail - Brand: Homedics\n\n[S2] Customer review (product parent_asin B000050FEQ; this review's rating: 2/5; review date: 2018-04-07; verified purchase: yes)\nReview title: I know it's only 50 or 60 bucks but you will probably be disappointed\nReview text: It's certainly not spa-quality. Unreasonable to expect that at fifty bucks but the experience isn't worth the time pulling the unit out and setting it up\n\n[S3] Customer review (product parent_asin B002Y6KWJC; this review's rating: 1/5; review date: 2017-01-18; verified purchase: yes)\nReview title: Not happy\nReview text: Only got to use twice and stopped working\n\n[S4] Product listing metadata (parent_asin B002Y6KWJC): product title only\nProduct title: GentleJetSpa Mastex Luxury Bath Spa Oxygen-Ion Whirlpool Jet Spa\n\n[S5] Customer review (product parent_asin B000050FEQ; this review's rating: 4/5; review date: 2015-09-13; verified purchase: yes)\nReview title: This is a good product. I have two of them in the ...\nReview text: This is a good product. I have two of them in the tub, that is why I gave it a four star. One was not strong enough for me, so I bought two. still cheaper than paying 200.00 dollars for the Conair only spent 120 plus shipping.\n\n[S4] Product listing metadata (parent_asin B002Y6KWJC)\nFeature: Jet water stream massage to massage away stress\nFeature: Bubble option for joyful comfort\nFeature: Working unit operates on DC12V low voltage, safe for the human body\nFeature: Working unit operates on DC12V low voltage, safe for the human body Working unit operates on DC12V low voltage, safe for the human body\nFeature: Adjustable jet nozzle to change stream to desired directions\nDescription: TURN YOUR BATHTUB INTO A RELAXING, REJUVENATING WHIRLPOOL SPA Reap the benefits of owning a home Jacuzzi with the Turbo Jet Air Bubble Spa Massager. This therapeutic jet spa fits right in your own bathtub and makes it feel like you are basking in a Jacuzzi. It creates hundreds of tiny swirling jet bubbles to help relieve tension and soothe sore muscles, aches, and strains.\nDetail - Country of Origin: China\nDetail - Date First Available: November 21, 2009\nDetail - Is Discontinued By Manufacturer: No\nDetail - Item model number: YM01\nDetail - Manufacturer: GentleJetSpa\nDetail - Product Dimensions: 12 x 8 x 3 inches; 2 Pounds\nListing price at crawl time (USD): 53.82\nListing average rating at crawl time: 3.4 from 300 ratings",
+ "context_sha256": "ab0926c7039ede4a1e8c3e9fa29b68c36d02f0fb1d00455121d953df5fac984b",
+ "token_count": {
+  "bge_tokens": 935,
+  "estimate": 1122,
+  "exact": null,
+  "method": "local_estimate",
+  "budget": 3000
+ }
+}

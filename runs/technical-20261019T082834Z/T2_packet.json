@@ -1,0 +1,324 @@
+{
+ "packet_version": "pack-v1",
+ "question": "What is the boiling point of mercury in kelvin?",
+ "encoder_query": "Represent this sentence for searching relevant passages: What is the boiling point of mercury in kelvin?",
+ "config_sha256": "fc9266a93c5e4cc90f629b1ed13781fcff17285375a83acf2e176db1b92aee86",
+ "corpus_fingerprint": "2a0795d2b6dbd996e2636e01a5dee44e06c14910c630eb9b008b820c756aaddd",
+ "index": {
+  "vectors_sha256": "4cdab5c729186f57dd64451878420a7cfe067b782fc9ce759a0ae3c5ee9a5a1b",
+  "table_version": 1
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "chunk_id": "m-B07L2XYF66:c00",
+   "source_id": "m-B07L2XYF66",
+   "source_type": "metadata",
+   "parent_asin": "B07L2XYF66",
+   "cosine_distance": 0.4206507205963135
+  },
+  {
+   "rank": 2,
+   "chunk_id": "m-B082F2ZCMY:c00",
+   "source_id": "m-B082F2ZCMY",
+   "source_type": "metadata",
+   "parent_asin": "B082F2ZCMY",
+   "cosine_distance": 0.43876969814300537
+  },
+  {
+   "rank": 3,
+   "chunk_id": "m-B000HZF2KQ:c00",
+   "source_id": "m-B000HZF2KQ",
+   "source_type": "metadata",
+   "parent_asin": "B000HZF2KQ",
+   "cosine_distance": 0.44008272886276245
+  },
+  {
+   "rank": 4,
+   "chunk_id": "m-B076JX6R5V:c00",
+   "source_id": "m-B076JX6R5V",
+   "source_type": "metadata",
+   "parent_asin": "B076JX6R5V",
+   "cosine_distance": 0.4508320093154907
+  },
+  {
+   "rank": 5,
+   "chunk_id": "m-B01H5TMHF4:c00",
+   "source_id": "m-B01H5TMHF4",
+   "source_type": "metadata",
+   "parent_asin": "B01H5TMHF4",
+   "cosine_distance": 0.45148754119873047
+  },
+  {
+   "rank": 6,
+   "chunk_id": "r143175:c00",
+   "source_id": "r143175",
+   "source_type": "review",
+   "parent_asin": "B082F2ZCMY",
+   "cosine_distance": 0.4525042176246643
+  },
+  {
+   "rank": 7,
+   "chunk_id": "m-B07HKLDHH8:c00",
+   "source_id": "m-B07HKLDHH8",
+   "source_type": "metadata",
+   "parent_asin": "B07HKLDHH8",
+   "cosine_distance": 0.45773452520370483
+  },
+  {
+   "rank": 8,
+   "chunk_id": "r111869:c00",
+   "source_id": "r111869",
+   "source_type": "review",
+   "parent_asin": "B01H5TMHF4",
+   "cosine_distance": 0.461245059967041
+  },
+  {
+   "rank": 9,
+   "chunk_id": "r244615:c00",
+   "source_id": "r244615",
+   "source_type": "review",
+   "parent_asin": "B079HM74JD",
+   "cosine_distance": 0.4614173173904419
+  },
+  {
+   "rank": 10,
+   "chunk_id": "m-B00T4RSG88:c00",
+   "source_id": "m-B00T4RSG88",
+   "source_type": "metadata",
+   "parent_asin": "B00T4RSG88",
+   "cosine_distance": 0.46582770347595215
+  }
+ ],
+ "search": {
+  "rows_read": 50,
+  "final_limit": 50,
+  "metric": "cosine",
+  "exact": true
+ },
+ "selected_chunk_ids": [
+  "m-B07L2XYF66:c00",
+  "m-B082F2ZCMY:c00",
+  "m-B000HZF2KQ:c00",
+  "m-B076JX6R5V:c00",
+  "m-B01H5TMHF4:c00"
+ ],
+ "omitted": [
+  {
+   "chunk_id": "r143175:c00",
+   "rank": 6,
+   "reason": "outside_final_k"
+  },
+  {
+   "chunk_id": "m-B07HKLDHH8:c00",
+   "rank": 7,
+   "reason": "outside_final_k"
+  },
+  {
+   "chunk_id": "r111869:c00",
+   "rank": 8,
+   "reason": "outside_final_k"
+  },
+  {
+   "chunk_id": "r244615:c00",
+   "rank": 9,
+   "reason": "outside_final_k"
+  },
+  {
+   "chunk_id": "m-B00T4RSG88:c00",
+   "rank": 10,
+   "reason": "outside_final_k"
+  }
+ ],
+ "segments": [
+  {
+   "label": "S1",
+   "source_id": "m-B07L2XYF66",
+   "source_type": "metadata",
+   "origin": "dense_hit",
+   "chunk_id": "m-B07L2XYF66:c00",
+   "text": "[S1] Product listing metadata (parent_asin B07L2XYF66)\nProduct title: Gallium Metal 50 Grams Melting Metal 99.99% Pure Ga Liquid Metal\nFeature: 50 grams gallium metal 99.99% pure with syringe\nFeature: Melting Point: 29,76ºC (85.58°F)\nFeature: Atomic number : 31\nFeature: Safe and Non-toxic\nFeature: New Package ，Make Gallium easy to store\nDescription: GALLIUM 99.99% pure - 50g From Phtionn Gallium is a chemical element with symbol Ga and atomic number 31. Gallium is non-toxic, gallium is a soft, silvery blue metal at standard temperature and pressure, a brittle solid at low temperatures, and a liquid at temperatures greater than 29.76 ° C (85.57 ° F) (above room temperature, but below the normal human body temperature, (37.5 °C (99.5 °F) )the metal Even will melt in a person's hands , just for the low melting points , gallium is a good gift for Science projects The melting point of gallium is used as a temperature reference point. Gallium alloys are used in thermometers as a non-toxic and environmentally friendly alternative to mercury.\nDetail - Date First Available: December 3, 2018\nDetail - Is Discontinued By Manufacturer: No\nDetail - Manufacturer: Phitoon\nDetail - Package Dimensions: 8.94 x 4.76 x 0.94 inches; 2.65 Ounces\nListing average rating at crawl time: 4.2 from 80 ratings"
+  },
+  {
+   "label": "S2",
+   "source_id": "m-B082F2ZCMY",
+   "source_type": "metadata",
+   "origin": "dense_hit",
+   "chunk_id": "m-B082F2ZCMY:c00",
+   "text": "[S2] Product listing metadata (parent_asin B082F2ZCMY)\nProduct title: Keto IV Electrolyte Drops + High Potassium | No Leak Dropper Bottle | 500mg Potassium + Magnesium, Sodium & Zinc | Hint of Raspberry | 30 Servings\nDetail - Brand: Adapted Nutrition\nDetail - Date First Available: January 6, 2020\nDetail - Is Discontinued By Manufacturer: No\nDetail - Item Form: Liquid\nDetail - Manufacturer: Livwell Products\nDetail - Material Type Free: Gmo free,gluten free\nDetail - Number of Items: 1\nDetail - Package Dimensions: 5.31 x 1.97 x 1.89 inches; 8.15 Ounces\nListing average rating at crawl time: 3.9 from 202 ratings"
+  },
+  {
+   "label": "S3",
+   "source_id": "m-B000HZF2KQ",
+   "source_type": "metadata",
+   "origin": "dense_hit",
+   "chunk_id": "m-B000HZF2KQ:c00",
+   "text": "[S3] Product listing metadata (parent_asin B000HZF2KQ)\nProduct title: Kelvin Voice Activated Talking Programmable Thermostat\nDetail - Date First Available: August 21, 2006\nDetail - Item model number: VR200\nDetail - Manufacturer: Innotech Systems\nListing average rating at crawl time: 2.8 from 10 ratings"
+  },
+  {
+   "label": "S4",
+   "source_id": "m-B076JX6R5V",
+   "source_type": "metadata",
+   "origin": "dense_hit",
+   "chunk_id": "m-B076JX6R5V:c00",
+   "text": "[S4] Product listing metadata (parent_asin B076JX6R5V)\nProduct title: Alkaline Water (ph Test Kit) for Drinking Water Measures pH Level of Water More Accurately Than Test Strips pH Starter Kit Drops Easy to Use\nFeature: Test any clear liquid in a pH range of 4.0-10.0\nFeature: Easy to use squeeze bottle\nFeature: All parts and ingredients made in USA\nFeature: Instructions included\nDetail - Date First Available: September 22, 2016\nDetail - Is Discontinued By Manufacturer: No\nDetail - Item model number: EHM_(PH TEST KIT)\nDetail - Manufacturer: EHM\nDetail - Product Dimensions: 1 x 1 x 1 inches; 0.32 Ounces\nListing price at crawl time (USD): 7.89\nListing average rating at crawl time: 4.5 from 1541 ratings"
+  },
+  {
+   "label": "S5",
+   "source_id": "m-B01H5TMHF4",
+   "source_type": "metadata",
+   "origin": "dense_hit",
+   "chunk_id": "m-B01H5TMHF4:c00",
+   "text": "[S5] Product listing metadata (parent_asin B01H5TMHF4)\nProduct title: Sodium Lactate Liquid 60% 32oz\nFeature: Pure Sodium Lactate 60%\nFeature: Soapmaking\nFeature: pH\nDescription: 1\nDetail - Brand: TOMENGBEIAABBCC\nDetail - Date First Available: June 16, 2016\nDetail - Flavor: Unflavored\nDetail - Is Discontinued By Manufacturer: No\nDetail - Item Form: Liquid\nDetail - Item model number: TOMENGBEIAABBCC\nDetail - Manufacturer: Chemistry Connection\nDetail - Number of Items: 1\nListing average rating at crawl time: 5.0 from 7 ratings"
+  }
+ ],
+ "citation_map": {
+  "S1": {
+   "segments": [
+    {
+     "chunk_id": "m-B07L2XYF66:c00",
+     "origin": "dense_hit",
+     "field_paths": [
+      "title",
+      "features[0]",
+      "features[1]",
+      "features[2]",
+      "features[3]",
+      "features[4]",
+      "description[0]",
+      "details.Date First Available",
+      "details.Is Discontinued By Manufacturer",
+      "details.Manufacturer",
+      "details.Package Dimensions",
+      "average_rating"
+     ],
+     "body_span": [
+      0,
+      1245
+     ]
+    }
+   ],
+   "source_id": "m-B07L2XYF66",
+   "source_type": "metadata",
+   "parent_asin": "B07L2XYF66"
+  },
+  "S2": {
+   "segments": [
+    {
+     "chunk_id": "m-B082F2ZCMY:c00",
+     "origin": "dense_hit",
+     "field_paths": [
+      "title",
+      "details.Brand",
+      "details.Date First Available",
+      "details.Is Discontinued By Manufacturer",
+      "details.Item Form",
+      "details.Manufacturer",
+      "details.Material Type Free",
+      "details.Number of Items",
+      "details.Package Dimensions",
+      "average_rating"
+     ],
+     "body_span": [
+      0,
+      559
+     ]
+    }
+   ],
+   "source_id": "m-B082F2ZCMY",
+   "source_type": "metadata",
+   "parent_asin": "B082F2ZCMY"
+  },
+  "S3": {
+   "segments": [
+    {
+     "chunk_id": "m-B000HZF2KQ:c00",
+     "origin": "dense_hit",
+     "field_paths": [
+      "title",
+      "details.Date First Available",
+      "details.Item model number",
+      "details.Manufacturer",
+      "average_rating"
+     ],
+     "body_span": [
+      0,
+      248
+     ]
+    }
+   ],
+   "source_id": "m-B000HZF2KQ",
+   "source_type": "metadata",
+   "parent_asin": "B000HZF2KQ"
+  },
+  "S4": {
+   "segments": [
+    {
+     "chunk_id": "m-B076JX6R5V:c00",
+     "origin": "dense_hit",
+     "field_paths": [
+      "title",
+      "features[0]",
+      "features[1]",
+      "features[2]",
+      "features[3]",
+      "details.Date First Available",
+      "details.Is Discontinued By Manufacturer",
+      "details.Item model number",
+      "details.Manufacturer",
+      "details.Product Dimensions",
+      "price",
+      "average_rating"
+     ],
+     "body_span": [
+      0,
+      653
+     ]
+    }
+   ],
+   "source_id": "m-B076JX6R5V",
+   "source_type": "metadata",
+   "parent_asin": "B076JX6R5V"
+  },
+  "S5": {
+   "segments": [
+    {
+     "chunk_id": "m-B01H5TMHF4:c00",
+     "origin": "dense_hit",
+     "field_paths": [
+      "title",
+      "features[0]",
+      "features[1]",
+      "features[2]",
+      "description[0]",
+      "details.Brand",
+      "details.Date First Available",
+      "details.Flavor",
+      "details.Is Discontinued By Manufacturer",
+      "details.Item Form",
+      "details.Item model number",
+      "details.Manufacturer",
+      "details.Number of Items",
+      "average_rating"
+     ],
+     "body_span": [
+      0,
+      475
+     ]
+    }
+   ],
+   "source_id": "m-B01H5TMHF4",
+   "source_type": "metadata",
+   "parent_asin": "B01H5TMHF4"
+  }
+ },
+ "context_text": "[S1] Product listing metadata (parent_asin B07L2XYF66)\nProduct title: Gallium Metal 50 Grams Melting Metal 99.99% Pure Ga Liquid Metal\nFeature: 50 grams gallium metal 99.99% pure with syringe\nFeature: Melting Point: 29,76ºC (85.58°F)\nFeature: Atomic number : 31\nFeature: Safe and Non-toxic\nFeature: New Package ，Make Gallium easy to store\nDescription: GALLIUM 99.99% pure - 50g From Phtionn Gallium is a chemical element with symbol Ga and atomic number 31. Gallium is non-toxic, gallium is a soft, silvery blue metal at standard temperature and pressure, a brittle solid at low temperatures, and a liquid at temperatures greater than 29.76 ° C (85.57 ° F) (above room temperature, but below the normal human body temperature, (37.5 °C (99.5 °F) )the metal Even will melt in a person's hands , just for the low melting points , gallium is a good gift for Science projects The melting point of gallium is used as a temperature reference point. Gallium alloys are used in thermometers as a non-toxic and environmentally friendly alternative to mercury.\nDetail - Date First Available: December 3, 2018\nDetail - Is Discontinued By Manufacturer: No\nDetail - Manufacturer: Phitoon\nDetail - Package Dimensions: 8.94 x 4.76 x 0.94 inches; 2.65 Ounces\nListing average rating at crawl time: 4.2 from 80 ratings\n\n[S2] Product listing metadata (parent_asin B082F2ZCMY)\nProduct title: Keto IV Electrolyte Drops + High Potassium | No Leak Dropper Bottle | 500mg Potassium + Magnesium, Sodium & Zinc | Hint of Raspberry | 30 Servings\nDetail - Brand: Adapted Nutrition\nDetail - Date First Available: January 6, 2020\nDetail - Is Discontinued By Manufacturer: No\nDetail - Item Form: Liquid\nDetail - Manufacturer: Livwell Products\nDetail - Material Type Free: Gmo free,gluten free\nDetail - Number of Items: 1\nDetail - Package Dimensions: 5.31 x 1.97 x 1.89 inches; 8.15 Ounces\nListing average rating at crawl time: 3.9 from 202 ratings\n\n[S3] Product listing metadata (parent_asin B000HZF2KQ)\nProduct title: Kelvin Voice Activated Talking Programmable Thermostat\nDetail - Date First Available: August 21, 2006\nDetail - Item model number: VR200\nDetail - Manufacturer: Innotech Systems\nListing average rating at crawl time: 2.8 from 10 ratings\n\n[S4] Product listing metadata (parent_asin B076JX6R5V)\nProduct title: Alkaline Water (ph Test Kit) for Drinking Water Measures pH Level of Water More Accurately Than Test Strips pH Starter Kit Drops Easy to Use\nFeature: Test any clear liquid in a pH range of 4.0-10.0\nFeature: Easy to use squeeze bottle\nFeature: All parts and ingredients made in USA\nFeature: Instructions included\nDetail - Date First Available: September 22, 2016\nDetail - Is Discontinued By Manufacturer: No\nDetail - Item model number: EHM_(PH TEST KIT)\nDetail - Manufacturer: EHM\nDetail - Product Dimensions: 1 x 1 x 1 inches; 0.32 Ounces\nListing price at crawl time (USD): 7.89\nListing average rating at crawl time: 4.5 from 1541 ratings\n\n[S5] Product listing metadata (parent_asin B01H5TMHF4)\nProduct title: Sodium Lactate Liquid 60% 32oz\nFeature: Pure Sodium Lactate 60%\nFeature: Soapmaking\nFeature: pH\nDescription: 1\nDetail - Brand: TOMENGBEIAABBCC\nDetail - Date First Available: June 16, 2016\nDetail - Flavor: Unflavored\nDetail - Is Discontinued By Manufacturer: No\nDetail - Item Form: Liquid\nDetail - Item model number: TOMENGBEIAABBCC\nDetail - Manufacturer: Chemistry Connection\nDetail - Number of Items: 1\nListing average rating at crawl time: 5.0 from 7 ratings",
+ "context_sha256": "6d793234b8e4bb721e76e4829fd3da9b49d6a759bbeff647e2e35984f325ecd0",
+ "token_count": {
+  "bge_tokens": 857,
+  "estimate": 1029,
+  "exact": null,
+  "method": "local_estimate",
+  "budget": 3000
+ }
+}
