@@ -8,7 +8,7 @@ The work will cover data preparation, retrieval, answer generation, and evaluati
 
 Stage 1 is in progress:
 
-- [x] Stack chosen and verified (LanceDB, BGE-base-en-v1.5, gemini-3.8-flash, uv). See [docs/DECISIONS.md](docs/DECISIONS.md).
+- [x] Stack chosen and verified (LanceDB, BGE-base-en-v1.5, gemini-3.5-flash-lite, uv). See [docs/DECISIONS.md](docs/DECISIONS.md).
 - [x] Raw data downloaded and hashed; product-level corpus frozen (25,356 reviews, 3,134 products).
 - [x] Embedding and LanceDB pilot run on the development machine.
 - [ ] Document builder, full index, Gemini smoke test.

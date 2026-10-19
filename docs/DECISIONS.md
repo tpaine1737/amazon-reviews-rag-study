@@ -12,7 +12,7 @@ The full Stage 1 technology research (Turkish, AI-generated, see disclosure belo
 | Vector database | LanceDB OSS 0.40.0, local and persistent, exact (index-free) cosine search | Write → reopen → `bypass_vector_index()` search works; 20/20 exact self-retrieval |
 | Embedding model | `BAAI/bge-base-en-v1.5` @ `a5beb1e3e68b9ab74eb54cfd186867f64f240e1a`, 768-d, L2-normalised, float32 | Revision exists and equals `main` on 2026-10-19 |
 | Query prefix | `"Represent this sentence for searching relevant passages: "` (queries only) | From the model card |
-| Generative model | `gemini-3.8-flash`, Gemini API Free Tier, `thinking_level=low`, no sampling parameters | Free tier listed on the official pricing page; 3.8 migration guide removes `temperature`/`top_p`/`top_k`; `minimal` thinking errors |
+| Generative model | `gemini-3.5-flash-lite` (stable), Gemini API Free Tier, `thinking_level=low`, no sampling parameters, dedicated project `aimultiple-rag` | Free tier listed on the official pricing page; JSON schema + thinking supported; free-tier limits 15 RPM / 250K TPM / 500 RPD. Replaced `gemini-3.8-flash` (20 RPD), see below |
 | Backup generator | `mistral-small-2603` (Mistral Free mode), only if Gemini quota fails before any baseline run | Not yet tested |
 | Orchestration | Small custom Python pipeline + official SDKs, no RAG framework | — |
 | Evaluation | Custom Python metrics recomputable offline from saved outputs | — |
@@ -26,6 +26,53 @@ lockfile format.
 Gemini free-tier rate limits are not published per model; they are per project and visible only in
 AI Studio. The call budget from the report (≤150 generative calls, ~850K tokens upper bound) still
 has to be checked against the real project quota before the first baseline run.
+
+### Generator: Gemini 3.8 Flash confirmed, Qwen evaluated and rejected (2026-10-19)
+
+Free-tier status re-checked against the raw text of the official pages (not a summary):
+
+- Pricing page, `gemini-3.8-flash` → Standard → Free Tier: input "Free of charge", output
+  (including thinking tokens) "Free of charge". Batch is not available on the Free Tier.
+- Available regions list includes Türkiye.
+- New accounts start on the Free Tier; the Paid Tier requires linking a billing account and a $5
+  prepay. **The API key must be created in a project without billing**, otherwise calls are paid.
+- Free Tier content is "Used to improve our products". Acceptable for public Amazon data; to be
+  disclosed in REPORT.md.
+- Rate limits "are not guaranteed and actual capacity may vary", so the quota check stays a gate.
+
+`qwen3.8-omni-flash` (Qwen Cloud) was considered as a replacement and rejected by the user:
+its free quota is a one-time new-user grant (typically ~1M tokens per model, input+output
+combined, 90 days), requires payment details, bills pay-as-you-go after exhaustion unless
+"Free quota only" is switched on, and the model's eligibility could not be confirmed outside the
+console. It supports only JSON Object mode (no JSON Schema), and only with thinking disabled.
+If a Qwen fallback is ever needed, `qwen3.8-flash` (text model, JSON Schema with `strict`) is the
+better candidate; a switch would happen before any baseline run, never mid-experiment.
+
+`glm-5.3-flash-free` (OpenCode Zen) was tested and rejected: the free tier returns HTTP 403
+`FreeTierError` outside the OpenCode client.
+
+### Generator switched to `gemini-3.5-flash-lite` (2026-10-19, before any baseline run)
+
+The real Free Tier limits shown in AI Studio (Rate Limit page, an existing free-tier project of the
+same account) were:
+
+| Model | RPM | TPM | RPD |
+|---|---:|---:|---:|
+| Gemini 3.8 Flash | 5 | 250K | **20** |
+| Gemini 3.5 Flash Lite | 15 | 250K | **500** |
+| Gemini 3.1 Flash Lite | 15 | 250K | 500 |
+
+At 20 requests per day, the 120 base / 150 maximum generative calls would need 6–8 days, which
+does not fit an eight-hour assessment (the test set alone needs ≥ 40 calls). The user chose
+`gemini-3.5-flash-lite`: stable (model page last updated July 2026), free input/output on the
+Standard Free Tier, structured outputs and thinking supported, 1,048,576 input / 65,536 output
+tokens. The whole plan fits within one day's quota with a large margin. It is a lighter model than
+3.8 Flash; this is a limitation to state in REPORT.md, and the same model is used for every
+baseline and experiment arm.
+
+A new dedicated AI Studio project `aimultiple-rag` (Free tier, no billing) holds the key
+(`rag-assessment`), so the per-project quota is not shared with the account's other apps. The
+account's only billed project (Appicon, Tier 1) is not used.
 
 ## Corpus: product-level sampling (deviation from the report)
 

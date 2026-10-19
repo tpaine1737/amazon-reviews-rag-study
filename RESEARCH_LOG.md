@@ -35,4 +35,26 @@ Lost in the Middle (arXiv:2307.03172), ALCE (EMNLP 2023).
 - Metadata fields that review+metadata questions might rely on are often missing (price 17%,
   features 27%, description 30%, brand 51%).
 
+## 2026-10-19 — Generator confirmed
+
+- Gemini 3.8 Flash free tier re-verified from the raw official pricing, regions and billing pages
+  (free input/output on Standard, Türkiye supported, no card; key must live in a project without
+  billing; free-tier content is used to improve Google products; limits not guaranteed).
+- Qwen3.8-Omni-Flash considered and rejected: one-time, card-gated 90-day quota, unconfirmed
+  eligibility, JSON Object mode only. Details in docs/DECISIONS.md.
+- GLM-5.3-Flash Free via OpenCode Zen (`glm-5.3-flash-free`) tested with the user's Zen key:
+  1 API call, HTTP 403 `FreeTierError` ("OpenCode's free tier can only be used from within
+  OpenCode"). The free tier is locked to the OpenCode client, so it cannot serve this pipeline.
+  Rejected; no workaround attempted. Z.ai's own API has no free tier and OpenRouter currently
+  lists no `glm-5.3-flash:free` variant.
+- AI Studio showed the real Free Tier limits: Gemini 3.8 Flash 5 RPM / 250K TPM / **20 RPD**,
+  Gemini 3.5 Flash Lite 15 RPM / 250K TPM / 500 RPD. 20 RPD cannot carry the 120–150 planned calls
+  in an eight-hour window, so the generator was switched to `gemini-3.5-flash-lite` before any
+  baseline run (user decision). New dedicated Free-tier project `aimultiple-rag` created for the key.
+- Smoke gate passed (`runs/smoke-20261019T070449Z`): 5/5 requests completed, finished with STOP,
+  schema-valid, citations only from supplied IDs; the insufficient-evidence probe abstained
+  correctly. 1,668 tokens total, mean latency 1.2 s, returned model `gemini-3.5-flash-lite`.
+  `thinking_level=LOW` was accepted but no thought tokens were reported.
+- API calls so far: Gemini 5 (smoke), OpenCode Zen 1 (rejected probe).
+
 No evaluation questions, baseline runs, hypotheses or predictions yet.
