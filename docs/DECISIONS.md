@@ -281,10 +281,44 @@ product). Awaiting the blind review; v1 is frozen (`evaluation/evaluation_manife
 all 30 are accepted. Five products were partly unblinded in chat before the review
 ([`evaluation/blinding_notes.json`](../evaluation/blinding_notes.json)).
 
+## Metrics and development-baseline protocol (Stages 6–7)
+
+Input: the GPT 6 Stage 6–7 report
+([stage6-7-evaluation-baseline-research-report-tr.md](stage6-7-evaluation-baseline-research-report-tr.md)).
+Binding files: [`evaluation/metric_spec.md`](../evaluation/metric_spec.md) (`stage6-metric-spec-v1`),
+[`evaluation/judgment_rubric.md`](../evaluation/judgment_rubric.md) (`judgment-rubric-v1`); code
+`rag_assessment.scoring` (`scorer-v1`) and `rag_assessment.baseline` (`stage7-baseline-protocol-v1`).
+
+**Conflicts re-decided (user): keep the earlier decisions.** The report again assumed
+`gemini-3.8-flash` + Interactions, long source IDs, and up to 70 `countTokens` calls in the
+baseline; the project keeps `gemini-3.5-flash-lite` + `generateContent`, short IDs, and
+`countTokens` only when the local estimate exceeds the budget.
+
+**New decisions (user):**
+
+| Area | Decision |
+|---|---|
+| Order of work | Build Stage 6 now; the dev baseline (including dev retrieval traces) waits until the evaluation set is blind-reviewed and frozen — the report's STOP gate. `baseline run --execute` refuses to start without `evaluation/evaluation_manifest.json` and a passing sanity suite. |
+| Semantic judgements | Claude records every first-pass judgement from a condition-masked correctness sheet and a separate grounding sheet; the user does the mandatory second review (all E/U, partial/insufficient, and one hash-selected dev question per category, both conditions). Disclosed: Claude is not condition-blind. |
+| Metric spec | The report's specification as written: H@5 (primary) + C@5 + D; delivery-aware A (0/0.5/1) with C_fact and E/U; G (primary) + V/CC/CP; CAR / FA-corpus / UAR / FA-context; question-macro means with n_scored/n_eligible; paired RAG−NR deltas with win/tie/loss and the leave-one-product-group-out range; no p-values or confidence intervals; k = 5 fixed (the optional pre-baseline k tuning of Stage 3–4 is dropped); five RAG→NR and five NR→RAG pairs ordered by SHA-256. |
+
+**Built and verified (no API calls):**
+
+- Synthetic validity suite ([`evaluation/metric_sanity_checks.json`](../evaluation/metric_sanity_checks.json)):
+  R01–R12, S01–S16 and two aggregation checks, 31/31 pass; plus 8 adapter checks on real chunks and
+  packets with synthetic gold (span visibility, title prefix ≠ feature, long-review windows, typed
+  price, masked text never visible, packet ⊆ top-5 groups), 8/8 pass. A mutation test showed the
+  suite did not catch "every produced label counts as valid"; S16 (label not in the delivered
+  packet) was added and now catches it.
+- `scripts/selftest_baseline.py`: two synthetic, non-evaluation questions through real retrieval, a
+  fake generator, judgement sheets, synthetic judgements and scoring — 10/10 checks pass, and the
+  real run is confirmed blocked.
+- Packing fix (`pack-v1.1`): a metadata hit now drops its title line only if the *full* title was
+  already shown; previously a truncated identity prefix (52 reviews) could hide the rest of the
+  title. Found while writing the visibility adapter, before any baseline run.
+
 ## Not decided yet
 
-- Who judges model answers and claims in Stage 6 (the Stage 5 report assumes human judgements and
-  zero model judges).
 - How much source evidence the assessment ZIP carries: the dataset has no explicit redistribution
   licence, so the plan is checksum-verified rebuild + the evidence passages used in saved outputs.
 
@@ -299,6 +333,9 @@ all 30 are accepted. Five products were partly unblinded in chat before the revi
 - The Stage 5 evaluation-dataset report was generated with GPT 6
   ([stage 5](stage5-evaluation-dataset-research-report-tr.md)). All 30 evaluation questions and their
   draft gold were written by Claude from the canonical records; the user performs the blind review.
+- The Stage 6–7 report was generated with GPT 6 ([stage 6–7](stage6-7-evaluation-baseline-research-report-tr.md)).
+  The metric spec, rubric, scorer, sanity suite and baseline runner were written by Claude; model
+  answers will be judged first by Claude and second-reviewed by the user.
 - The task breakdown was reviewed with Codex.
 - Verification of the report, the data profiling, and the code in this repository were produced
   with Claude Code (Claude Opus 5.5); every decision above was confirmed by the user.

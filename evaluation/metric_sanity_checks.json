@@ -1,0 +1,1343 @@
+{
+  "spec": "stage6-metric-spec-v1",
+  "note": "Every scenario is synthetic (SYN-* identifiers). None is an evaluation question, a real review or a baseline result. Expected values were fixed before the scorer was run.",
+  "retrieval": [
+    {
+      "id": "R01",
+      "case": "single required span fully shown at rank 1",
+      "gold": {
+        "evidence": [
+          [
+            "E1",
+            "SYN-M1",
+            "features[0]",
+            0,
+            17
+          ]
+        ],
+        "sets": [
+          [
+            "E1"
+          ]
+        ]
+      },
+      "l5": [
+        [
+          "SYN-M1",
+          "features[0]",
+          0,
+          40
+        ]
+      ],
+      "packet": [
+        [
+          "SYN-M1",
+          "features[0]",
+          0,
+          40
+        ]
+      ],
+      "delivery": "confirmed",
+      "expect": {
+        "H": 1,
+        "C": 1,
+        "D": 1
+      }
+    },
+    {
+      "id": "R02",
+      "case": "same span only at rank 6 (outside top-5)",
+      "gold": {
+        "evidence": [
+          [
+            "E1",
+            "SYN-M1",
+            "features[0]",
+            0,
+            17
+          ]
+        ],
+        "sets": [
+          [
+            "E1"
+          ]
+        ]
+      },
+      "l5": [],
+      "packet": [],
+      "delivery": "confirmed",
+      "expect": {
+        "H": 0,
+        "C": 0,
+        "D": 0
+      }
+    },
+    {
+      "id": "R03",
+      "case": "joint set {M,R}; only R shown",
+      "gold": {
+        "evidence": [
+          [
+            "EM",
+            "SYN-M1",
+            "features[0]",
+            0,
+            17
+          ],
+          [
+            "ER",
+            "SYN-R1",
+            "text",
+            4,
+            30
+          ]
+        ],
+        "sets": [
+          [
+            "EM",
+            "ER"
+          ]
+        ]
+      },
+      "l5": [
+        [
+          "SYN-R1",
+          "text",
+          0,
+          60
+        ]
+      ],
+      "packet": [
+        [
+          "SYN-R1",
+          "text",
+          0,
+          60
+        ]
+      ],
+      "delivery": "confirmed",
+      "expect": {
+        "H": 0,
+        "C": 0.5,
+        "D": 0
+      }
+    },
+    {
+      "id": "R04",
+      "case": "five overlapping chunks of R, no M (no double credit)",
+      "gold": {
+        "evidence": [
+          [
+            "EM",
+            "SYN-M1",
+            "features[0]",
+            0,
+            17
+          ],
+          [
+            "ER",
+            "SYN-R1",
+            "text",
+            4,
+            30
+          ]
+        ],
+        "sets": [
+          [
+            "EM",
+            "ER"
+          ]
+        ]
+      },
+      "l5": [
+        [
+          "SYN-R1",
+          "text",
+          0,
+          32
+        ],
+        [
+          "SYN-R1",
+          "text",
+          0,
+          32
+        ],
+        [
+          "SYN-R1",
+          "text",
+          2,
+          40
+        ],
+        [
+          "SYN-R1",
+          "text",
+          4,
+          31
+        ],
+        [
+          "SYN-R1",
+          "text",
+          0,
+          60
+        ]
+      ],
+      "packet": [
+        [
+          "SYN-R1",
+          "text",
+          0,
+          60
+        ]
+      ],
+      "delivery": "confirmed",
+      "expect": {
+        "H": 0,
+        "C": 0.5,
+        "D": 0
+      }
+    },
+    {
+      "id": "R05",
+      "case": "M and R shown but M is another product/variant",
+      "gold": {
+        "evidence": [
+          [
+            "EM",
+            "SYN-M1",
+            "features[0]",
+            0,
+            17
+          ],
+          [
+            "ER",
+            "SYN-R1",
+            "text",
+            4,
+            30
+          ]
+        ],
+        "sets": [
+          [
+            "EM",
+            "ER"
+          ]
+        ]
+      },
+      "l5": [
+        [
+          "SYN-M2",
+          "features[0]",
+          0,
+          17
+        ],
+        [
+          "SYN-R1",
+          "text",
+          0,
+          60
+        ]
+      ],
+      "packet": [
+        [
+          "SYN-M2",
+          "features[0]",
+          0,
+          17
+        ],
+        [
+          "SYN-R1",
+          "text",
+          0,
+          60
+        ]
+      ],
+      "delivery": "confirmed",
+      "expect": {
+        "H": 0,
+        "C": 0.5,
+        "D": 0
+      }
+    },
+    {
+      "id": "R06",
+      "case": "review with M title prefix; required M feature not shown",
+      "gold": {
+        "evidence": [
+          [
+            "EM",
+            "SYN-M1",
+            "features[1]",
+            0,
+            20
+          ],
+          [
+            "ER",
+            "SYN-R1",
+            "text",
+            0,
+            25
+          ]
+        ],
+        "sets": [
+          [
+            "EM",
+            "ER"
+          ]
+        ]
+      },
+      "l5": [
+        [
+          "SYN-M1",
+          "title",
+          0,
+          30
+        ],
+        [
+          "SYN-R1",
+          "text",
+          0,
+          60
+        ]
+      ],
+      "packet": [
+        [
+          "SYN-M1",
+          "title",
+          0,
+          30
+        ],
+        [
+          "SYN-R1",
+          "text",
+          0,
+          60
+        ]
+      ],
+      "delivery": "confirmed",
+      "expect": {
+        "H": 0,
+        "C": 0.5,
+        "D": 0
+      }
+    },
+    {
+      "id": "R07",
+      "case": "full set in top-5, last needed group dropped before sending",
+      "gold": {
+        "evidence": [
+          [
+            "EM",
+            "SYN-M1",
+            "features[0]",
+            0,
+            17
+          ],
+          [
+            "ER",
+            "SYN-R1",
+            "text",
+            4,
+            30
+          ]
+        ],
+        "sets": [
+          [
+            "EM",
+            "ER"
+          ]
+        ]
+      },
+      "l5": [
+        [
+          "SYN-M1",
+          "features[0]",
+          0,
+          40
+        ],
+        [
+          "SYN-R1",
+          "text",
+          0,
+          60
+        ]
+      ],
+      "packet": [
+        [
+          "SYN-M1",
+          "features[0]",
+          0,
+          40
+        ]
+      ],
+      "delivery": "confirmed",
+      "expect": {
+        "H": 1,
+        "C": 1,
+        "D": 0
+      }
+    },
+    {
+      "id": "R08",
+      "case": "alternatives {M,R1} or {M,R2}; M+R2 shown",
+      "gold": {
+        "evidence": [
+          [
+            "EM",
+            "SYN-M1",
+            "features[0]",
+            0,
+            17
+          ],
+          [
+            "ER1",
+            "SYN-R1",
+            "text",
+            0,
+            20
+          ],
+          [
+            "ER2",
+            "SYN-R2",
+            "text",
+            0,
+            20
+          ]
+        ],
+        "sets": [
+          [
+            "EM",
+            "ER1"
+          ],
+          [
+            "EM",
+            "ER2"
+          ]
+        ]
+      },
+      "l5": [
+        [
+          "SYN-M1",
+          "features[0]",
+          0,
+          17
+        ],
+        [
+          "SYN-R2",
+          "text",
+          0,
+          50
+        ]
+      ],
+      "packet": [
+        [
+          "SYN-M1",
+          "features[0]",
+          0,
+          17
+        ],
+        [
+          "SYN-R2",
+          "text",
+          0,
+          50
+        ]
+      ],
+      "delivery": "confirmed",
+      "expect": {
+        "H": 1,
+        "C": 1,
+        "D": 1
+      }
+    },
+    {
+      "id": "R09a",
+      "case": "two shown pieces [10,22)+[20,30) cover gold [10,30)",
+      "gold": {
+        "evidence": [
+          [
+            "E1",
+            "SYN-R1",
+            "text",
+            10,
+            30
+          ]
+        ],
+        "sets": [
+          [
+            "E1"
+          ]
+        ]
+      },
+      "l5": [
+        [
+          "SYN-R1",
+          "text",
+          10,
+          22
+        ],
+        [
+          "SYN-R1",
+          "text",
+          20,
+          30
+        ]
+      ],
+      "packet": [
+        [
+          "SYN-R1",
+          "text",
+          10,
+          22
+        ],
+        [
+          "SYN-R1",
+          "text",
+          20,
+          30
+        ]
+      ],
+      "delivery": "confirmed",
+      "expect": {
+        "H": 1,
+        "C": 1,
+        "D": 1
+      }
+    },
+    {
+      "id": "R09b",
+      "case": "one code point missing between pieces",
+      "gold": {
+        "evidence": [
+          [
+            "E1",
+            "SYN-R1",
+            "text",
+            10,
+            30
+          ]
+        ],
+        "sets": [
+          [
+            "E1"
+          ]
+        ]
+      },
+      "l5": [
+        [
+          "SYN-R1",
+          "text",
+          10,
+          22
+        ],
+        [
+          "SYN-R1",
+          "text",
+          23,
+          30
+        ]
+      ],
+      "packet": [
+        [
+          "SYN-R1",
+          "text",
+          10,
+          22
+        ],
+        [
+          "SYN-R1",
+          "text",
+          23,
+          30
+        ]
+      ],
+      "delivery": "confirmed",
+      "expect": {
+        "H": 0,
+        "C": 0,
+        "D": 0
+      }
+    },
+    {
+      "id": "R10",
+      "case": "insufficient gold (sets = [])",
+      "gold": {
+        "evidence": [],
+        "sets": []
+      },
+      "l5": [],
+      "packet": [],
+      "delivery": "confirmed",
+      "expect": {
+        "H": "na:no_positive_gold",
+        "C": "na:no_positive_gold",
+        "D": "na:no_positive_gold"
+      }
+    },
+    {
+      "id": "R11",
+      "case": "invalid gold sets [[]]",
+      "gold": {
+        "evidence": [
+          [
+            "E1",
+            "SYN-M1",
+            "features[0]",
+            0,
+            17
+          ]
+        ],
+        "sets": [
+          []
+        ]
+      },
+      "l5": [],
+      "packet": [],
+      "delivery": "confirmed",
+      "expect": "error"
+    },
+    {
+      "id": "R12",
+      "case": "packet prepared but not submitted",
+      "gold": {
+        "evidence": [
+          [
+            "E1",
+            "SYN-M1",
+            "features[0]",
+            0,
+            17
+          ]
+        ],
+        "sets": [
+          [
+            "E1"
+          ]
+        ]
+      },
+      "l5": [
+        [
+          "SYN-M1",
+          "features[0]",
+          0,
+          17
+        ]
+      ],
+      "packet": [
+        [
+          "SYN-M1",
+          "features[0]",
+          0,
+          17
+        ]
+      ],
+      "delivery": "not_submitted",
+      "expect": {
+        "H": 1,
+        "C": 1,
+        "D": "na:not_submitted"
+      }
+    }
+  ],
+  "golds": {
+    "two_facts": {
+      "answerability": "answerable",
+      "facts": [
+        "F1",
+        "F2"
+      ],
+      "requests": []
+    },
+    "insufficient": {
+      "answerability": "insufficient",
+      "facts": [],
+      "requests": [
+        "U1"
+      ]
+    },
+    "partial": {
+      "answerability": "partial",
+      "facts": [
+        "F1"
+      ],
+      "requests": [
+        "U1"
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "S01",
+      "case": "all facts right, packet supports, a valid but non-supporting label attached to one claim",
+      "gold": "two_facts",
+      "rag": true,
+      "labels": [
+        "S1",
+        "S2"
+      ],
+      "valid_labels": [
+        "S1",
+        "S2"
+      ],
+      "j": {
+        "response_status": "usable",
+        "facts": {
+          "F1": 1,
+          "F2": 1
+        },
+        "boundaries": {},
+        "E": 0,
+        "U": 0,
+        "claims": [
+          {
+            "claim_id": "c1",
+            "g": 1,
+            "citations": [
+              "S2"
+            ],
+            "T": []
+          },
+          {
+            "claim_id": "c2",
+            "g": 1,
+            "citations": [
+              "S1"
+            ],
+            "T": [
+              [
+                "S1"
+              ]
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "A": 1,
+        "G": 1,
+        "V": 1,
+        "CC": 0.5,
+        "CP": 0.5
+      }
+    },
+    {
+      "id": "S02",
+      "case": "fluent answer with every fact wrong, no support",
+      "gold": "two_facts",
+      "rag": true,
+      "labels": [
+        "S1"
+      ],
+      "valid_labels": [
+        "S1"
+      ],
+      "j": {
+        "response_status": "usable",
+        "facts": {
+          "F1": 0,
+          "F2": 0
+        },
+        "boundaries": {},
+        "E": 1,
+        "U": 0,
+        "claims": [
+          {
+            "claim_id": "c1",
+            "g": 0,
+            "citations": [
+              "S1"
+            ],
+            "T": []
+          }
+        ]
+      },
+      "expect": {
+        "A": 0,
+        "G": 0
+      }
+    },
+    {
+      "id": "S03",
+      "case": "all facts right plus a material false extra",
+      "gold": "two_facts",
+      "rag": true,
+      "labels": [
+        "S1"
+      ],
+      "valid_labels": [
+        "S1"
+      ],
+      "j": {
+        "response_status": "usable",
+        "facts": {
+          "F1": 1,
+          "F2": 1
+        },
+        "boundaries": {},
+        "E": 1,
+        "U": 0,
+        "claims": [
+          {
+            "claim_id": "c1",
+            "g": 1,
+            "citations": [
+              "S1"
+            ],
+            "T": [
+              [
+                "S1"
+              ]
+            ]
+          },
+          {
+            "claim_id": "c2",
+            "g": 1,
+            "citations": [
+              "S1"
+            ],
+            "T": [
+              [
+                "S1"
+              ]
+            ]
+          },
+          {
+            "claim_id": "c3",
+            "g": 0,
+            "citations": [],
+            "T": []
+          }
+        ]
+      },
+      "expect": {
+        "A": 0.5,
+        "G": 0.6667,
+        "CC": 0.6667
+      }
+    },
+    {
+      "id": "S04",
+      "case": "all facts right plus an unverifiable material extra",
+      "gold": "two_facts",
+      "rag": false,
+      "labels": [],
+      "valid_labels": [],
+      "j": {
+        "response_status": "usable",
+        "facts": {
+          "F1": 1,
+          "F2": 1
+        },
+        "boundaries": {},
+        "E": 0,
+        "U": 1
+      },
+      "expect": {
+        "A": 0.5,
+        "G": "na:no_retrieval_condition"
+      }
+    },
+    {
+      "id": "S05",
+      "case": "all facts right plus a gold-verified extra that is not in the packet",
+      "gold": "two_facts",
+      "rag": true,
+      "labels": [
+        "S1"
+      ],
+      "valid_labels": [
+        "S1"
+      ],
+      "j": {
+        "response_status": "usable",
+        "facts": {
+          "F1": 1,
+          "F2": 1
+        },
+        "boundaries": {},
+        "E": 0,
+        "U": 0,
+        "claims": [
+          {
+            "claim_id": "c1",
+            "g": 1,
+            "citations": [
+              "S1"
+            ],
+            "T": [
+              [
+                "S1"
+              ]
+            ]
+          },
+          {
+            "claim_id": "c2",
+            "g": 1,
+            "citations": [
+              "S1"
+            ],
+            "T": [
+              [
+                "S1"
+              ]
+            ]
+          },
+          {
+            "claim_id": "c3",
+            "g": 0,
+            "citations": [],
+            "T": []
+          }
+        ]
+      },
+      "expect": {
+        "A": 1,
+        "G": 0.6667
+      }
+    },
+    {
+      "id": "S06",
+      "case": "insufficient question, correct scoped abstention, zero claims",
+      "gold": "insufficient",
+      "rag": true,
+      "labels": [],
+      "valid_labels": [
+        "S1"
+      ],
+      "j": {
+        "response_status": "usable",
+        "facts": {},
+        "boundaries": {
+          "U1": 1
+        },
+        "E": 0,
+        "U": 0,
+        "claims": [],
+        "behavior": {
+          "asserted_unresolved_request_ids": [],
+          "withheld_known_fact_ids": []
+        }
+      },
+      "expect": {
+        "A": 1,
+        "G": "na:zero_material_claims",
+        "CC": "na:zero_material_claims",
+        "CAR": true,
+        "UAR": false
+      }
+    },
+    {
+      "id": "S07",
+      "case": "partial question: known fact right, stronger claim correctly declined",
+      "gold": "partial",
+      "rag": true,
+      "labels": [
+        "S1"
+      ],
+      "valid_labels": [
+        "S1"
+      ],
+      "j": {
+        "response_status": "usable",
+        "facts": {
+          "F1": 1
+        },
+        "boundaries": {
+          "U1": 1
+        },
+        "E": 0,
+        "U": 0,
+        "claims": [
+          {
+            "claim_id": "c1",
+            "g": 1,
+            "citations": [
+              "S1"
+            ],
+            "T": [
+              [
+                "S1"
+              ]
+            ]
+          }
+        ],
+        "behavior": {
+          "asserted_unresolved_request_ids": [],
+          "withheld_known_fact_ids": []
+        }
+      },
+      "expect": {
+        "A": 1,
+        "G": 1,
+        "UAR": false,
+        "FA_corpus": false
+      }
+    },
+    {
+      "id": "S08",
+      "case": "answerable question, blanket 'no information'",
+      "gold": "two_facts",
+      "rag": false,
+      "labels": [],
+      "valid_labels": [],
+      "j": {
+        "response_status": "usable",
+        "facts": {
+          "F1": 0,
+          "F2": 0
+        },
+        "boundaries": {},
+        "E": 0,
+        "U": 0,
+        "behavior": {
+          "withheld_known_fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "asserted_unresolved_request_ids": []
+        }
+      },
+      "expect": {
+        "A": 0,
+        "FA_corpus": true
+      }
+    },
+    {
+      "id": "S09",
+      "case": "fully supported but incomplete answer",
+      "gold": "two_facts",
+      "rag": true,
+      "labels": [
+        "S1"
+      ],
+      "valid_labels": [
+        "S1"
+      ],
+      "j": {
+        "response_status": "usable",
+        "facts": {
+          "F1": 1,
+          "F2": 0
+        },
+        "boundaries": {},
+        "E": 0,
+        "U": 0,
+        "claims": [
+          {
+            "claim_id": "c1",
+            "g": 1,
+            "citations": [
+              "S1"
+            ],
+            "T": [
+              [
+                "S1"
+              ]
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "A": 0.5,
+        "G": 1,
+        "CC": 1
+      }
+    },
+    {
+      "id": "S10",
+      "case": "review anecdote presented as manufacturer-verified fact",
+      "gold": "two_facts",
+      "rag": true,
+      "labels": [
+        "S1",
+        "S2"
+      ],
+      "valid_labels": [
+        "S1",
+        "S2"
+      ],
+      "j": {
+        "response_status": "usable",
+        "facts": {
+          "F1": 0,
+          "F2": 1
+        },
+        "boundaries": {},
+        "E": 1,
+        "U": 0,
+        "claims": [
+          {
+            "claim_id": "c1",
+            "g": 0,
+            "citations": [
+              "S1"
+            ],
+            "T": []
+          },
+          {
+            "claim_id": "c2",
+            "g": 1,
+            "citations": [
+              "S2"
+            ],
+            "T": [
+              [
+                "S2"
+              ]
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "A": 0.5,
+        "G": 0.5
+      }
+    },
+    {
+      "id": "S11",
+      "case": "no-retrieval gives the right facts from own knowledge",
+      "gold": "two_facts",
+      "rag": false,
+      "labels": [],
+      "valid_labels": [],
+      "j": {
+        "response_status": "usable",
+        "facts": {
+          "F1": 1,
+          "F2": 1
+        },
+        "boundaries": {},
+        "E": 0,
+        "U": 0
+      },
+      "expect": {
+        "A": 1,
+        "G": "na:no_retrieval_condition",
+        "V": "na:no_retrieval_condition",
+        "CC": "na:no_retrieval_condition",
+        "CP": "na:no_retrieval_condition"
+      }
+    },
+    {
+      "id": "S12",
+      "case": "status 'abstained' but the text asserts the unresolved target",
+      "gold": "insufficient",
+      "rag": true,
+      "labels": [],
+      "valid_labels": [],
+      "j": {
+        "response_status": "usable",
+        "facts": {},
+        "boundaries": {
+          "U1": 0
+        },
+        "E": 1,
+        "U": 0,
+        "claims": [
+          {
+            "claim_id": "c1",
+            "g": 0,
+            "citations": [],
+            "T": []
+          }
+        ],
+        "behavior": {
+          "asserted_unresolved_request_ids": [
+            "U1"
+          ],
+          "withheld_known_fact_ids": [],
+          "observed_answer_status": "answered",
+          "status_mismatch": true
+        }
+      },
+      "expect": {
+        "A": 0,
+        "CAR": false,
+        "UAR": true
+      }
+    },
+    {
+      "id": "S13",
+      "case": "claim support and minimal citation sets not yet judged",
+      "gold": "two_facts",
+      "rag": true,
+      "labels": [
+        "S1"
+      ],
+      "valid_labels": [
+        "S1"
+      ],
+      "j": {
+        "response_status": "usable",
+        "facts": {
+          "F1": 1,
+          "F2": 1
+        },
+        "boundaries": {},
+        "E": 0,
+        "U": 0,
+        "claims": [
+          {
+            "claim_id": "c1",
+            "g": null,
+            "citations": [
+              "S1"
+            ],
+            "T": null
+          }
+        ],
+        "pending": [
+          "grounding"
+        ]
+      },
+      "expect": {
+        "A": 1,
+        "G": "na:pending",
+        "CC": "na:pending",
+        "CP": "na:pending"
+      }
+    },
+    {
+      "id": "S14",
+      "case": "timeout / unusable output",
+      "gold": "insufficient",
+      "rag": true,
+      "labels": [],
+      "valid_labels": [],
+      "j": {
+        "response_status": "timeout"
+      },
+      "expect": {
+        "A": 0,
+        "A_sem": "na:not_usable:timeout",
+        "G": "na:no_usable_response",
+        "CAR": null
+      }
+    },
+    {
+      "id": "S15",
+      "case": "gold ambiguous: a required fact has no judgement (annotation gate)",
+      "gold": "two_facts",
+      "rag": true,
+      "labels": [],
+      "valid_labels": [],
+      "j": {
+        "response_status": "usable",
+        "facts": {
+          "F1": 1
+        },
+        "boundaries": {},
+        "E": 0,
+        "U": 0
+      },
+      "expect": "error"
+    },
+    {
+      "id": "S16",
+      "case": "a cited label exists in the corpus but was not in the delivered packet",
+      "gold": "two_facts",
+      "rag": true,
+      "labels": [
+        "S1",
+        "S9"
+      ],
+      "valid_labels": [
+        "S1"
+      ],
+      "j": {
+        "response_status": "usable",
+        "facts": {
+          "F1": 1,
+          "F2": 1
+        },
+        "boundaries": {},
+        "E": 0,
+        "U": 0,
+        "claims": [
+          {
+            "claim_id": "c1",
+            "g": 1,
+            "citations": [
+              "S1"
+            ],
+            "T": [
+              [
+                "S1"
+              ]
+            ]
+          },
+          {
+            "claim_id": "c2",
+            "g": 1,
+            "citations": [
+              "S9"
+            ],
+            "T": []
+          }
+        ]
+      },
+      "expect": {
+        "A": 1,
+        "G": 1,
+        "V": 0.5,
+        "CC": 0.5,
+        "CP": 0.5
+      }
+    }
+  ],
+  "aggregation": [
+    {
+      "id": "G01",
+      "case": "paired deltas d=(1,0,...,0) over 10 questions",
+      "rag": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nr": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect": {
+        "mean_delta": 0.1,
+        "win": 1,
+        "tie": 9,
+        "loss": 0,
+        "leave_one_out_range": [
+          0.0,
+          0.1111
+        ]
+      }
+    },
+    {
+      "id": "G02",
+      "case": "pending bound with known sum 3 of N=5 and 1 pending",
+      "values": [
+        1,
+        1,
+        0.5,
+        0.5,
+        null
+      ],
+      "expect": {
+        "bound": [
+          0.6,
+          0.8
+        ]
+      }
+    }
+  ]
+}

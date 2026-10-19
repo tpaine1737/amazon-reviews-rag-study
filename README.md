@@ -15,7 +15,9 @@ Stage 1 is in progress:
 - [x] Dense RAG baseline: documents/chunks (docs-v1), BGE + LanceDB exact index, retrieval and evidence packets (pack-v1), RAG-P1 / NR-P1 generation with validation and run records. Settings: [configs/baseline.toml](configs/baseline.toml).
 - [x] Evaluation set drafted (30 questions, 10 dev / 20 test) with exact evidence spans; rules in [evaluation/annotation_guidelines.md](evaluation/annotation_guidelines.md).
 - [ ] Blind human review and v1 freeze of the evaluation set.
-- [ ] Metrics, baselines, experiments, report.
+- [x] Metric specification, judgement rubric, deterministic scorer and synthetic validity suite ([evaluation/metric_spec.md](evaluation/metric_spec.md)).
+- [x] Gated development-baseline runner (blocked until the evaluation set is frozen) with an offline self-test.
+- [ ] Development baselines, weakness selection, hypotheses, experiments, final test, report.
 
 Decisions and their chronology are in [RESEARCH_LOG.md](RESEARCH_LOG.md).
 
@@ -58,6 +60,16 @@ uv run python -m rag_assessment.evalset dossier B0C9FZ39BL   # every canonical s
 uv run python -m rag_assessment.evalset build     # evaluation/drafts.json -> canonical files + automatic checks
 uv run python scripts/make_blind_review.py        # evaluation/review/blind_review.html for the blind second pass
 uv run python -m rag_assessment.evalset ingest ~/Downloads/blind_review_results.json   # apply review; freeze v1 if all accepted
+```
+
+## Metrics and development baseline
+
+```bash
+uv run python scripts/run_sanity_checks.py        # synthetic metric validity suite + adapter checks (must pass)
+uv run python scripts/selftest_baseline.py        # offline end-to-end self-test of the Stage 7 pipeline
+uv run python -m rag_assessment.baseline run      # gate check + planned call order (add --execute to run; needs a frozen eval set)
+uv run python -m rag_assessment.baseline sheets   # judgement sheets (correctness view with conditions masked) + judgments template
+uv run python -m rag_assessment.baseline score    # per-question scores, development_summary.json and CSVs, from saved outputs only
 ```
 
 Optional diagnostics:

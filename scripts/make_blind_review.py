@@ -76,8 +76,8 @@ pre{white-space:pre-wrap;font-size:12px;background:var(--bg);padding:8px;border-
 <header><h1>Kör kontrol · değerlendirme seti</h1><span class="meta">sürüm __VERSION__</span>
 <div class="bar"><i id="prog"></i></div><span id="count" class="meta"></span>
 <input id="reviewer" type="text" placeholder="Kontrol eden" style="width:160px">
-<button onclick="exportJSON()" class="primary">Sonuçları indir (JSON)</button></header>
-<main><div class="nav" id="nav"></div><div id="view"></div>
+<button onclick="exportJSON()" class="primary">Sonuçları indir (JSON)</button><button onclick="showJSON()">İndirme olmazsa: kopyala / göster</button></header>
+<main><div id="jsonbox" class="card" style="display:none"><b>Sonuç JSON</b> <span id="copystate" class="meta"></span><p class="meta">Panoya kopyalandıysa bir metin dosyasına yapıştırıp <code>~/Downloads/blind_review_results.json</code> olarak kaydet; kopyalanmadıysa aşağıdaki metnin tamamını seçip kopyala.</p><textarea id="jsontext" rows="8" readonly></textarea></div><div class="nav" id="nav"></div><div id="view"></div>
 <p class="meta">Önce kaynakları okuyup kendi kararını ver; gold ancak bundan sonra açılır ve ilk kararın kilitlenir. İlerleme bu tarayıcıda saklanır.</p></main>
 <script>
 const DATA = __DATA__; const KEY = "blind-review-__VERSION__";
@@ -133,6 +133,16 @@ function reveal() { const s = st(DATA[cur]); if (!s.first.answerability) return;
 function setDec(v) { const s = st(DATA[cur]); s.decision = v; s.decided_at = new Date().toISOString(); save(); }
 function setNote(v) { st(DATA[cur]).note = v; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 document.getElementById("reviewer").addEventListener("input", e => { S._reviewer = e.target.value; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (err) {} });
+function resultsJSON() {
+  return JSON.stringify({questions_version: "__VERSION__", reviewer: S._reviewer || "", exported_at: new Date().toISOString(),
+    review_mode: "independent_human_blind_review", results: DATA.map(q => ({question_id: q.qid, ...(S[q.qid] || {})}))}, null, 2);
+}
+async function showJSON() {
+  const text = resultsJSON(), box = document.getElementById("jsonbox"), ta = document.getElementById("jsontext");
+  box.style.display = "block"; ta.value = text; ta.select();
+  let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { try { ok = document.execCommand("copy"); } catch (e2) {} }
+  document.getElementById("copystate").textContent = ok ? "panoya kopyalandı" : "otomatik kopyalanamadı";
+}
 function exportJSON() {
   const out = {questions_version: "__VERSION__", reviewer: S._reviewer || "", exported_at: new Date().toISOString(),
     review_mode: "independent_human_blind_review", results: DATA.map(q => ({question_id: q.qid, ...(S[q.qid] || {})}))};

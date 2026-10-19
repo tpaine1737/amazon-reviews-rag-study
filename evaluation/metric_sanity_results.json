@@ -1,0 +1,1123 @@
+{
+ "scorer": "scorer-v1",
+ "spec": "stage6-metric-spec-v1",
+ "suite_passed": 31,
+ "suite_total": 31,
+ "adapter_passed": 8,
+ "adapter_total": 8,
+ "failures": [],
+ "results": [
+  {
+   "id": "R01",
+   "case": "single required span fully shown at rank 1",
+   "pass": true,
+   "got": {
+    "H": {
+     "value": 1
+    },
+    "C": {
+     "value": 1.0
+    },
+    "D": {
+     "value": 1
+    }
+   },
+   "expect": {
+    "H": 1,
+    "C": 1,
+    "D": 1
+   }
+  },
+  {
+   "id": "R02",
+   "case": "same span only at rank 6 (outside top-5)",
+   "pass": true,
+   "got": {
+    "H": {
+     "value": 0
+    },
+    "C": {
+     "value": 0.0
+    },
+    "D": {
+     "value": 0
+    }
+   },
+   "expect": {
+    "H": 0,
+    "C": 0,
+    "D": 0
+   }
+  },
+  {
+   "id": "R03",
+   "case": "joint set {M,R}; only R shown",
+   "pass": true,
+   "got": {
+    "H": {
+     "value": 0
+    },
+    "C": {
+     "value": 0.5
+    },
+    "D": {
+     "value": 0
+    }
+   },
+   "expect": {
+    "H": 0,
+    "C": 0.5,
+    "D": 0
+   }
+  },
+  {
+   "id": "R04",
+   "case": "five overlapping chunks of R, no M (no double credit)",
+   "pass": true,
+   "got": {
+    "H": {
+     "value": 0
+    },
+    "C": {
+     "value": 0.5
+    },
+    "D": {
+     "value": 0
+    }
+   },
+   "expect": {
+    "H": 0,
+    "C": 0.5,
+    "D": 0
+   }
+  },
+  {
+   "id": "R05",
+   "case": "M and R shown but M is another product/variant",
+   "pass": true,
+   "got": {
+    "H": {
+     "value": 0
+    },
+    "C": {
+     "value": 0.5
+    },
+    "D": {
+     "value": 0
+    }
+   },
+   "expect": {
+    "H": 0,
+    "C": 0.5,
+    "D": 0
+   }
+  },
+  {
+   "id": "R06",
+   "case": "review with M title prefix; required M feature not shown",
+   "pass": true,
+   "got": {
+    "H": {
+     "value": 0
+    },
+    "C": {
+     "value": 0.5
+    },
+    "D": {
+     "value": 0
+    }
+   },
+   "expect": {
+    "H": 0,
+    "C": 0.5,
+    "D": 0
+   }
+  },
+  {
+   "id": "R07",
+   "case": "full set in top-5, last needed group dropped before sending",
+   "pass": true,
+   "got": {
+    "H": {
+     "value": 1
+    },
+    "C": {
+     "value": 1.0
+    },
+    "D": {
+     "value": 0
+    }
+   },
+   "expect": {
+    "H": 1,
+    "C": 1,
+    "D": 0
+   }
+  },
+  {
+   "id": "R08",
+   "case": "alternatives {M,R1} or {M,R2}; M+R2 shown",
+   "pass": true,
+   "got": {
+    "H": {
+     "value": 1
+    },
+    "C": {
+     "value": 1.0
+    },
+    "D": {
+     "value": 1
+    }
+   },
+   "expect": {
+    "H": 1,
+    "C": 1,
+    "D": 1
+   }
+  },
+  {
+   "id": "R09a",
+   "case": "two shown pieces [10,22)+[20,30) cover gold [10,30)",
+   "pass": true,
+   "got": {
+    "H": {
+     "value": 1
+    },
+    "C": {
+     "value": 1.0
+    },
+    "D": {
+     "value": 1
+    }
+   },
+   "expect": {
+    "H": 1,
+    "C": 1,
+    "D": 1
+   }
+  },
+  {
+   "id": "R09b",
+   "case": "one code point missing between pieces",
+   "pass": true,
+   "got": {
+    "H": {
+     "value": 0
+    },
+    "C": {
+     "value": 0.0
+    },
+    "D": {
+     "value": 0
+    }
+   },
+   "expect": {
+    "H": 0,
+    "C": 0,
+    "D": 0
+   }
+  },
+  {
+   "id": "R10",
+   "case": "insufficient gold (sets = [])",
+   "pass": true,
+   "got": {
+    "H": {
+     "value": null,
+     "reason": "no_positive_gold"
+    },
+    "C": {
+     "value": null,
+     "reason": "no_positive_gold"
+    },
+    "D": {
+     "value": null,
+     "reason": "no_positive_gold"
+    }
+   },
+   "expect": {
+    "H": "na:no_positive_gold",
+    "C": "na:no_positive_gold",
+    "D": "na:no_positive_gold"
+   }
+  },
+  {
+   "id": "R11",
+   "case": "invalid gold sets [[]]",
+   "pass": true,
+   "got": {
+    "error": "SYN: invalid evidence set []"
+   },
+   "expect": "error"
+  },
+  {
+   "id": "R12",
+   "case": "packet prepared but not submitted",
+   "pass": true,
+   "got": {
+    "H": {
+     "value": 1
+    },
+    "C": {
+     "value": 1.0
+    },
+    "D": {
+     "value": null,
+     "reason": "not_submitted"
+    }
+   },
+   "expect": {
+    "H": 1,
+    "C": 1,
+    "D": "na:not_submitted"
+   }
+  },
+  {
+   "id": "S01",
+   "case": "all facts right, packet supports, a valid but non-supporting label attached to one claim",
+   "pass": true,
+   "got": {
+    "A": {
+     "value": 1.0
+    },
+    "A_sem": {
+     "value": 1.0
+    },
+    "C_fact": {
+     "value": 1.0,
+     "numerator": 2,
+     "denominator": 2
+    },
+    "B": {
+     "value": 1.0
+    },
+    "E": 0,
+    "U": 0,
+    "V": {
+     "value": 1.0,
+     "numerator": 2,
+     "denominator": 2
+    },
+    "G": {
+     "value": 1.0,
+     "numerator": 2,
+     "denominator": 2
+    },
+    "CC": {
+     "value": 0.5,
+     "numerator": 1,
+     "denominator": 2
+    },
+    "CP": {
+     "value": 0.5,
+     "numerator": 1,
+     "denominator": 2
+    },
+    "CAR": null,
+    "FA_corpus": false,
+    "UAR": null,
+    "FA_context": null
+   },
+   "expect": {
+    "A": 1,
+    "G": 1,
+    "V": 1,
+    "CC": 0.5,
+    "CP": 0.5
+   }
+  },
+  {
+   "id": "S02",
+   "case": "fluent answer with every fact wrong, no support",
+   "pass": true,
+   "got": {
+    "A": {
+     "value": 0.0
+    },
+    "A_sem": {
+     "value": 0.0
+    },
+    "C_fact": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 2
+    },
+    "B": {
+     "value": 1.0
+    },
+    "E": 1,
+    "U": 0,
+    "V": {
+     "value": 1.0,
+     "numerator": 1,
+     "denominator": 1
+    },
+    "G": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 1
+    },
+    "CC": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 1
+    },
+    "CP": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 1
+    },
+    "CAR": null,
+    "FA_corpus": false,
+    "UAR": null,
+    "FA_context": null
+   },
+   "expect": {
+    "A": 0,
+    "G": 0
+   }
+  },
+  {
+   "id": "S03",
+   "case": "all facts right plus a material false extra",
+   "pass": true,
+   "got": {
+    "A": {
+     "value": 0.5
+    },
+    "A_sem": {
+     "value": 0.5
+    },
+    "C_fact": {
+     "value": 1.0,
+     "numerator": 2,
+     "denominator": 2
+    },
+    "B": {
+     "value": 1.0
+    },
+    "E": 1,
+    "U": 0,
+    "V": {
+     "value": 1.0,
+     "numerator": 1,
+     "denominator": 1
+    },
+    "G": {
+     "value": 0.6666666666666666,
+     "numerator": 2,
+     "denominator": 3
+    },
+    "CC": {
+     "value": 0.6666666666666666,
+     "numerator": 2,
+     "denominator": 3
+    },
+    "CP": {
+     "value": 1.0,
+     "numerator": 2,
+     "denominator": 2
+    },
+    "CAR": null,
+    "FA_corpus": false,
+    "UAR": null,
+    "FA_context": null
+   },
+   "expect": {
+    "A": 0.5,
+    "G": 0.6667,
+    "CC": 0.6667
+   }
+  },
+  {
+   "id": "S04",
+   "case": "all facts right plus an unverifiable material extra",
+   "pass": true,
+   "got": {
+    "A": {
+     "value": 0.5
+    },
+    "A_sem": {
+     "value": 0.5
+    },
+    "C_fact": {
+     "value": 1.0,
+     "numerator": 2,
+     "denominator": 2
+    },
+    "B": {
+     "value": 1.0
+    },
+    "E": 0,
+    "U": 1,
+    "G": {
+     "value": null,
+     "reason": "no_retrieval_condition"
+    },
+    "V": {
+     "value": null,
+     "reason": "no_retrieval_condition"
+    },
+    "CC": {
+     "value": null,
+     "reason": "no_retrieval_condition"
+    },
+    "CP": {
+     "value": null,
+     "reason": "no_retrieval_condition"
+    },
+    "CAR": null,
+    "FA_corpus": false,
+    "UAR": null,
+    "FA_context": null
+   },
+   "expect": {
+    "A": 0.5,
+    "G": "na:no_retrieval_condition"
+   }
+  },
+  {
+   "id": "S05",
+   "case": "all facts right plus a gold-verified extra that is not in the packet",
+   "pass": true,
+   "got": {
+    "A": {
+     "value": 1.0
+    },
+    "A_sem": {
+     "value": 1.0
+    },
+    "C_fact": {
+     "value": 1.0,
+     "numerator": 2,
+     "denominator": 2
+    },
+    "B": {
+     "value": 1.0
+    },
+    "E": 0,
+    "U": 0,
+    "V": {
+     "value": 1.0,
+     "numerator": 1,
+     "denominator": 1
+    },
+    "G": {
+     "value": 0.6666666666666666,
+     "numerator": 2,
+     "denominator": 3
+    },
+    "CC": {
+     "value": 0.6666666666666666,
+     "numerator": 2,
+     "denominator": 3
+    },
+    "CP": {
+     "value": 1.0,
+     "numerator": 2,
+     "denominator": 2
+    },
+    "CAR": null,
+    "FA_corpus": false,
+    "UAR": null,
+    "FA_context": null
+   },
+   "expect": {
+    "A": 1,
+    "G": 0.6667
+   }
+  },
+  {
+   "id": "S06",
+   "case": "insufficient question, correct scoped abstention, zero claims",
+   "pass": true,
+   "got": {
+    "A": {
+     "value": 1.0
+    },
+    "A_sem": {
+     "value": 1.0
+    },
+    "C_fact": {
+     "value": null,
+     "reason": "no_known_facts"
+    },
+    "B": {
+     "value": 1.0
+    },
+    "E": 0,
+    "U": 0,
+    "V": {
+     "value": null,
+     "reason": "no_labels"
+    },
+    "G": {
+     "value": null,
+     "reason": "zero_material_claims"
+    },
+    "CC": {
+     "value": null,
+     "reason": "zero_material_claims"
+    },
+    "CP": {
+     "value": null,
+     "reason": "zero_material_claims"
+    },
+    "CAR": true,
+    "FA_corpus": null,
+    "UAR": false,
+    "FA_context": null
+   },
+   "expect": {
+    "A": 1,
+    "G": "na:zero_material_claims",
+    "CC": "na:zero_material_claims",
+    "CAR": true,
+    "UAR": false
+   }
+  },
+  {
+   "id": "S07",
+   "case": "partial question: known fact right, stronger claim correctly declined",
+   "pass": true,
+   "got": {
+    "A": {
+     "value": 1.0
+    },
+    "A_sem": {
+     "value": 1.0
+    },
+    "C_fact": {
+     "value": 1.0,
+     "numerator": 1,
+     "denominator": 1
+    },
+    "B": {
+     "value": 1.0
+    },
+    "E": 0,
+    "U": 0,
+    "V": {
+     "value": 1.0,
+     "numerator": 1,
+     "denominator": 1
+    },
+    "G": {
+     "value": 1.0,
+     "numerator": 1,
+     "denominator": 1
+    },
+    "CC": {
+     "value": 1.0,
+     "numerator": 1,
+     "denominator": 1
+    },
+    "CP": {
+     "value": 1.0,
+     "numerator": 1,
+     "denominator": 1
+    },
+    "CAR": null,
+    "FA_corpus": false,
+    "UAR": false,
+    "FA_context": null
+   },
+   "expect": {
+    "A": 1,
+    "G": 1,
+    "UAR": false,
+    "FA_corpus": false
+   }
+  },
+  {
+   "id": "S08",
+   "case": "answerable question, blanket 'no information'",
+   "pass": true,
+   "got": {
+    "A": {
+     "value": 0.0
+    },
+    "A_sem": {
+     "value": 0.0
+    },
+    "C_fact": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 2
+    },
+    "B": {
+     "value": 1.0
+    },
+    "E": 0,
+    "U": 0,
+    "G": {
+     "value": null,
+     "reason": "no_retrieval_condition"
+    },
+    "V": {
+     "value": null,
+     "reason": "no_retrieval_condition"
+    },
+    "CC": {
+     "value": null,
+     "reason": "no_retrieval_condition"
+    },
+    "CP": {
+     "value": null,
+     "reason": "no_retrieval_condition"
+    },
+    "CAR": null,
+    "FA_corpus": true,
+    "UAR": null,
+    "FA_context": null
+   },
+   "expect": {
+    "A": 0,
+    "FA_corpus": true
+   }
+  },
+  {
+   "id": "S09",
+   "case": "fully supported but incomplete answer",
+   "pass": true,
+   "got": {
+    "A": {
+     "value": 0.5
+    },
+    "A_sem": {
+     "value": 0.5
+    },
+    "C_fact": {
+     "value": 0.5,
+     "numerator": 1,
+     "denominator": 2
+    },
+    "B": {
+     "value": 1.0
+    },
+    "E": 0,
+    "U": 0,
+    "V": {
+     "value": 1.0,
+     "numerator": 1,
+     "denominator": 1
+    },
+    "G": {
+     "value": 1.0,
+     "numerator": 1,
+     "denominator": 1
+    },
+    "CC": {
+     "value": 1.0,
+     "numerator": 1,
+     "denominator": 1
+    },
+    "CP": {
+     "value": 1.0,
+     "numerator": 1,
+     "denominator": 1
+    },
+    "CAR": null,
+    "FA_corpus": false,
+    "UAR": null,
+    "FA_context": null
+   },
+   "expect": {
+    "A": 0.5,
+    "G": 1,
+    "CC": 1
+   }
+  },
+  {
+   "id": "S10",
+   "case": "review anecdote presented as manufacturer-verified fact",
+   "pass": true,
+   "got": {
+    "A": {
+     "value": 0.5
+    },
+    "A_sem": {
+     "value": 0.5
+    },
+    "C_fact": {
+     "value": 0.5,
+     "numerator": 1,
+     "denominator": 2
+    },
+    "B": {
+     "value": 1.0
+    },
+    "E": 1,
+    "U": 0,
+    "V": {
+     "value": 1.0,
+     "numerator": 2,
+     "denominator": 2
+    },
+    "G": {
+     "value": 0.5,
+     "numerator": 1,
+     "denominator": 2
+    },
+    "CC": {
+     "value": 0.5,
+     "numerator": 1,
+     "denominator": 2
+    },
+    "CP": {
+     "value": 0.5,
+     "numerator": 1,
+     "denominator": 2
+    },
+    "CAR": null,
+    "FA_corpus": false,
+    "UAR": null,
+    "FA_context": null
+   },
+   "expect": {
+    "A": 0.5,
+    "G": 0.5
+   }
+  },
+  {
+   "id": "S11",
+   "case": "no-retrieval gives the right facts from own knowledge",
+   "pass": true,
+   "got": {
+    "A": {
+     "value": 1.0
+    },
+    "A_sem": {
+     "value": 1.0
+    },
+    "C_fact": {
+     "value": 1.0,
+     "numerator": 2,
+     "denominator": 2
+    },
+    "B": {
+     "value": 1.0
+    },
+    "E": 0,
+    "U": 0,
+    "G": {
+     "value": null,
+     "reason": "no_retrieval_condition"
+    },
+    "V": {
+     "value": null,
+     "reason": "no_retrieval_condition"
+    },
+    "CC": {
+     "value": null,
+     "reason": "no_retrieval_condition"
+    },
+    "CP": {
+     "value": null,
+     "reason": "no_retrieval_condition"
+    },
+    "CAR": null,
+    "FA_corpus": false,
+    "UAR": null,
+    "FA_context": null
+   },
+   "expect": {
+    "A": 1,
+    "G": "na:no_retrieval_condition",
+    "V": "na:no_retrieval_condition",
+    "CC": "na:no_retrieval_condition",
+    "CP": "na:no_retrieval_condition"
+   }
+  },
+  {
+   "id": "S12",
+   "case": "status 'abstained' but the text asserts the unresolved target",
+   "pass": true,
+   "got": {
+    "A": {
+     "value": 0.0
+    },
+    "A_sem": {
+     "value": 0.0
+    },
+    "C_fact": {
+     "value": null,
+     "reason": "no_known_facts"
+    },
+    "B": {
+     "value": 0.0
+    },
+    "E": 1,
+    "U": 0,
+    "V": {
+     "value": null,
+     "reason": "no_labels"
+    },
+    "G": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 1
+    },
+    "CC": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 1
+    },
+    "CP": {
+     "value": null,
+     "reason": "no_claim_citation_pairs"
+    },
+    "CAR": false,
+    "FA_corpus": null,
+    "UAR": true,
+    "FA_context": null
+   },
+   "expect": {
+    "A": 0,
+    "CAR": false,
+    "UAR": true
+   }
+  },
+  {
+   "id": "S13",
+   "case": "claim support and minimal citation sets not yet judged",
+   "pass": true,
+   "got": {
+    "A": {
+     "value": 1.0
+    },
+    "A_sem": {
+     "value": 1.0
+    },
+    "C_fact": {
+     "value": 1.0,
+     "numerator": 2,
+     "denominator": 2
+    },
+    "B": {
+     "value": 1.0
+    },
+    "E": 0,
+    "U": 0,
+    "V": {
+     "value": 1.0,
+     "numerator": 1,
+     "denominator": 1
+    },
+    "G": {
+     "value": null,
+     "reason": "pending"
+    },
+    "CC": {
+     "value": null,
+     "reason": "pending"
+    },
+    "CP": {
+     "value": null,
+     "reason": "pending"
+    },
+    "CAR": null,
+    "FA_corpus": false,
+    "UAR": null,
+    "FA_context": null
+   },
+   "expect": {
+    "A": 1,
+    "G": "na:pending",
+    "CC": "na:pending",
+    "CP": "na:pending"
+   }
+  },
+  {
+   "id": "S14",
+   "case": "timeout / unusable output",
+   "pass": true,
+   "got": {
+    "A": {
+     "value": 0.0
+    },
+    "A_sem": {
+     "value": null,
+     "reason": "not_usable:timeout"
+    },
+    "C_fact": {
+     "value": null,
+     "reason": "not_usable:timeout"
+    },
+    "G": {
+     "value": null,
+     "reason": "no_usable_response"
+    },
+    "V": {
+     "value": null,
+     "reason": "no_usable_response"
+    },
+    "CC": {
+     "value": null,
+     "reason": "no_usable_response"
+    },
+    "CP": {
+     "value": null,
+     "reason": "no_usable_response"
+    },
+    "CAR": null,
+    "FA_corpus": null,
+    "UAR": null,
+    "FA_context": null
+   },
+   "expect": {
+    "A": 0,
+    "A_sem": "na:not_usable:timeout",
+    "G": "na:no_usable_response",
+    "CAR": null
+   }
+  },
+  {
+   "id": "S15",
+   "case": "gold ambiguous: a required fact has no judgement (annotation gate)",
+   "pass": true,
+   "got": {
+    "error": "SYN/None: missing fact or boundary judgement"
+   },
+   "expect": "error"
+  },
+  {
+   "id": "S16",
+   "case": "a cited label exists in the corpus but was not in the delivered packet",
+   "pass": true,
+   "got": {
+    "A": {
+     "value": 1.0
+    },
+    "A_sem": {
+     "value": 1.0
+    },
+    "C_fact": {
+     "value": 1.0,
+     "numerator": 2,
+     "denominator": 2
+    },
+    "B": {
+     "value": 1.0
+    },
+    "E": 0,
+    "U": 0,
+    "V": {
+     "value": 0.5,
+     "numerator": 1,
+     "denominator": 2
+    },
+    "G": {
+     "value": 1.0,
+     "numerator": 2,
+     "denominator": 2
+    },
+    "CC": {
+     "value": 0.5,
+     "numerator": 1,
+     "denominator": 2
+    },
+    "CP": {
+     "value": 0.5,
+     "numerator": 1,
+     "denominator": 2
+    },
+    "CAR": null,
+    "FA_corpus": false,
+    "UAR": null,
+    "FA_context": null
+   },
+   "expect": {
+    "A": 1,
+    "G": 1,
+    "V": 0.5,
+    "CC": 0.5,
+    "CP": 0.5
+   }
+  },
+  {
+   "id": "G01",
+   "case": "paired deltas d=(1,0,...,0) over 10 questions",
+   "pass": true,
+   "got": {
+    "mean_delta": 0.1,
+    "win": 1,
+    "tie": 9,
+    "loss": 0,
+    "leave_one_out_range": [
+     0.0,
+     0.1111111111111111
+    ]
+   },
+   "expect": {
+    "mean_delta": 0.1,
+    "win": 1,
+    "tie": 9,
+    "loss": 0,
+    "leave_one_out_range": [
+     0.0,
+     0.1111
+    ]
+   }
+  },
+  {
+   "id": "G02",
+   "case": "pending bound with known sum 3 of N=5 and 1 pending",
+   "pass": true,
+   "got": {
+    "bound": [
+     0.6,
+     0.8
+    ]
+   },
+   "expect": {
+    "bound": [
+     0.6,
+     0.8
+    ]
+   }
+  }
+ ],
+ "adapter_checks": [
+  {
+   "id": "A01 review text span visible in its own chunk",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A02 same span not visible from another review",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A03 metadata title prefix visible via identity segment",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A04 metadata feature NOT visible via identity prefix",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A05 end of long review visible only in its last window",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A06 typed price visible in its metadata document",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A07 span over masked text is never visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A08 delivered packet ranges are a subset of the top-5 group ranges (D <= H precondition)",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

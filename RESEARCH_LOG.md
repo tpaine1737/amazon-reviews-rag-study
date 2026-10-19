@@ -139,4 +139,25 @@ joint-necessity checks (8) and scope audits (6). No retrieval or model output wa
 were partly unblinded in chat before review (`evaluation/blinding_notes.json`). Blind review page:
 `scripts/make_blind_review.py` → `evaluation/review/blind_review.html` (git-ignored).
 
-No baseline runs, hypotheses or predictions yet.
+## 2026-10-19 — Stages 6–7: metric specification and gated baseline protocol
+
+**Input:** Stage 6–7 report (GPT 6,
+[docs/stage6-7-evaluation-baseline-research-report-tr.md](docs/stage6-7-evaluation-baseline-research-report-tr.md)).
+Primary sources it relies on for the metric choices: TREC methodology and Buckley & Voorhees 2004
+(registered-gold coverage, unjudged ≠ irrelevant), KILT (answer vs provenance), FActScore (atomic
+facts), ALCE and AIS (citation support vs correctness), "Correctness is not Faithfulness in RAG
+Attributions" (textual support ≠ causal source use), SQuAD 2.0, Selective QA and UAEval4RAG
+(abstention behaviour), MT-Bench judge biases and the 2026 rubric-artifact study (no default LLM
+judge), Dror et al. 2018 (no inferential test on a purposive 10/20 set).
+
+**Decisions (user):** keep earlier generator/ID/token-count decisions; build Stage 6 now and hold
+the dev baseline until the evaluation set is blind-reviewed and frozen; Claude judges first, the
+user second-reviews; adopt the report's metric spec as written.
+
+**Built:** metric_spec.md, judgment_rubric.md, scorer-v1, synthetic suite (31/31) and adapter
+checks (8/8), gated baseline runner with offline self-test (10/10). A mutation test exposed a gap
+in the suite (invalid labels counted as valid went unnoticed); S16 closes it. Packing fix
+pack-v1.1 for truncated title prefixes.
+
+**Waiting on:** blind review → evaluation freeze → dev baseline (20 calls) → judgements → weakness
+selection. No baseline runs, hypotheses or predictions yet.

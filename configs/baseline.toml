@@ -34,7 +34,7 @@ final_k = 5
 overfetch = 50                   # rows read before the (distance, chunk_id) sort; grows on boundary ties
 
 [packing]
-version = "pack-v1"
+version = "pack-v1.1"
 evidence_token_budget = 3000     # Gemini tokens for the evidence blocks
 input_token_budget = 4096        # whole request input
 schema_overhead_reserve = 512

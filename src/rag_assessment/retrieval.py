@@ -24,7 +24,7 @@ import lancedb
 from rag_assessment.config import ROOT, load_config
 from rag_assessment.index import encode, load_encoder
 
-PACKET_VERSION = "pack-v1"
+PACKET_VERSION = "pack-v1.1"  # v1.1: drop a repeated title line only if the full title was shown
 _WS = re.compile(r"\s+")
 
 
@@ -71,7 +71,8 @@ class Retriever:
     def _render(self, selected: list[dict]) -> dict:
         labels, segments = {}, []
         citation_map = defaultdict(lambda: {"segments": []})
-        title_shown: set[str] = set()
+        title_shown: set[str] = set()       # any title text displayed for this metadata source
+        full_title_shown: set[str] = set()  # the complete title displayed (not a truncated prefix)
 
         def label_for(source_id: str, source_type: str, parent: str) -> str:
             if source_id not in labels:
@@ -93,17 +94,20 @@ class Retriever:
                     segments.append({"label": mlab, "source_id": ident["source_id"], "source_type": "metadata", "origin": "identity_prefix", "chunk_id": c["chunk_id"], "text": text})
                     citation_map[mlab]["segments"].append({"chunk_id": c["chunk_id"], "origin": "identity_prefix", "field_paths": ["title"], "truncated": ident["truncated"]})
                     title_shown.add(ident["source_id"])
+                    if not ident["truncated"]:
+                        full_title_shown.add(ident["source_id"])
             else:
                 lab = label_for(c["source_id"], "metadata", c["parent_asin"])
                 body, span, paths = c["body_text"], list(c["body_span"]), list(c["field_paths"])
-                if paths and paths[0] == "title" and c["source_id"] in title_shown and len(paths) > 1:
-                    cut = body.index("\n") + 1  # title already displayed as identity: show only new lines
+                if paths and paths[0] == "title" and c["source_id"] in full_title_shown and len(paths) > 1:
+                    cut = body.index("\n") + 1  # full title already displayed as identity: show only new lines
                     body, span, paths = body[cut:], [span[0] + cut, span[1]], paths[1:]
                 text = f"[{lab}] {c['display_header']}\n{body}"
                 segments.append({"label": lab, "source_id": c["source_id"], "source_type": "metadata", "origin": "dense_hit", "chunk_id": c["chunk_id"], "text": text})
                 citation_map[lab]["segments"].append({"chunk_id": c["chunk_id"], "origin": "dense_hit", "field_paths": paths, "body_span": span})
                 if "title" in paths:
                     title_shown.add(c["source_id"])
+                    full_title_shown.add(c["source_id"])
 
         context = "\n\n".join(s["text"] for s in segments)
         return {"segments": segments, "citation_map": dict(citation_map), "context_text": context}
