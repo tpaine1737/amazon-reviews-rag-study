@@ -52,3 +52,6 @@ runs/cache/
 
 # Blind review page (regenerable; embeds full product dossiers)
 evaluation/review/
+
+# generated second-review page (results are copied into runs/ on ingest)
+analysis/second_review/

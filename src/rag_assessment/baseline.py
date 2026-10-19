@@ -248,6 +248,31 @@ def score(questions=None, run_rag=RUN_RAG, run_nr=RUN_NR, judgments_path=None, a
     return summary
 
 
+def review(path: Path, judgments_path: Path = RUN_RAG.parent / "judgments.jsonl") -> dict:
+    """Apply the exported second-review page results (scripts/make_second_review.py) to judgments.jsonl.
+    Agreed rows are marked reviewed; disagreements are listed for resolution against the sources."""
+    res = json.loads(Path(path).read_text())
+    version = hashlib.sha256(judgments_path.read_bytes()).hexdigest()[:12]
+    if res["judgments_version"] != version:
+        raise SystemExit(f"review was made on judgments {res['judgments_version']}, current file is {version}; regenerate the page")
+    (judgments_path.parent / "second_review_results.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n")
+    by = {(r["question_id"], r["condition"]): r for r in res["results"]}
+    rows, disputed, missing = load_jsonl(judgments_path), [], []
+    for j in rows:
+        if not j["judge"].get("second_review_required"):
+            continue
+        r = by.get((j["question_id"], j["condition"])) or {}
+        if r.get("decision") not in ("agree", "disagree"):
+            missing.append([j["question_id"], j["condition"]])
+            continue
+        j["judge"].update(second_reviewer=res.get("reviewer") or "user", review_outcome="agreed" if r["decision"] == "agree" else "disputed",
+                          review_note=r.get("note", ""), reviewed_at=r.get("decided_at"))
+        if r["decision"] == "disagree":
+            disputed.append({"question_id": j["question_id"], "condition": j["condition"], "note": r.get("note", "")})
+    write_jsonl(judgments_path, rows)
+    return {"reviewed": sum(1 for j in rows if j["judge"].get("review_outcome")), "disputed": disputed, "missing": missing}
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     if cmd == "run":
@@ -256,3 +281,5 @@ if __name__ == "__main__":
         print(json.dumps(sheets(), indent=1))
     elif cmd == "score":
         print(json.dumps(score(), indent=1, default=str))
+    elif cmd == "review":
+        print(json.dumps(review(Path(sys.argv[2])), indent=1))

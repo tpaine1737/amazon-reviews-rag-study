@@ -17,7 +17,8 @@ Stage 1 is in progress:
 - [x] Blind second pass by the user (Codex-assisted, disclosed) and eval-v1 freeze ([evaluation/evaluation_manifest.json](evaluation/evaluation_manifest.json)): answerability agreement 30/30, 29 accepted, 1 revised.
 - [x] Metric specification, judgement rubric, deterministic scorer and synthetic validity suite ([evaluation/metric_spec.md](evaluation/metric_spec.md)).
 - [x] Gated development-baseline runner (needs the frozen evaluation set and a passing sanity suite; both gates now pass) with an offline self-test.
-- [ ] Development baselines, weakness selection, hypotheses, experiments, final test, report.
+- [x] Development baselines run (RAG and no-retrieval, 20/20 calls), judged (Claude first pass, user second review on 14 rows) and scored: RAG A 0.85 vs no-retrieval 0.15.
+- [ ] Weakness selection, hypotheses, experiments, final test, report.
 
 Decisions and their chronology are in [RESEARCH_LOG.md](RESEARCH_LOG.md).
 
@@ -70,6 +71,8 @@ uv run python scripts/selftest_baseline.py        # offline end-to-end self-test
 uv run python -m rag_assessment.baseline run      # gate check + planned call order (add --execute to run; needs a frozen eval set)
 uv run python -m rag_assessment.baseline sheets   # judgement sheets (correctness view with conditions masked) + judgments template
 uv run python -m rag_assessment.baseline score    # per-question scores, development_summary.json and CSVs, from saved outputs only
+uv run python scripts/make_second_review.py       # analysis/second_review/second_review.html for the user's second review
+uv run python -m rag_assessment.baseline review ~/Downloads/second_review_results.json   # apply the second review
 ```
 
 Optional diagnostics:

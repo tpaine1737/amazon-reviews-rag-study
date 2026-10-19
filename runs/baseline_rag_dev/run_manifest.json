@@ -1,0 +1,206 @@
+{
+  "protocol": "stage7-baseline-protocol-v1",
+  "run_id": "dev-baseline-20261019T144052Z",
+  "started_utc": "2026-10-19T14:40:52+00:00",
+  "finished_utc": "2026-10-19T14:42:32+00:00",
+  "config_sha256": "6f1be81144821779bfbaf3cfb08534ad019cc90b639308cc94cba04b0b26d9cd",
+  "evaluation_manifest_sha256": "c0776ad9d9fd14946f2185828e15ee358e8cf2c18b267bbb95665183709eba02",
+  "generator": {
+    "provider": "gemini-developer-api",
+    "endpoint": "generateContent",
+    "model": "gemini-3.5-flash-lite",
+    "thinking_level": "LOW",
+    "max_output_tokens": 2048,
+    "max_words": 180,
+    "prompt_rag": "RAG-P1",
+    "prompt_nr": "NR-P1",
+    "timeout_s": 90,
+    "transient_retries_per_request": 1,
+    "global_retry_reserve": 20,
+    "min_request_interval_s": 4.5
+  },
+  "planned_order": [
+    [
+      "q-669d4b41",
+      [
+        "B",
+        "NR"
+      ]
+    ],
+    [
+      "q-ca3347cc",
+      [
+        "B",
+        "NR"
+      ]
+    ],
+    [
+      "q-a2096f94",
+      [
+        "B",
+        "NR"
+      ]
+    ],
+    [
+      "q-966ed90a",
+      [
+        "NR",
+        "B"
+      ]
+    ],
+    [
+      "q-74fe36fc",
+      [
+        "B",
+        "NR"
+      ]
+    ],
+    [
+      "q-2bf2857e",
+      [
+        "NR",
+        "B"
+      ]
+    ],
+    [
+      "q-719acc65",
+      [
+        "B",
+        "NR"
+      ]
+    ],
+    [
+      "q-87c81127",
+      [
+        "NR",
+        "B"
+      ]
+    ],
+    [
+      "q-588c8a6a",
+      [
+        "NR",
+        "B"
+      ]
+    ],
+    [
+      "q-8c5ddc2d",
+      [
+        "NR",
+        "B"
+      ]
+    ]
+  ],
+  "actual_order": [
+    [
+      "q-669d4b41",
+      "B",
+      "completed"
+    ],
+    [
+      "q-669d4b41",
+      "NR",
+      "completed"
+    ],
+    [
+      "q-ca3347cc",
+      "B",
+      "completed"
+    ],
+    [
+      "q-ca3347cc",
+      "NR",
+      "completed"
+    ],
+    [
+      "q-a2096f94",
+      "B",
+      "completed"
+    ],
+    [
+      "q-a2096f94",
+      "NR",
+      "completed"
+    ],
+    [
+      "q-966ed90a",
+      "NR",
+      "completed"
+    ],
+    [
+      "q-966ed90a",
+      "B",
+      "completed"
+    ],
+    [
+      "q-74fe36fc",
+      "B",
+      "completed"
+    ],
+    [
+      "q-74fe36fc",
+      "NR",
+      "completed"
+    ],
+    [
+      "q-2bf2857e",
+      "NR",
+      "completed"
+    ],
+    [
+      "q-2bf2857e",
+      "B",
+      "completed"
+    ],
+    [
+      "q-719acc65",
+      "B",
+      "completed"
+    ],
+    [
+      "q-719acc65",
+      "NR",
+      "completed"
+    ],
+    [
+      "q-87c81127",
+      "NR",
+      "completed"
+    ],
+    [
+      "q-87c81127",
+      "B",
+      "completed"
+    ],
+    [
+      "q-588c8a6a",
+      "NR",
+      "completed"
+    ],
+    [
+      "q-588c8a6a",
+      "B",
+      "completed"
+    ],
+    [
+      "q-8c5ddc2d",
+      "NR",
+      "completed"
+    ],
+    [
+      "q-8c5ddc2d",
+      "B",
+      "completed"
+    ]
+  ],
+  "counts": {
+    "B": {
+      "planned": 10,
+      "provider_completed": 10
+    },
+    "NR": {
+      "planned": 10,
+      "provider_completed": 10
+    }
+  }
+}

@@ -52,3 +52,4 @@ prompt_nr = "NR-P1"
 timeout_s = 90
 transient_retries_per_request = 1
 global_retry_reserve = 20
+min_request_interval_s = 4.5     # free tier is 15 RPM; keeps requests at <= 13.3 per minute

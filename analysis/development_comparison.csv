@@ -1,0 +1,11 @@
+question_id,category,answerability,A_RAG,A_NR,delta,H,C,D,G,status_RAG,status_NR
+q-2bf2857e,metadata_lookup,answerable,1.0,0.0,1.0,1,1.0,1,1.0,usable,usable
+q-588c8a6a,evidence_limits,partial,1.0,0.0,1.0,1,1.0,1,1.0,usable,usable
+q-669d4b41,metadata_lookup,answerable,1.0,0.0,1.0,1,1.0,1,1.0,usable,usable
+q-719acc65,review_plus_metadata,answerable,0.5,0.0,0.5,0,0.5,0,1.0,usable,usable
+q-74fe36fc,multi_review_synthesis,answerable,0.5,0.0,0.5,0,0.5,0,0.5,usable,usable
+q-87c81127,review_plus_metadata,answerable,1.0,0.5,0.5,1,1.0,1,1.0,usable,usable
+q-8c5ddc2d,single_review_lookup,answerable,1.0,0.0,1.0,1,1.0,1,1.0,usable,usable
+q-966ed90a,multi_review_synthesis,answerable,0.5,0.0,0.5,1,1.0,1,0.8333333333333334,usable,usable
+q-a2096f94,single_review_lookup,answerable,1.0,0.0,1.0,1,1.0,1,1.0,usable,usable
+q-ca3347cc,evidence_limits,insufficient,1.0,1.0,0.0,,,,,usable,usable

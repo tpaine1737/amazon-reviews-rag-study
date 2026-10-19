@@ -180,3 +180,90 @@ pass. Baseline gate: dry run plans 10 dev questions × 2 conditions, RAG first i
 
 **Waiting on:** dev baseline (20 Gemini calls) → judgement sheets → Claude first-pass judgements →
 user second review → scoring → weakness selection.
+
+## 2026-10-19 — Stage 7: development baseline run
+
+**Pre-run fix:** the runner sent requests back to back, about 1–1.5 s apart. At the documented
+free-tier limit of 15 RPM, the 16th call would have hit 429. `min_request_interval_s = 4.5` was added
+to `[generation]`, so requests stay at ≤ 13.3 per minute. Only the spacing between requests
+changed; requests and decoding are unchanged.
+
+**Run:** `dev-baseline-20261019T144052Z` (14:40:52–14:42:32 UTC). 10 dev questions × 2 conditions in
+the frozen balanced order: retrieval traces for all 10 questions first, then 20 generation calls.
+Results:
+- 20/20 completed, with no retries and no transport errors.
+- All 10 RAG packets were delivery-confirmed.
+- Tokens: 21,164 prompt, 1,790 output.
+- Validation flagged two RAG answers and repaired neither: `citation_list_mismatch` on 2 answers,
+  plus `no_inline_citation` on one of them.
+- Self-reported status: RAG answered 6, partial 3, abstained 1. No-retrieval answered 1, partial 1,
+  abstained 8.
+
+These are self-reported statuses, not scores. Judgement sheets have been generated
+(`analysis/judgment_sheets/`, `runs/judgments_template.jsonl`).
+
+**Waiting on:** Claude's first-pass judgements, the user's second review, scoring and weakness
+selection.
+
+**First-pass judgements (Claude):** all 20 rows are in `runs/judgments.jsonl` (judgment-rubric-v1),
+written from the correctness and grounding views. Claude ran the pipeline, so these judgements are
+not condition-blind. Provisional first-pass scores (`analysis/development_summary.json`):
+
+| | RAG | No retrieval |
+|---|---|---|
+| A (answer score) | 0.85 (10/10) | 0.15 (10/10) |
+| H@5 | 0.78 (7 of 9) | n/a |
+| D | 0.78 | n/a |
+| G (grounding) | 0.87 (9 scored) | n/a |
+| V / CC / CP | 1.00 / 0.76 / 0.92 | n/a |
+| FA-corpus | 2/9 | 8/9 |
+| CAR | 1/1 | 1/1 |
+| UAR | 0/2 | 1/2 |
+
+Paired A difference (RAG − NR): mean +0.70, 9 wins / 1 tie / 0 losses, leave-one-out range
+[0.67, 0.78]. Patterns seen:
+- Two RAG answers attribute reviews of a different product in the packet to the asked product
+  (q-966ed90a, q-74fe36fc; E = 1, wrong identity).
+- Two retrieval misses: q-719acc65 (the listing's temperature range was not in the packet, and the
+  answer states the listing lacks it) and q-74fe36fc (the second review was not retrieved).
+- No-retrieval mostly abstains; once it gives a wrong power source and a generic filter interval
+  (q-588c8a6a).
+
+**Second review:** 14 of 20 rows. Reasons: E/U = 1, partial or insufficient question, or the control
+sample (one question per category, both conditions). The control sample is the lowest SHA-256 of
+`["stage7-second-review-control-v1", 42, question_id]` within each category. The rubric asks for
+this selection to be made before any response exists. It was only computed after the run, but it
+uses question IDs only. Review page: `scripts/make_second_review.py`; results are applied with
+`baseline review`.
+
+**Second review (user):** all 14 flagged rows reviewed. The user reported working partly in the
+Codex browser; this is recorded in `judge.second_review_assistance`, and the export is kept verbatim in
+`runs/second_review_results.json`. Result: 12 agreed, 2 disputed. Claude checked both disputes
+against the response text and the rubric, and the user's labels were accepted:
+- q-588c8a6a NR: U 0 → 1. The generic 3–6 month filter interval is world knowledge that cannot be
+  checked in the frozen sources. E = 1 stays.
+- q-719acc65 RAG: E 1 → 0, and grounding claim c2 removed. The answer limits the absence to "the
+  supplied product listing", which makes it an access-limit statement rather than a claim about the
+  full listing.
+
+Old and new labels, the reason, the span and the author are kept in `judge.resolution`.
+
+**Final dev scores:**
+
+| | RAG | No retrieval |
+|---|---|---|
+| A (answer score) | 0.85 | 0.15 |
+| H@5 | 0.78 | n/a |
+| D | 0.78 | n/a |
+| G (grounding) | 0.93 | n/a |
+| V / CC / CP | 1.00 / 0.81 / 0.92 | n/a |
+| FA-corpus | 2/9 | 8/9 |
+| UAR | 0/2 | 1/2 |
+| CAR | 1/1 | 1/1 |
+
+Paired A difference (RAG − NR): +0.70, 9 wins / 1 tie / 0 losses, leave-one-out range [0.67, 0.78].
+A did not change in the second review.
+
+**Waiting on:** Stage 8 report (GPT 6) → weakness selection and four hypotheses written before any
+intervention.
+

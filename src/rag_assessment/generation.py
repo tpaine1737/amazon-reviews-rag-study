@@ -173,6 +173,14 @@ class Generator:
         self.g = cfg["generation"]
         self.client = genai.Client(api_key=api_key)
         self.retries_used = sum(1 for line in LEDGER.open() if json.loads(line).get("retry")) if LEDGER.exists() else 0
+        self._last_request = None  # monotonic start of the previous HTTP attempt, for request pacing
+
+    def _pace(self) -> None:
+        """Keep consecutive HTTP attempts at least min_request_interval_s apart (free-tier RPM)."""
+        gap = self.g.get("min_request_interval_s", 0)
+        if self._last_request is not None and (wait := gap - (time.monotonic() - self._last_request)) > 0:
+            time.sleep(wait)
+        self._last_request = time.monotonic()
 
     def decoding(self) -> dict:
         return {"thinking_level": self.g["thinking_level"], "max_output_tokens": self.g["max_output_tokens"],
@@ -224,6 +232,7 @@ class Generator:
             if is_retry and self.retries_used >= self.g["global_retry_reserve"]:
                 status = "retry_reserve_exhausted"
                 break
+            self._pace()
             started = datetime.now(timezone.utc).isoformat(timespec="seconds")
             t0 = time.perf_counter()
             entry = {"attempt": attempt, "started_at": started, "retry": is_retry}

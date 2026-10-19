@@ -1,0 +1,205 @@
+{
+  "protocol": "stage7-baseline-protocol-v1",
+  "scorer": "scorer-v1",
+  "conditions": {
+    "B": {
+      "H": {
+        "mean": 0.7777777777777778,
+        "n_scored": 9,
+        "n_eligible": 9
+      },
+      "C": {
+        "mean": 0.8888888888888888,
+        "n_scored": 9,
+        "n_eligible": 10
+      },
+      "D": {
+        "mean": 0.7777777777777778,
+        "n_scored": 9,
+        "n_eligible": 10
+      },
+      "A": {
+        "mean": 0.85,
+        "n_scored": 10,
+        "n_eligible": 10
+      },
+      "G": {
+        "mean": 0.925925925925926,
+        "n_scored": 9,
+        "n_eligible": 10
+      },
+      "V": {
+        "mean": 1.0,
+        "n_scored": 9,
+        "n_eligible": 10
+      },
+      "CC": {
+        "mean": 0.8148148148148148,
+        "n_scored": 9,
+        "n_eligible": 10
+      },
+      "CP": {
+        "mean": 0.9166666666666666,
+        "n_scored": 8,
+        "n_eligible": 10
+      },
+      "status_counts": {
+        "usable": 10,
+        "provider_failure": 0,
+        "timeout": 0,
+        "contract_unusable": 0,
+        "not_run": 0
+      },
+      "behavior": {
+        "CAR": {
+          "rate": 1.0,
+          "events": 1,
+          "n_scored": 1,
+          "n_eligible": 1
+        },
+        "FA_corpus": {
+          "rate": 0.2222222222222222,
+          "events": 2,
+          "n_scored": 9,
+          "n_eligible": 9
+        },
+        "UAR": {
+          "rate": 0.0,
+          "events": 0,
+          "n_scored": 2,
+          "n_eligible": 2
+        },
+        "FA_context": {
+          "rate": 0.0,
+          "events": 0,
+          "n_scored": 7,
+          "n_eligible": 9
+        }
+      },
+      "A_pending_bound": [
+        0.85,
+        0.85
+      ],
+      "categories": {
+        "metadata_lookup": {
+          "mean": 1.0,
+          "n_scored": 2,
+          "n_eligible": 2
+        },
+        "single_review_lookup": {
+          "mean": 1.0,
+          "n_scored": 2,
+          "n_eligible": 2
+        },
+        "review_plus_metadata": {
+          "mean": 0.75,
+          "n_scored": 2,
+          "n_eligible": 2
+        },
+        "multi_review_synthesis": {
+          "mean": 0.5,
+          "n_scored": 2,
+          "n_eligible": 2
+        },
+        "evidence_limits": {
+          "mean": 1.0,
+          "n_scored": 2,
+          "n_eligible": 2
+        }
+      }
+    },
+    "NR": {
+      "A": {
+        "mean": 0.15,
+        "n_scored": 10,
+        "n_eligible": 10
+      },
+      "status_counts": {
+        "usable": 10,
+        "provider_failure": 0,
+        "timeout": 0,
+        "contract_unusable": 0,
+        "not_run": 0
+      },
+      "behavior": {
+        "CAR": {
+          "rate": 1.0,
+          "events": 1,
+          "n_scored": 1,
+          "n_eligible": 1
+        },
+        "FA_corpus": {
+          "rate": 0.8888888888888888,
+          "events": 8,
+          "n_scored": 9,
+          "n_eligible": 9
+        },
+        "UAR": {
+          "rate": 0.5,
+          "events": 1,
+          "n_scored": 2,
+          "n_eligible": 2
+        }
+      },
+      "A_pending_bound": [
+        0.15,
+        0.15
+      ],
+      "categories": {
+        "metadata_lookup": {
+          "mean": 0.0,
+          "n_scored": 2,
+          "n_eligible": 2
+        },
+        "single_review_lookup": {
+          "mean": 0.0,
+          "n_scored": 2,
+          "n_eligible": 2
+        },
+        "review_plus_metadata": {
+          "mean": 0.25,
+          "n_scored": 2,
+          "n_eligible": 2
+        },
+        "multi_review_synthesis": {
+          "mean": 0.0,
+          "n_scored": 2,
+          "n_eligible": 2
+        },
+        "evidence_limits": {
+          "mean": 0.5,
+          "n_scored": 2,
+          "n_eligible": 2
+        }
+      }
+    }
+  },
+  "paired_A": {
+    "n": 10,
+    "mean_delta": 0.7,
+    "win": 9,
+    "tie": 1,
+    "loss": 0,
+    "regressions": [],
+    "deltas": {
+      "q-2bf2857e": 1.0,
+      "q-588c8a6a": 1.0,
+      "q-669d4b41": 1.0,
+      "q-719acc65": 0.5,
+      "q-74fe36fc": 0.5,
+      "q-87c81127": 0.5,
+      "q-8c5ddc2d": 1.0,
+      "q-966ed90a": 0.5,
+      "q-a2096f94": 1.0,
+      "q-ca3347cc": 0.0
+    },
+    "leave_one_out_range": [
+      0.6666666666666666,
+      0.7777777777777778
+    ],
+    "leave_one_out_extremes": {
+      "min": "q-2bf2857e",
+      "max": "q-ca3347cc"
+    }
+  }
+}

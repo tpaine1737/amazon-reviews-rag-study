@@ -1,0 +1,91 @@
+{
+  "judgments_version": "8020fd9feff6",
+  "reviewer": "",
+  "exported_at": "2026-10-19T15:03:40.993Z",
+  "results": [
+    {
+      "question_id": "q-2bf2857e",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-2bf2857e",
+      "condition": "NR",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-588c8a6a",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-588c8a6a",
+      "condition": "NR",
+      "decision": "disagree",
+      "note": "U: 0 → 1. “Generally, manufacturers recommend replacing the HEPA filter every 3 to 6 months depending on usage and air quality” iddiası donmuş kaynaklarda doğrulanmıyor; extra_claims içine external_unverified olarak eklenmeli. LIMITATION içindeki aralığın model/koşullara göre değiştiği genellemesi de aynı kapsamdadır. USB/güneş enerjisi uyuşmazlığı nedeniyle E=1 korunur; E ve U aynı anda 1 olabilir. F1=0, U1 sınır etiketi=0 ve A=0 değişmez."
+    },
+    {
+      "question_id": "q-719acc65",
+      "condition": "B",
+      "decision": "disagree",
+      "note": "E: 1 → 0 öneriyorum. ANSWER “The supplied product listing does not provide...” diyerek verilen ilan metnini açıkça sınırlar; LIMITATION aynı ilanı ve eksik bilgiyi yineliyor. İki alan birlikte okunduğunda bu, tam kaynakta sıcaklık aralığı bulunmadığına dair ayrı bir dünya iddiası değil, erişim sınırıdır. Bu nedenle scope_error kaydı ve grounding içindeki c2 kaldırılmalı; yalnızca S1 ile desteklenen ısınma süresi iddiası kalır (G: 0.50 → 1.00). F1=0, F2=1, F1 withholding, packet_sufficiency=no ve A=0.50 korunur. LIMITATION bağlamdan ayrı ve tüm ilan hakkında okunursa eski E=1 yorumu mümkün; tercih edilen yorum yanıtın tamamındaki açık “supplied” kapsamını korur."
+    },
+    {
+      "question_id": "q-74fe36fc",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-87c81127",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-87c81127",
+      "condition": "NR",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-966ed90a",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-966ed90a",
+      "condition": "NR",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-a2096f94",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-a2096f94",
+      "condition": "NR",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-ca3347cc",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-ca3347cc",
+      "condition": "NR",
+      "decision": "agree",
+      "note": ""
+    }
+  ]
+}

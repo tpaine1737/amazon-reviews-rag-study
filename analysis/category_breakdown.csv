@@ -1,0 +1,11 @@
+category,condition,mean_A,n_scored,n_eligible
+metadata_lookup,B,1.0,2,2
+single_review_lookup,B,1.0,2,2
+review_plus_metadata,B,0.75,2,2
+multi_review_synthesis,B,0.5,2,2
+evidence_limits,B,1.0,2,2
+metadata_lookup,NR,0.0,2,2
+single_review_lookup,NR,0.0,2,2
+review_plus_metadata,NR,0.25,2,2
+multi_review_synthesis,NR,0.0,2,2
+evidence_limits,NR,0.5,2,2
