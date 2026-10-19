@@ -1,16 +1,15 @@
 # Build and Investigate a RAG System — Amazon Health & Personal Care
 
-An AIMultiple assessment. The project builds a dense RAG pipeline over 25,000 Amazon reviews and
-11,794 products, compares it with the same model without retrieval, finds a weakness (**product
-identity is lost across the pipeline**), and tests one pre-registered explanation in two connected
-experiments. The selected approach is then evaluated once on 20 held-out questions.
+An AIMultiple assessment. This project builds a dense RAG pipeline over 25,000 Amazon reviews and
+11,794 products and compares it with the same model running without retrieval. It finds one
+weakness, that **product identity gets lost across the pipeline**, and tests one pre-registered
+explanation for it in two connected experiments. The selected approach is then evaluated once on
+20 held-out questions.
 
-**Result:** retrieval makes the system work (test answer score 0.875 against 0.00 without
-retrieval). The product-coherent selector raised evidence coverage and grounding and cut
-wrong-identity answers, but **did not improve answer quality on the held-out test**
-(−0.025, one half-point on one question). Neutral and negative results are reported as measured.
-
-![Answer score by condition on dev and test](figures/fig1_answer_scores.svg)
+**In short:** retrieval is what makes the system work (test answer score 0.875 against 0.00
+without retrieval). The product-coherent selector improved evidence coverage and grounding, and it
+cut wrong-identity answers. It **did not improve answer quality on the held-out test** (−0.025,
+half a point on a single question). Neutral and negative results are reported as measured.
 
 ## Results at a glance (test: 20 held-out questions, run once)
 
@@ -22,12 +21,123 @@ wrong-identity answers, but **did not improve answer quality on the held-out tes
 | Answers with a wrong-identity claim | 2 | 0 | 1 | 1 |
 | Correct abstentions (insufficient questions) | 3/3 | 0/3 | 2/3 | 3/3 |
 
-Paired A differences:
-- E1 − B = −0.025 (1 win / 17 ties / 2 losses).
-- E2 − B = −0.075.
-- B − NR = +0.875 (20 / 0 / 0).
+A is 0, 0.5 or 1 per question. H@5 is the share of required evidence that made it into the 5
+selected chunks. G is the share of answer claims that the delivered sources support.
 
-The anchor product was chosen wrongly in 3 of 20 test questions.
+## The project in figures
+
+### 1. The system
+
+Reviews and product metadata are chunked, each review chunk carries its product title, and
+everything is embedded with BGE-base and searched exactly in LanceDB. The 10 nearest candidates are
+cut to 5, packed as whole groups and sent to `gemini-3.5-flash-lite`. The no-retrieval baseline
+asks the same model without the packet. **The experiments change only the selection step.**
+
+![Pipeline: documents, BGE embedding, LanceDB exact search, selection, packing and generation](figures/fig9_pipeline.svg)
+
+### 2. Retrieval makes the system work
+
+Without retrieval the model scores 0.15 on dev and 0.00 on test, because it abstains on most
+questions (8 of 10 and 15 of 20). Dense RAG scores 0.85 and 0.875. The second figure counts the
+outcome of each question: RAG beats no retrieval on all 20 test questions, while E1 against B is
+almost all ties.
+
+![Answer score A by condition on dev and test](figures/fig1_answer_scores.svg)
+
+![Paired win / tie / loss counts on A for each comparison](figures/fig10_paired_outcomes.svg)
+
+### 3. The weakness: product identity is lost
+
+The dev diagnosis used only recorded traces. Every answer point that RAG lost on dev came from
+three questions, and each failed at a different stage: a metadata chunk with no product title was
+never retrieved, the right review sat at rank 8 behind a look-alike product, and a review of
+another product was attributed to the asked one.
+
+![Where identity is lost on dev, wrong-identity answers, and E1's anchor accuracy](figures/fig6_identity.svg)
+
+### 4. Two experiments: add the right evidence, or only remove the wrong one?
+
+**E1** picks an "anchor" product, the one with the most of the 10 candidates, and fills the 5 slots
+with its chunks first. **E2** keeps B's 5 nearest and only drops other products' chunks. The figure
+shows what each one actually sent. E2's packets are almost product-pure, but they carry about half
+the evidence. E1 keeps B's packet size. On dev, E2 showed that removing distractors explains the
+identity gain, while the coverage gain needs E1's added evidence.
+
+![Packet composition: asked-product share, groups packed, evidence tokens and distinct products per packet](figures/fig12_packet_composition.svg)
+
+### 5. The held-out test: the mechanism carried over, the answer gain did not
+
+Hollow dots are dev, filled dots are test. E1's gains in evidence coverage (H@5 0.82 → 0.88) and
+grounding (G 0.91 → 0.97) repeated on unseen questions. Its gain in answer score did not: 0.85
+against B's 0.875, with 1 win, 17 ties and 2 losses.
+
+![Dev to test for each condition on A, H@5 and G](figures/fig11_dev_to_test.svg)
+
+### 6. Why: the anchor rule fails in a predictable place
+
+Across all 30 questions, E1's anchor was the wrong product only when the asked product had just
+1 or 2 of the 10 candidates. That happened in 4 questions, and both E1 test losses are among them.
+The proposed next experiment, an oracle-anchor diagnostic described in
+[REPORT §17](REPORT.md#17-next-experiment), starts from this pattern.
+
+![E1 anchor diagnostic: asked product's candidates against the anchor product's candidates](figures/fig13_anchor_diagnostic.svg)
+
+### 7. How sure we can be (exploratory)
+
+The pre-registered analysis reports no confidence intervals. This bootstrap was added afterwards,
+during packaging, to show how far a 20-question mean can move. The E1 − B range [−0.10, +0.05]
+spans zero, while B − NR [+0.775, +0.95] is far from it. The questions were chosen purposively, so
+these ranges describe resampling variability only.
+
+![Exploratory bootstrap of the paired test differences in A](figures/fig17_bootstrap_exploratory.svg)
+
+<details><summary><b>Nine more figures</b> (metrics, categories, behaviour, citations, cost, corpus, chronology)</summary>
+
+**Metric profile.** H@5, D, A, G, CC and CP for the three RAG conditions on dev and test.
+
+![Retrieval, answer and grounding metrics for B, E1 and E2 on dev and test](figures/fig2_metric_profile.svg)
+
+**Per-question paired differences.** Every coloured cell is one question that moved by half a
+point or a full point.
+
+![Per-question paired differences in A on dev and test](figures/fig3_paired_deltas.svg)
+
+**Answer score by category.** With 2 questions per category on dev and 3–6 on test, these are
+descriptive only.
+
+![Answer score by category on dev and test](figures/fig4_category_A.svg)
+
+**Abstention behaviour on test.** B and E2 abstain correctly on all 3 insufficient questions and
+E1 on 2. Without retrieval, the model withholds 16 of 17 known facts.
+
+![Abstention behaviour on the test set](figures/fig5_behaviour.svg)
+
+**Answer status and length.** Without retrieval the model mostly abstains. RAG answers are short,
+with a median of about 30 words.
+
+![Self-reported answer status and answer length per condition](figures/fig15_status_length.svg)
+
+**Citation behaviour.** Citation coverage (CC) is lowest where more answers carry no inline `[S]`
+label: E2 on dev and E1 on test.
+
+![Citation behaviour: answers with no inline label and citation-list mismatches](figures/fig14_citation_behaviour.svg)
+
+**Cost.** Latency stays around 1–2 s whatever the prompt size. E2's test prompts are about a third
+smaller, at a lower answer score.
+
+![Prompt tokens against latency, and mean test prompt tokens per question](figures/fig16_tokens_latency.svg)
+
+**Corpus.** Why reviews were sampled at review level, how many reviews each product has, and the
+chunk mix. The 2,524 metadata chunks without a product title are behind hypothesis H1.
+
+![Corpus: sampling comparison, reviews per product, and the chunk mix](figures/fig7_corpus.svg)
+
+**Decision chronology.** Commits and runs from git and the run manifests. Every registration was
+committed before the run it describes.
+
+![Decision chronology: each registration commit precedes the run it describes](figures/fig8_timeline.svg)
+
+</details>
 
 ## Start here (for reviewers)
 
@@ -99,8 +209,8 @@ uv run python -m rag_assessment.final_test run --execute      # the held-out tes
 | `configs/` | `baseline.toml` and the two experiment variants, which differ only in `retrieval.selection` |
 | `evaluation/` | eval-v1 questions (dev/test), evidence annotations, annotation guidelines, metric spec, judgement rubric, sanity cases, the blind-review results, and `evidence_snapshot/` |
 | `runs/` | Every model run: retrieval traces, exact packets, responses with all attempts, run manifests, judgements, second-review exports, per-question scores. `api_ledger.jsonl` logs every API call. |
-| `analysis/` | Dev summaries and judgement sheets, the pre-registrations, the final test protocol, `chronology.json` |
-| `figures/`, `results/` | Generated figures (SVG/PNG) and the single-file results page |
+| `analysis/` | Dev summaries and judgement sheets, the pre-registrations, the final test protocol, `chronology.json`, the exploratory bootstrap |
+| `figures/`, `results/` | The 17 generated figures (SVG/PNG) and the single-file results page |
 | `manifests/` | Raw-source hashes, corpus/document/index manifests, sampling comparison, embedding pilot |
 | `scripts/` | Data download, sanity checks, self-test, review pages, evidence snapshot, figures, results page, diagnostics |
 | `docs/` | Decision records, data policy, stage research reports |
@@ -130,6 +240,7 @@ uv run python scripts/make_evidence_snapshot.py              # rebuild evaluatio
 uv run python scripts/sampling_comparison.py    # evidence for the sampling decision
 uv run python scripts/language_audit_sample.py  # the 50+20 language audit sample
 uv run python scripts/pilot_embedding.py        # CPU/MPS throughput + LanceDB smoke test
+uv run python scripts/oracle_anchor_precheck.py # exploratory oracle-anchor pre-check on saved traces
 uv run python scripts/technical_check.py        # 6 live Gemini calls on technical probes (needs a key)
 ```
 </details>

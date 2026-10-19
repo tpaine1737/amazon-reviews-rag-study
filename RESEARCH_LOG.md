@@ -833,3 +833,6 @@ Timings are in REPORT §19.
   bootstrap of the paired test ΔA (10,000 resamples, seed 42). E1 − B −0.025, range
   [−0.10, +0.05]; E2 − B −0.075, [−0.225, +0.05]; B − NR +0.875, [+0.775, +0.95]. It changes no
   conclusion and is reported in REPORT §18 as resampling variability only.
+- **README:** at the user's request, rewritten as a short walkthrough of the figures (system,
+  retrieval vs no retrieval, the weakness, the two experiments, the test, the anchor failure,
+  the exploratory bootstrap), with the remaining figures collapsed.
