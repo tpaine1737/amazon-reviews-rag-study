@@ -360,10 +360,16 @@ the Interactions API, long source IDs). The real frozen B stays as built.
 | Selected approach | **E1 (product-coherent selection)**. On dev: A 0.90 vs 0.85, H@5 0.89 vs 0.78, G 0.98 vs 0.93, wrong-identity answers 0 vs 2. Known risk: a wrong anchor (1 of 10 on dev). |
 | Final test | B, NR, E1 and E2 on the 20 test questions, run once and with no tuning afterwards. The second review uses the dev triggers. Protocol: [`analysis/final_test_protocol.md`](../analysis/final_test_protocol.md). |
 
-## Not decided yet
+## Packaging and presentation (after the final test)
 
-- How much source evidence the assessment ZIP carries: the dataset has no explicit redistribution
-  licence, so the plan is checksum-verified rebuild + the evidence passages used in saved outputs.
+**Decisions (user):**
+
+| Area | Decision |
+|---|---|
+| Source evidence in the deliverable | **Evidence snapshot of the records the evaluation uses** ([`evaluation/evidence_snapshot/`](../evaluation/evidence_snapshot/)): 406 sources and 482 chunks (2.2 MB), covering the gold evidence of the 30 questions, every saved run's 10 candidates, selections and packet segments, and the metric adapter checks. Documents and chunks are copied byte for byte. Records are minimised: the raw Amazon line, including reviewer IDs, is replaced by `parent_asin`/`asin` plus the SHA-256 of the original corpus line. `scoring.Visibility` falls back to the snapshot when `data/` is absent. Scores recomputed from the snapshot are byte-identical to those from the full data, for dev, E1, E2, the final test and the sanity suite. The full corpus is still rebuilt from checksum-verified sources; the dataset has no explicit redistribution licence. |
+| Presentation repo | A new private repo `aimultiple-rag-investigation` holding the full project with its git history preserved (the pre-registration commits remain timestamp evidence), plus static figures and a single-file HTML results page. |
+| Clean-environment check | A full reproduction from a fresh clone (download, rebuild, scoring, no generative calls) before delivery; the measured runtimes go into the report. |
+| Next experiment | Proposed in the report from the user's GPT 6 query, evaluated against the data. |
 
 ## AI assistance disclosure
 

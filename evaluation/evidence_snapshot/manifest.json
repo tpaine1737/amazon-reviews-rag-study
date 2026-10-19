@@ -1,0 +1,23 @@
+{
+  "snapshot_version": "evidence-snapshot-v1",
+  "purpose": "recompute every reported metric without downloading or rebuilding the corpus",
+  "corpus_fingerprint": "2a0795d2b6dbd996e2636e01a5dee44e06c14910c630eb9b008b820c756aaddd",
+  "corpus_manifest_fingerprint": "2a0795d2b6dbd996e2636e01a5dee44e06c14910c630eb9b008b820c756aaddd",
+  "documents_manifest_files": {
+    "data/index/documents.jsonl": "99f1ad11be196c68bad55611be1e7d4356c9a90ee85cac0743a2ae2e9120800d",
+    "data/index/chunks.jsonl": "6e8d584354c22d070bae63d2bbcdd76c3a87ca1120d9c24fd87048aa077eae12"
+  },
+  "selection_rule": "sources referenced by the gold evidence of evaluation/questions_{dev,test}.jsonl, by the 10 candidates, selections and packet segments (with identity titles) of runs/baseline_rag_dev, runs/e1_product_coherent_dev, runs/e2_distractor_removal_dev, runs/final_test/B, runs/final_test/E1, runs/final_test/E2, and by the adapter checks in scripts/run_sanity_checks.py; every chunk of each such source; documents and chunks copied byte for byte, records minimised (raw Amazon line replaced by parent_asin/asin plus the SHA-256 of the original corpus line), original order kept",
+  "sources": 406,
+  "counts": {
+    "records.jsonl": 406,
+    "documents.jsonl": 406,
+    "chunks.jsonl": 482
+  },
+  "sha256": {
+    "records.jsonl": "00671d69cef12142a1450de79caab07a62984057f3807524ae25b732a613d69a",
+    "documents.jsonl": "223a030860ffd684bde2c3c9da2e1e2cd4fc5f249718014e21e988f770f50a86",
+    "chunks.jsonl": "7ba5aaea209ae807c88c594b812a71734b50821fbff5eecaa9e01e560cc48cc2"
+  },
+  "licence_note": "Amazon Reviews 2023 has no explicit redistribution licence. The snapshot carries only the records used to compute the reported metrics. The full corpus is rebuilt from checksum-verified sources."
+}

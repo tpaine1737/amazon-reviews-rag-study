@@ -10,6 +10,7 @@ No model or judge calls anywhere; every semantic input comes from saved judgemen
 """
 
 import json
+import os
 from collections import defaultdict
 
 from rag_assessment.config import ROOT
@@ -206,20 +207,41 @@ META_LABELS = {"title": "Product title: ", "features": "Feature: ", "description
 TYPED_TO_LINE = {"typed.price_usd_at_crawl": "price", "typed.average_rating": "average_rating", "typed.rating_number": "average_rating"}
 
 
+SNAPSHOT_DIR = ROOT / "evaluation/evidence_snapshot"
+
+
+def _visibility_files(source: str | None) -> dict:
+    full = {"name": "full", "chunks": ROOT / "data/index/chunks.jsonl", "documents": ROOT / "data/index/documents.jsonl",
+            "records": [ROOT / "data/corpus/reviews.jsonl", ROOT / "data/corpus/metadata.jsonl"]}
+    snap = {"name": "snapshot", "chunks": SNAPSHOT_DIR / "chunks.jsonl", "documents": SNAPSHOT_DIR / "documents.jsonl",
+            "records": [SNAPSHOT_DIR / "records.jsonl"]}
+    if source not in (None, "", "full", "snapshot"):
+        raise ValueError(f"unknown visibility source {source!r}")
+    if source == "full":
+        return full
+    if source == "snapshot":
+        return snap
+    return full if all(p.exists() for p in [full["chunks"], full["documents"], *full["records"]]) else snap
+
+
 class Visibility:
     """Maps chunk groups / packet segments to visible ranges in exposure-field coordinates and gold
     spans from normalised-field coordinates into the same space."""
 
-    def __init__(self):
+    def __init__(self, source: str | None = None):
+        """source: "full" (data/index + data/corpus), "snapshot" (evaluation/evidence_snapshot) or
+        None: the full data when present, otherwise the snapshot. RAG_VISIBILITY_SOURCE overrides None."""
+        files = _visibility_files(source or os.environ.get("RAG_VISIBILITY_SOURCE"))
+        self.source = files["name"]
         self.chunks, self.docs, self.records = {}, {}, {}
-        for line in (ROOT / "data/index/chunks.jsonl").open(encoding="utf-8"):
+        for line in files["chunks"].open(encoding="utf-8"):
             c = json.loads(line)
             self.chunks[c["chunk_id"]] = c
-        for line in (ROOT / "data/index/documents.jsonl").open(encoding="utf-8"):
+        for line in files["documents"].open(encoding="utf-8"):
             d = json.loads(line)
             self.docs[d["document_id"]] = d
-        for name in ("reviews.jsonl", "metadata.jsonl"):
-            for line in (ROOT / "data/corpus" / name).open(encoding="utf-8"):
+        for path in files["records"]:
+            for line in path.open(encoding="utf-8"):
                 r = json.loads(line)
                 self.records[r["source_id"]] = r
 
