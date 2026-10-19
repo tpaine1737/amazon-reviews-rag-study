@@ -352,6 +352,14 @@ the Interactions API, long source IDs). The real frozen B stays as built.
 | q-74fe36fc ambiguity | The question wording also fits a second Hitachi Hada Crie model. Labels unchanged; recorded as a validity limitation. |
 | Time record | Wall clock written honestly: about 11 hours from repository start to Stage 8 registration, with no separate effort ledger and AI assistance throughout. The work continues on the minimum plan (E1, E2, final test, report). |
 
+**After the experiments (user):**
+
+| Area | Decision |
+|---|---|
+| E2 | Distractor removal without backfill, with a no-op when B's top 5 hold no anchor chunk. Kept after the user's second review changed E1's branch to `degrades / mixed_gain_with_regression`. |
+| Selected approach | **E1 (product-coherent selection)**. On dev: A 0.90 vs 0.85, H@5 0.89 vs 0.78, G 0.98 vs 0.93, wrong-identity answers 0 vs 2. Known risk: a wrong anchor (1 of 10 on dev). |
+| Final test | B, NR, E1 and E2 on the 20 test questions, run once and with no tuning afterwards. The second review uses the dev triggers. Protocol: [`analysis/final_test_protocol.md`](../analysis/final_test_protocol.md). |
+
 ## Not decided yet
 
 - How much source evidence the assessment ZIP carries: the dataset has no explicit redistribution

@@ -33,7 +33,18 @@ def normalize_query(q: str) -> str:
     return _WS.sub(" ", unicodedata.normalize("NFC", q)).strip()
 
 
-SELECTION_VERSIONS = {"distance": "select-v1-distance", "product_coherent": "select-v2-product-coherent"}
+SELECTION_VERSIONS = {"distance": "select-v1-distance", "product_coherent": "select-v2-product-coherent",
+                      "distractor_removal": "select-v3-distractor-removal"}
+
+
+def anchor_product(cands: list[dict]) -> tuple[str, int]:
+    """The parent_asin with the most candidates; ties go to the product whose best chunk ranks highest."""
+    counts, best = defaultdict(int), {}
+    for c in cands:
+        counts[c["parent_asin"]] += 1
+        best.setdefault(c["parent_asin"], c["rank"])
+    anchor = min(counts, key=lambda pa: (-counts[pa], best[pa]))
+    return anchor, counts[anchor]
 
 
 def select(cands: list[dict], k: int, rule: str = "distance") -> tuple[list[dict], list[dict], dict]:
@@ -41,26 +52,31 @@ def select(cands: list[dict], k: int, rule: str = "distance") -> tuple[list[dict
 
     distance (B): the k nearest candidates.
     product_coherent (E1, pre-registered in analysis/stage8_hypotheses_e1_preregistration.md): the
-    anchor product is the parent_asin with the most candidates, ties going to the best rank; its
-    chunks fill the slots first, the remaining slots take the other candidates in rank order, and
-    the selected groups keep their original rank order.
+    anchor product (`anchor_product`) fills the slots first, the remaining slots take the other
+    candidates in rank order, and the selected groups keep their original rank order.
+    distractor_removal (E2, registered there after E1): the k nearest, minus the chunks of
+    products other than the anchor, without backfill; if none of the k nearest belongs to the
+    anchor the rule does not apply and the k nearest are kept.
     """
+    nearest, meta = list(cands[:k]), {}
     if rule == "distance":
-        chosen, meta = list(cands[:k]), {}
+        chosen = nearest
     elif rule == "product_coherent":
-        counts, best = defaultdict(int), {}
-        for c in cands:
-            counts[c["parent_asin"]] += 1
-            best.setdefault(c["parent_asin"], c["rank"])
-        anchor = min(counts, key=lambda pa: (-counts[pa], best[pa]))
+        anchor, n = anchor_product(cands)
         first = [c for c in cands if c["parent_asin"] == anchor][:k]
         rest = [c for c in cands if c["parent_asin"] != anchor][: k - len(first)]
-        chosen, meta = sorted(first + rest, key=lambda c: c["rank"]), {"anchor_parent_asin": anchor, "anchor_candidates": counts[anchor]}
+        chosen, meta = sorted(first + rest, key=lambda c: c["rank"]), {"anchor_parent_asin": anchor, "anchor_candidates": n}
+    elif rule == "distractor_removal":
+        anchor, n = anchor_product(cands)
+        kept = [c for c in nearest if c["parent_asin"] == anchor]
+        chosen = kept or nearest
+        meta = {"anchor_parent_asin": anchor, "anchor_candidates": n, "no_op": not kept}
     else:
         raise ValueError(f"unknown selection rule {rule!r}")
-    ids = {c["chunk_id"] for c in chosen}
-    reason = "outside_final_k" if rule == "distance" else "not_selected"
-    omitted = [{"chunk_id": c["chunk_id"], "rank": c["rank"], "reason": reason} for c in cands if c["chunk_id"] not in ids]
+    ids, near_ids = {c["chunk_id"] for c in chosen}, {c["chunk_id"] for c in nearest}
+    omitted = [{"chunk_id": c["chunk_id"], "rank": c["rank"],
+                "reason": "outside_final_k" if rule == "distance" or (rule == "distractor_removal" and c["chunk_id"] not in near_ids) else "not_selected"}
+               for c in cands if c["chunk_id"] not in ids]
     return chosen, omitted, {"rule": rule, "version": SELECTION_VERSIONS[rule], **meta, "selected_prepack": [c["chunk_id"] for c in chosen]}
 
 

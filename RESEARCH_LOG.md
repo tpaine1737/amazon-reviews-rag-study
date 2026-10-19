@@ -366,3 +366,59 @@ label.
 the no-op clause) unchanged. It still tests the main rival of the mechanism. Its new samples also
 show whether fresh generations introduce new errors. The order of events is kept as it happened:
 E2 registration, then the E1 second review, then the branch label change, then this decision.
+
+## 2026-10-19 — Experiment 2 (distractor removal) on dev
+
+**Implementation (after the commit `6f47490` of the E2 registration):**
+- `select-v3-distractor-removal` uses the shared `anchor_product()`.
+- `configs/e2_distractor_removal.toml` differs from the baseline only in `retrieval.selection`.
+- Unit checks pass, and both the B packets and the E1 selections still reproduce 10 of 10.
+
+**Run `e2-dev-20261019T164027Z`:**
+- 10 of 10 completed with 9 new calls and no retries.
+- q-a2096f94 was a no-op (the wrong anchor has no chunk in B's top 5), so its packet equals B's and
+  the answer was reused from cache.
+- The other 9 packets kept only anchor-product chunks: 2–4 groups.
+
+**First-pass results** (Claude; the user's second review of the 9 changed rows is pending):
+
+| | B | E1 (final) | E2 |
+|---|---|---|---|
+| A | 0.85 | 0.90 | 0.90 (paired vs B +0.05, 1 win / 9 ties / 0 losses) |
+| H@5 / D | 0.78 / 0.78 | 0.89 / 0.89 | 0.78 / 0.78 |
+| G | 0.93 | 0.98 | 1.00 |
+| CC / CP | 0.81 / 0.92 | 0.87 / 0.98 | 0.67 / 1.00 |
+| Wrong-identity answers | 2 | 0 | 0 |
+
+Every registered prediction held:
+- Both misattributions vanish, with no evidence added.
+- q-74fe36fc stays at A = 0.5 (H@5 = 0, F2 missing).
+- q-966ed90a reaches A = 1.
+- The other questions are unchanged, and there is no new E/U.
+
+The result fits the two-part account of E1. The identity gain comes from removing other-product
+distractors. The coverage gain in q-74fe36fc needs the anchor's lower-ranked evidence, which only
+E1 adds.
+
+Not predicted: CC fell. Three E2 answers (q-669d4b41, q-2bf2857e, q-74fe36fc) carry no bracketed
+inline label (B: one). Whether smaller packets cause this is not established from these single
+samples. Also, q-966ed90a's E2 answer keeps the "first time" qualifier that E1's sample dropped.
+That is consistent with E1's scope error being sampling variation rather than an effect of
+selection, but it is a post-hoc reading.
+
+**E2 after the user's second review:** all 9 changed rows agreed. The note on q-966ed90a reads
+"Reviewers report" as a summary line with no prevalence claim, so E = 0 and g = 1 stay. The user
+reported working partly in the Codex browser; this is recorded on the rows. Final E2 equals the
+first pass: A 0.90 (paired +0.05 vs B), H@5 0.78, G 1.00, CC 0.67, CP 1.00, wrong-identity answers 0.
+No registered regression trigger fires. The E2 predictions held.
+
+## 2026-10-19 — Approach fixed; final test protocol registered (16:49Z)
+
+User decisions:
+- E1 is the selected approach.
+- B, NR, E1 and E2 all go to the final test.
+- The second review uses the dev triggers.
+
+The test control sample was chosen from question IDs only, before any test retrieval or output.
+Protocol: [`analysis/final_test_protocol.md`](analysis/final_test_protocol.md).
+

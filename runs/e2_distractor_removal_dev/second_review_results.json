@@ -1,0 +1,61 @@
+{
+  "judgments_version": "e30f37963b07",
+  "reviewer": "",
+  "exported_at": "2026-10-19T16:47:20.717Z",
+  "results": [
+    {
+      "question_id": "q-2bf2857e",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-588c8a6a",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-669d4b41",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-719acc65",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-74fe36fc",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-87c81127",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-8c5ddc2d",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-966ed90a",
+      "condition": "E2",
+      "decision": "agree",
+      "note": "İlk cümledeki “Reviewers report” ifadesini yorumların toplu özeti olarak okuyorum. Cümle doğrudan S4’e bağlanıyor ve devamında farklı yorumlar ile karşıt deneyimler ayrı ayrı veriliyor; açık bir çoğunluk/uzlaşı ya da aynı deneyimi bildiren kişi sayısı iddiası yok. Bu nedenle E=0 ve g=1 korunur. Daha kesin ifade “One reviewer reports” olur; çoğul ifade tek başına maddi hata olarak değerlendirilmedi."
+    },
+    {
+      "question_id": "q-ca3347cc",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    }
+  ]
+}

@@ -292,3 +292,10 @@ excerpt in the B and E1 packets. B's sample did not use it; E1's new sample did.
 the no-op clause) unchanged. It still tests the main rival of the mechanism. Its new samples also
 show whether fresh generations introduce new errors. The order of events is kept as it happened:
 E2 registration, then the E1 second review, then the branch label change, then this decision.
+
+**E2 after the user's second review:** all 9 changed rows agreed. The note on q-966ed90a reads
+"Reviewers report" as a summary line with no prevalence claim, so E = 0 and g = 1 stay. The user
+reported working partly in the Codex browser; this is recorded on the rows. Final E2 equals the
+first pass: A 0.90 (paired +0.05 vs B), H@5 0.78, G 1.00, CC 0.67, CP 1.00, wrong-identity answers 0.
+No registered regression trigger fires. The E2 predictions held.
+

@@ -103,7 +103,7 @@ const st = r => (S[r.key] ||= {decision: "", note: ""});
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const bit = v => v === null || v === undefined ? "—" : `<span class="lab ${v ? "one" : "zero"}">${v}</span>`;
 const COND = {B: "RAG", NR: "Retrieval'sız (NR)", E1: "E1 (ürün-tutarlı seçim)", E2: "E2"};
-const REASON = {E_or_U: "E/U = 1", partial: "kısmi soru", insufficient: "kanıt yetersiz soru", control_sample: "kontrol örneği", e1_changed_row: "B'den farklı paket/cevap"};
+const REASON = {E_or_U: "E/U = 1", partial: "kısmi soru", insufficient: "kanıt yetersiz soru", control_sample: "kontrol örneği", e1_changed_row: "B'den farklı paket/cevap", e2_changed_row: "B'den farklı paket/cevap"};
 function render() {
   const r = DATA[cur], s = st(r), j = r.j;
   const done = DATA.filter(x => S[x.key] && S[x.key].decision).length;

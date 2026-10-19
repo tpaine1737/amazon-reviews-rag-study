@@ -1,7 +1,8 @@
 """Stage 8 experiments: one RAG variant on the dev set against the frozen baseline B.
 
 E1 = B with the product-coherent top-5 selection (configs/e1_product_coherent.toml), pre-registered
-in analysis/stage8_hypotheses_e1_preregistration.md before this code existed. Only the RAG
+in analysis/stage8_hypotheses_e1_preregistration.md before this code existed. E2 = B with
+distractor removal (configs/e2_distractor_removal.toml), registered there after E1. Only the RAG
 condition is run; NR does not depend on retrieval. A request identical to one B already sent (same
 prompt, packet text and decoding) is answered from the exact-match cache and recorded as reused,
 not as a new sample.
@@ -26,6 +27,8 @@ from rag_assessment.config import ROOT, load_config
 VARIANTS = {
     "E1": {"config": ROOT / "configs/e1_product_coherent.toml", "out": ROOT / "runs/e1_product_coherent_dev",
            "purpose": "e1_dev", "preregistration": "analysis/stage8_hypotheses_e1_preregistration.md"},
+    "E2": {"config": ROOT / "configs/e2_distractor_removal.toml", "out": ROOT / "runs/e2_distractor_removal_dev",
+           "purpose": "e2_dev", "preregistration": "analysis/stage8_hypotheses_e1_preregistration.md#experiment-2-registration"},
 }
 
 

@@ -1,0 +1,58 @@
+# Experiment 2 (Stage 8): the baseline configuration with one change, the selection rule
+# (registered after E1 in analysis/stage8_hypotheses_e1_preregistration.md). Derived from baseline.toml.
+# Dense RAG baseline configuration (Stage 3-4). Every run records the resolved values and the
+# SHA-256 of this file; changing any value means a new configuration, not a silent edit.
+
+[corpus]
+version = "corpus-v1"
+fingerprint = "2a0795d2b6dbd996e2636e01a5dee44e06c14910c630eb9b008b820c756aaddd"
+
+[documents]
+construction_version = "docs-v1"
+chunking_version = "chunk-v1"
+body_max_tokens = 320            # BGE tokens per source-body chunk, field labels included
+overlap_tokens = 40              # only between consecutive windows of one long text
+identity_prefix_max_tokens = 64  # metadata product title prepended to review embeddings
+identity_prefix_label = "Product title: "
+
+[embedding]
+model = "BAAI/bge-base-en-v1.5"
+revision = "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+query_instruction = "Represent this sentence for searching relevant passages: "
+device = "mps"
+batch_size = 32
+dtype = "float32"
+max_input_tokens = 512
+
+[index]
+path = "data/index/lancedb"
+table = "chunks"
+metric = "cosine"
+ann = false
+
+[retrieval]
+candidate_depth = 10
+final_k = 5
+overfetch = 50                   # rows read before the (distance, chunk_id) sort; grows on boundary ties
+selection = "distractor_removal"  # E2: drop non-anchor chunks from the 5 nearest, no backfill (no-op if none is anchor)
+
+[packing]
+version = "pack-v1.1"
+evidence_token_budget = 3000     # Gemini tokens for the evidence blocks
+input_token_budget = 4096        # whole request input
+schema_overhead_reserve = 512
+local_estimate_factor = 1.2      # BGE token count x factor as a conservative Gemini estimate
+
+[generation]
+provider = "gemini-developer-api"
+endpoint = "generateContent"
+model = "gemini-3.5-flash-lite"
+thinking_level = "LOW"
+max_output_tokens = 2048         # includes thinking tokens
+max_words = 180                  # answer + limitation, citation labels removed
+prompt_rag = "RAG-P1"
+prompt_nr = "NR-P1"
+timeout_s = 90
+transient_retries_per_request = 1
+global_retry_reserve = 20
+min_request_interval_s = 4.5     # free tier is 15 RPM; keeps requests at <= 13.3 per minute
