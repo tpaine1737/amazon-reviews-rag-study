@@ -277,9 +277,23 @@ is shared across products, so groups are single `parent_asin`s.
 rejections, no replacement candidates used); all automatic checks pass (quotes match spans,
 sources belong to the product, set coverage, answerability invariants, joint/synthesis/single
 source rules, exact 10/20, category and 8/1/1 + 16/1/3 answerability counts, one question per
-product). Awaiting the blind review; v1 is frozen (`evaluation/evaluation_manifest.json`) only when
-all 30 are accepted. Five products were partly unblinded in chat before the review
+product). Five products were partly unblinded in chat before the review
 ([`evaluation/blinding_notes.json`](../evaluation/blinding_notes.json)).
+
+**Blind second pass and freeze:** done by the user, who reported using Codex as an assistant at one
+point. This is recorded in `annotation.review_assistance`,
+[`evaluation/review_attestation.json`](../evaluation/review_attestation.json) and the manifest; the
+page export is kept verbatim in
+[`evaluation/blind_review_results.json`](../evaluation/blind_review_results.json), whose
+reviewer/mode fields read "Codex" / `independent_model_blind_review`. The second pass is therefore
+not a fully unassisted human verification, and the report lists this as a limitation. Blind
+answerability agreement 30/30; 29 accepted, 1 revised: in q-966ed90a, evidence E2 was extended to
+`r212018` text [54, 263) so that it supports the whole of fact F2 (answer and answerability
+unchanged; [`evaluation/review_revisions.jsonl`](../evaluation/review_revisions.jsonl), applied on
+top of the committed `drafts.json`, all automatic checks re-run and pass). All 30 are
+`source_verified`; **eval-v1 frozen** on 2026-10-19
+([`evaluation/evaluation_manifest.json`](../evaluation/evaluation_manifest.json), SHA-256 of 14
+files). Any later change goes to `evaluation/annotation_changes.jsonl`.
 
 ## Metrics and development-baseline protocol (Stages 6–7)
 
@@ -332,7 +346,8 @@ baseline; the project keeps `gemini-3.5-flash-lite` + `generateContent`, short I
   verbatim) was generated with GPT 6 ([stage 3–4](stage3-4-integrated-research-report-tr.md)).
 - The Stage 5 evaluation-dataset report was generated with GPT 6
   ([stage 5](stage5-evaluation-dataset-research-report-tr.md)). All 30 evaluation questions and their
-  draft gold were written by Claude from the canonical records; the user performs the blind review.
+  draft gold were written by Claude from the canonical records; the user performed the blind second
+  pass, using Codex as an assistant at one point.
 - The Stage 6–7 report was generated with GPT 6 ([stage 6–7](stage6-7-evaluation-baseline-research-report-tr.md)).
   The metric spec, rubric, scorer, sanity suite and baseline runner were written by Claude; model
   answers will be judged first by Claude and second-reviewed by the user.

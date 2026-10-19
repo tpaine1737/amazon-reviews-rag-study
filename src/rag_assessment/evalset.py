@@ -163,6 +163,14 @@ def build() -> dict:
     slots = {s["slot"]: s for s in plan_["slots"]}
     drafts = json.loads((EVAL / "drafts.json").read_text())
     errors, records = [], []
+    revisions = EVAL / "review_revisions.jsonl"
+    if revisions.exists():  # blind-review revisions, applied on top of the committed draft
+        by_qid = {question_id(d["parent_asin"]): d for d in drafts}
+        for rv in map(json.loads, revisions.open(encoding="utf-8")):
+            ev = next(e for e in by_qid[rv["question_id"]]["evidence"] if e["evidence_id"] == rv["evidence_id"])
+            if any(ev[k] != v for k, v in rv["before"].items()):
+                errors.append(f"{rv['question_id']} {rv['evidence_id']}: draft does not match the revision's 'before'")
+            ev.update(rv["after"])
 
     for d in drafts:
         qid, parent, slot = question_id(d["parent_asin"]), d["parent_asin"], slots[d["slot"]]
@@ -287,32 +295,59 @@ def build() -> dict:
 
 
 def ingest_review(path: Path) -> dict:
-    """Apply the exported blind-review results; freeze v1 only if every question is accepted."""
+    """Apply the exported blind-review results; freeze v1 only if every question ends accepted.
+
+    The export is kept verbatim in blind_review_results.json. A "revise" decision is resolved by a
+    structured entry in review_revisions.jsonl (the reviewer's note transcribed as before/after
+    evidence); build() applies it on top of drafts.json and re-runs every automatic check. When the
+    reviewer's own account differs from the export metadata, review_attestation.json records it and
+    the export values are kept alongside.
+    """
     review = json.loads(Path(path).read_text())
     qfile = EVAL / "questions.jsonl"
     version = hashlib.sha256(qfile.read_bytes()).hexdigest()[:12]
     if review["questions_version"] != version:
         raise SystemExit(f"review was made on questions {review['questions_version']}, current file is {version}; regenerate the page")
-    (EVAL / "blind_review_results.json").write_text(json.dumps(review, indent=2, ensure_ascii=False) + "\n")
     results = {r["question_id"]: r for r in review["results"]}
+    rev_file, att_file = EVAL / "review_revisions.jsonl", EVAL / "review_attestation.json"
+    revisions = [json.loads(line) for line in rev_file.open(encoding="utf-8")] if rev_file.exists() else []
+    attestation = json.loads(att_file.read_text()) if att_file.exists() else {}
+    revised = {rv["question_id"] for rv in revisions}
+    if revisions:
+        for qid in revised:
+            if results.get(qid, {}).get("decision") != "revise":
+                raise SystemExit(f"{qid}: revision given but the review decision is not 'revise'")
+        rebuilt = build()  # applies review_revisions.jsonl on top of drafts.json
+        if not rebuilt["automatic_checks_passed"]:
+            raise SystemExit(f"automatic checks fail after revisions: {rebuilt['errors']}")
+    (EVAL / "blind_review_results.json").write_text(json.dumps(review, indent=2, ensure_ascii=False) + "\n")
     records = [json.loads(line) for line in qfile.open(encoding="utf-8")]
     agree, pending = [], []
     for rec in records:
         r = results.get(rec["question_id"], {})
         first = (r.get("first") or {}).get("answerability")
         agree.append(first == rec["answerability"])
-        rec["annotation"].update({"reviewer": review.get("reviewer") or "user", "review_mode": review["review_mode"],
+        rec["annotation"].update({"reviewer": attestation.get("reviewer") or review.get("reviewer") or "user",
+                                  "review_mode": attestation.get("review_mode") or review["review_mode"],
                                   "blind_first_pass": r.get("first"), "review_decision": r.get("decision") or None,
                                   "review_note": r.get("note") or "", "revealed_at": r.get("revealed_at"), "decided_at": r.get("decided_at")})
-        if r.get("decision") == "accept" and r.get("revealed"):
+        if attestation.get("assistance"):
+            rec["annotation"]["review_assistance"] = attestation["assistance"]
+        if rec["question_id"] in revised:
+            rec["record_revision"] += 1
+        if r.get("revealed") and (r.get("decision") == "accept" or (r.get("decision") == "revise" and rec["question_id"] in revised)):
             rec["annotation"]["status"] = "source_verified"
         else:
             pending.append({"question_id": rec["question_id"], "slot": rec["annotation"]["slot"], "decision": r.get("decision"), "note": r.get("note", "")})
     qa = json.loads((EVAL / "qa_report.json").read_text())
-    qa["human_review"] = {"reviewer": review.get("reviewer"), "mode": review["review_mode"], "exported_at": review["exported_at"],
+    qa["human_review"] = {"reviewer": attestation.get("reviewer") or review.get("reviewer"),
+                          "mode": attestation.get("review_mode") or review["review_mode"], "exported_at": review["exported_at"],
                           "blind_answerability_agreement": f"{sum(agree)}/{len(agree)}",
                           "decisions": dict(Counter((results.get(r["question_id"], {}).get("decision") or "missing") for r in records)),
-                          "pending": pending}
+                          "revisions_applied": sorted(revised), "pending": pending}
+    if attestation:
+        qa["human_review"].update(assistance=attestation.get("assistance"),
+                                  export_metadata={k: review.get(k) for k in ("reviewer", "review_mode", "review_process") if k in review})
     frozen = not pending and qa["automatic_checks_passed"]
     qa["stage"] = "frozen_v1" if frozen else "reviewed_with_open_items"
     (EVAL / "qa_report.json").write_text(json.dumps(qa, indent=2) + "\n")
@@ -324,12 +359,13 @@ def ingest_review(path: Path) -> dict:
         files = ["questions.jsonl", "questions_dev.jsonl", "questions_test.jsonl", "evidence_annotations.jsonl", "source_scopes.jsonl",
                  "split_plan.json", "candidate_log.jsonl", "annotation_guidelines.md", "qa_report.json", "blind_review_results.json"]
         (EVAL / "annotation_changes.jsonl").touch()
-        files.append("annotation_changes.jsonl")
+        files += ["annotation_changes.jsonl", "drafts.json"] + [f.name for f in (rev_file, att_file) if f.exists()]
         from datetime import datetime, timezone
         manifest = {"evaluation_version": "eval-v1", "frozen_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                     "corpus_fingerprint": load_config()["corpus"]["fingerprint"], "guideline_version": GUIDELINE_VERSION,
                     "counts": qa["by_split_category"], "answerability": qa["by_split_answerability"],
-                    "annotation": {"drafting": "Claude (claude-opus-5-5), evidence-first", "second_pass": qa["human_review"]["mode"], "reviewer": qa["human_review"]["reviewer"]},
+                    "annotation": {"drafting": "Claude (claude-opus-5-5), evidence-first", "second_pass": qa["human_review"]["mode"], "reviewer": qa["human_review"]["reviewer"],
+                                   "second_pass_assistance": qa["human_review"].get("assistance")},
                     "files": {f"evaluation/{f}": hashlib.sha256((EVAL / f).read_bytes()).hexdigest() for f in files}}
         (EVAL / "evaluation_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return qa

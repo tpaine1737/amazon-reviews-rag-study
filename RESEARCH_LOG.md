@@ -161,3 +161,22 @@ pack-v1.1 for truncated title prefixes.
 
 **Waiting on:** blind review → evaluation freeze → dev baseline (20 calls) → judgements → weakness
 selection. No baseline runs, hypotheses or predictions yet.
+
+## 2026-10-19 — Stage 5: blind second pass and eval-v1 freeze
+
+**Input:** the review page export (`evaluation/blind_review_results.json`, questions version
+`586a0fadc7c2`). The user did the second pass and reported using Codex as an assistant at one point;
+the export's reviewer/mode fields read "Codex" / `independent_model_blind_review`. Recorded as the
+user's review with the assistance disclosed (`evaluation/review_attestation.json`).
+
+**Result:** 30/30 revealed after a locked first pass; blind answerability agreement 30/30, and every
+first-pass source list covers the gold-support sources. 29 accepted, 1 revised (q-966ed90a: E2
+extended to `r212018` text [54, 263) to support all of F2; checked against the canonical text).
+The revision is applied on top of the committed draft (`evaluation/review_revisions.jsonl`), and all
+automatic checks pass after it. eval-v1 frozen (`evaluation/evaluation_manifest.json`). Re-run
+after the freeze: synthetic suite 31/31, adapters 8/8, baseline self-test 10/10. The self-test no
+longer calls the real runner with `execute=True`, which would make provider calls once the gates
+pass. Baseline gate: dry run plans 10 dev questions × 2 conditions, RAG first in 5.
+
+**Waiting on:** dev baseline (20 Gemini calls) → judgement sheets → Claude first-pass judgements →
+user second review → scoring → weakness selection.

@@ -60,8 +60,16 @@ def main() -> None:
     vis = S.Visibility()
     qs = synthetic_questions(vis)
     checks = []
-    blocked = BL.run(execute=True)
-    checks.append(("real run is blocked until the evaluation set is frozen", blocked["status"] == "blocked"))
+    # Never execute the real run here: once the evaluation set is frozen it would make provider calls.
+    gate = BL.run(execute=False)
+    if (BL.EVAL / "evaluation_manifest.json").exists():
+        n_dev = len(BL.load_jsonl(BL.EVAL / "questions_dev.jsonl"))
+        order = gate.get("order", [])
+        checks.append(("frozen set: dry run plans every dev question under both conditions, RAG first in half",
+                       gate["status"] == "dry_run" and len(order) == n_dev and all(sorted(c) == ["B", "NR"] for _, _, c in order)
+                       and sum(c[0] == "B" for _, _, c in order) == n_dev // 2))
+    else:
+        checks.append(("real run is blocked until the evaluation set is frozen", gate["status"] == "blocked"))
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         rag, nr, ana = tmp / "runs/baseline_rag_dev", tmp / "runs/baseline_no_retrieval_dev", tmp / "analysis"

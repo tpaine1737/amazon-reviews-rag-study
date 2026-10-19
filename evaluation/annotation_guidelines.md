@@ -13,6 +13,8 @@ and the user's decisions recorded in [docs/DECISIONS.md](../docs/DECISIONS.md).
 - **Second pass: the user (human), blind.** Sees the question and every canonical source of the
   product, but not the draft gold, gives an independent judgement, then compares with the draft and
   accepts, revises or rejects. Recorded as `review_mode = "independent_human_blind_review"`.
+  Any AI assistance the reviewer uses is disclosed in `annotation.review_assistance` and
+  `review_attestation.json`; the review page export is kept verbatim in `blind_review_results.json`.
 - No model output (retrieval results, RAG or no-retrieval answers) is used to select, write or keep
   any question. No LLM judge is used to verify gold.
 
@@ -116,7 +118,8 @@ variants, current prices or ratings, or the reviewer's identity.
   question per group, no duplicate questions.
 - Human second pass (blind) on all 30; disagreements go back to the sources, not to the fluent
   draft. Outcomes: accept / revise (re-run affected checks) / reject (replace from the same split
-  and category queue).
+  and category queue). A revision is transcribed as before/after evidence in
+  `review_revisions.jsonl`; the ingest step applies it and re-runs every automatic check.
 - Status `source_verified` only after both passes. Freeze v1 before any tuning; after freeze, every
   change is an append-only entry in `annotation_changes.jsonl` with the reason and whether model or
   test outputs had been seen.

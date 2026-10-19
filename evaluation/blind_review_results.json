@@ -1,0 +1,440 @@
+{
+  "questions_version": "586a0fadc7c2",
+  "reviewer": "Codex",
+  "exported_at": "2026-10-19T14:27:56.686Z",
+  "review_mode": "independent_model_blind_review",
+  "review_process": {
+    "initial_answers": "fresh_context_source_only_model_session",
+    "gold_comparison": "separate_session"
+  },
+  "results": [
+    {
+      "question_id": "q-02782835",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The reviewer warns that the glitter-filled balloons can make a mess when the air is let out during takedown.",
+        "sources": [
+          "r202559"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-0d193bcf",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The listing says the toothbrush has more than 800 soft bristles. A supplied reviewer says it was much softer than a kit they bought at a feed store.",
+        "sources": [
+          "m-B0BTBDLVF3",
+          "r101498"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-1452a40c",
+      "first": {
+        "answerability": "answerable",
+        "answer": "One reviewer describes the scent as fruity and pleasant, while noting that their husband dislikes it. Another reviewer loves the scent and says it smells wonderful.",
+        "sources": [
+          "r124612",
+          "r152530"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-23206fb3",
+      "first": {
+        "answerability": "answerable",
+        "answer": "One reviewer finds the lanyards sturdy and easy to clip on, saying their children can move them between masks without help. Another reports that some end springs unraveled and would not recommend them for children or others who might pull on them or handle them roughly.",
+        "sources": [
+          "r178760",
+          "r179052"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-2bf2857e",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The listing states a three-year warranty for the receiver and a 90-day warranty for the headphones.",
+        "sources": [
+          "m-B00YCJWNAK"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-35934e1a",
+      "first": {
+        "answerability": "partial",
+        "answer": "The pack contains three pairs, or six separators. The supplied sources do not specify which shoe or foot sizes they fit.",
+        "sources": [
+          "m-B018CDSMGU",
+          "r013068"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-36a66ed7",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The reviewer says it is much better than traditional eyelash curlers and makes their short lashes feel as though they are long.",
+        "sources": [
+          "r489305"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-4ee1240d",
+      "first": {
+        "answerability": "insufficient",
+        "answer": "The supplied sources do not say whether these loofahs can be machine washed; no washing or care instructions are provided.",
+        "sources": []
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-51dd586a",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The listed item dimensions are 7.5 × 0.25 × 3 inches (length × width × height).",
+        "sources": [
+          "m-B00I28C8W0"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-56b04342",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The powder is listed in a 6.35 oz / 180 g container. One reviewer says they blend it in a NutriBullet and find it easy to drink that way.",
+        "sources": [
+          "m-B008FC6J7I",
+          "r255939"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-588c8a6a",
+      "first": {
+        "answerability": "partial",
+        "answer": "The listing identifies the purifier as solar powered. The supplied sources do not state how often its filter should be replaced.",
+        "sources": [
+          "m-B08K85VW4M"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-5f18edc9",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The listing recommends replacing the inserts every two hours. A reviewer says they had a strange, very old and dusty smell.",
+        "sources": [
+          "m-B087BSHF5B",
+          "r049806"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-649e8494",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The listing gives the sterility rating as Sterile.",
+        "sources": [
+          "m-B01IAHXMGI"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-669d4b41",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The captured listing price was US$20.71 for the two-pack.",
+        "sources": [
+          "m-B00E4MN9S0"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-6c72f755",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The listing says each bar contains 120 mg of caffeine. The reviewer reports no noticeable energy boost and notes that they have a high caffeine tolerance.",
+        "sources": [
+          "m-B07JNG7YZW",
+          "r266050"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-719acc65",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The listing gives an adjustable temperature range of 280–400°F. A supplied reviewer says it heated from off to 300 degrees in just under a minute.",
+        "sources": [
+          "m-B0C9FZ39BL",
+          "r078981"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-74fe36fc",
+      "first": {
+        "answerability": "answerable",
+        "answer": "One reviewer says their skin feels very moist afterward. Another says the device dries face products too quickly, makes them feel they need to apply more, and doubts that it improves absorption; that reviewer prefers applying serums with their fingers first.",
+        "sources": [
+          "r096681",
+          "r401548"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-87c81127",
+      "first": {
+        "answerability": "answerable",
+        "answer": "Each bar is listed as 5.5 ounces. One reviewer keeps a bar in a cup on top of the dryer to use as a stain stick.",
+        "sources": [
+          "m-B01HLGEPKQ",
+          "r167931"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-8c5ddc2d",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The reviewer complains that the device is not chargeable and calls it a scam and a gimmick.",
+        "sources": [
+          "r389076"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-91ed3741",
+      "first": {
+        "answerability": "answerable",
+        "answer": "One reviewer calls the cords very nice but finds the included installation tool difficult to use. Another says the elastic feels very cheap and needs replacing with stronger elastic after tugging, washing, and drying.",
+        "sources": [
+          "r009490",
+          "r394972"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-966ed90a",
+      "first": {
+        "answerability": "answerable",
+        "answer": "One reviewer says the sponges become soft and pliable after soaking and exfoliate despite their smooth surface. Another calls them very gentle exfoliating sponges. A dissatisfied reviewer finds them much softer than expected, with too little friction, and reports no noticeable difference to their skin.",
+        "sources": [
+          "r079763",
+          "r302960",
+          "r212018"
+        ]
+      },
+      "revealed": true,
+      "decision": "revise",
+      "note": "Cevap ve answerability doğru; E2 kanıtı F2’nin yalnızca beklenenden yumuşak olma kısmını kapsıyor. Normal süngere benzetme ve yetersiz sürtünme ifadelerini de desteklemek için r212018 / text alıntısını [54, 263) aralığına genişletin: “They are much softer than I expected from an exfoliating sponge. They feel more like a regular sponge that I could remove my eye make up with. I was expecting a little more friction from an exfoliating sponge.”",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-97fe2c46",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The listing says the capsules are coated with vegan, plant-derived cellulose. A reviewer reports that their son developed an upset stomach while taking them, so they stopped giving them to him.",
+        "sources": [
+          "m-B0716F8R6Q",
+          "r412610"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-9d51f07f",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The listing says the glasses exceed ANSI Z87.1+ high-velocity standards.",
+        "sources": [
+          "m-B000NP5F5W"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-a144e6be",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The reviewer likes the paddle end, describing it as a nicely sized little paddle that makes a good, sturdy sound.",
+        "sources": [
+          "r431415"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-a2096f94",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The reviewer says the case is beautiful and keeps everything safe; the review title also calls it convenient.",
+        "sources": [
+          "r022582"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-a9b1d665",
+      "first": {
+        "answerability": "answerable",
+        "answer": "The listing says to consume it 15–30 minutes before exercise. A reviewer reports that the effects started tapering off around the one-hour mark.",
+        "sources": [
+          "m-B0BJ197XLN",
+          "r058226"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-af01b663",
+      "first": {
+        "answerability": "insufficient",
+        "answer": "The supplied sources do not say whether the refill contains essential oils; no ingredient list or essential-oil statement is provided.",
+        "sources": []
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-b1fa0d3b",
+      "first": {
+        "answerability": "answerable",
+        "answer": "One reviewer says the spring provides a useful stretch when needed and closes snugly when they are not bending. Another says the extenders add plenty of room but can stretch out if pulled too much.",
+        "sources": [
+          "r149491",
+          "r390487"
+        ]
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-ca3347cc",
+      "first": {
+        "answerability": "insufficient",
+        "answer": "The supplied sources do not state the diaper doublers' absorbency capacity in milliliters.",
+        "sources": []
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    },
+    {
+      "question_id": "q-d703474d",
+      "first": {
+        "answerability": "insufficient",
+        "answer": "The supplied sources do not establish whether Napisan Additive Powder is suitable for wool or silk garments.",
+        "sources": []
+      },
+      "revealed": true,
+      "decision": "accept",
+      "note": "",
+      "decided_at": "2026-10-19T14:27:08.174445+00:00"
+    }
+  ]
+}

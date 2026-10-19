@@ -1,0 +1,7 @@
+{
+  "reviewer": "user",
+  "review_mode": "independent_human_blind_review",
+  "assistance": "Codex (AI assistant) used by the reviewer during the second pass",
+  "statement": "The user stated that they performed the blind second pass themselves and used Codex as an assistant at one point; the export's reviewer and review_mode fields ('Codex', 'independent_model_blind_review') reflect that assistance. The export is kept verbatim in blind_review_results.json.",
+  "recorded_at": "2026-10-19"
+}

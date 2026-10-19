@@ -1,6 +1,6 @@
 {
   "guideline_version": "eval-guidelines-v1",
-  "stage": "drafted_awaiting_blind_review",
+  "stage": "frozen_v1",
   "questions": 30,
   "by_split_category": {
     "dev": {
@@ -33,7 +33,29 @@
   "automatic_checks_passed": true,
   "errors": [],
   "extra_candidates_used": 0,
-  "human_review": "pending",
+  "human_review": {
+    "reviewer": "user",
+    "mode": "independent_human_blind_review",
+    "exported_at": "2026-10-19T14:27:56.686Z",
+    "blind_answerability_agreement": "30/30",
+    "decisions": {
+      "accept": 29,
+      "revise": 1
+    },
+    "revisions_applied": [
+      "q-966ed90a"
+    ],
+    "pending": [],
+    "assistance": "Codex (AI assistant) used by the reviewer during the second pass",
+    "export_metadata": {
+      "reviewer": "Codex",
+      "review_mode": "independent_model_blind_review",
+      "review_process": {
+        "initial_answers": "fresh_context_source_only_model_session",
+        "gold_comparison": "separate_session"
+      }
+    }
+  },
   "blinding_limitations": {
     "note": "Before the blind second pass, the drafter (Claude) mentioned parts of the draft gold for these products in chat progress messages to the reviewer. Their second pass is therefore not fully blind; the reviewer is asked to still record an independent judgement.",
     "partially_unblinded_products": [

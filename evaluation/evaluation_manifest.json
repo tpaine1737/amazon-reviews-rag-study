@@ -1,0 +1,56 @@
+{
+  "evaluation_version": "eval-v1",
+  "frozen_at_utc": "2026-10-19T14:35:45+00:00",
+  "corpus_fingerprint": "2a0795d2b6dbd996e2636e01a5dee44e06c14910c630eb9b008b820c756aaddd",
+  "guideline_version": "eval-guidelines-v1",
+  "counts": {
+    "dev": {
+      "metadata_lookup": 2,
+      "evidence_limits": 2,
+      "review_plus_metadata": 2,
+      "multi_review_synthesis": 2,
+      "single_review_lookup": 2
+    },
+    "test": {
+      "single_review_lookup": 3,
+      "review_plus_metadata": 6,
+      "multi_review_synthesis": 4,
+      "evidence_limits": 4,
+      "metadata_lookup": 3
+    }
+  },
+  "answerability": {
+    "dev": {
+      "answerable": 8,
+      "partial": 1,
+      "insufficient": 1
+    },
+    "test": {
+      "answerable": 16,
+      "partial": 1,
+      "insufficient": 3
+    }
+  },
+  "annotation": {
+    "drafting": "Claude (claude-opus-5-5), evidence-first",
+    "second_pass": "independent_human_blind_review",
+    "reviewer": "user",
+    "second_pass_assistance": "Codex (AI assistant) used by the reviewer during the second pass"
+  },
+  "files": {
+    "evaluation/questions.jsonl": "62bd6399b28dde6af51ef9b43596c6bd9694fce999167e6b770d2a9bbe498c3f",
+    "evaluation/questions_dev.jsonl": "a0dcef6464e00ed0fc7229d888b7d1e8cb1c792ecaa5a344618af250408386cf",
+    "evaluation/questions_test.jsonl": "8f3a779ed8c0f650dc58e2827e877d541099cc7ed55378330cc8faff6082add7",
+    "evaluation/evidence_annotations.jsonl": "e68a2c4b0b6b9568364e480699ad2354e99db91622684d104841c1ef328908c9",
+    "evaluation/source_scopes.jsonl": "bbec527c335f8044a880a2d2b85aa17d852ed9987f86585c90d9b903ceeb6c34",
+    "evaluation/split_plan.json": "57c93a93645d10fc866080e7c6604139e3d839ca10e91790404348fc22b4bb96",
+    "evaluation/candidate_log.jsonl": "e9fa0675aedd0146c17738b38a95e797127747dd96494196578fff97b68a4186",
+    "evaluation/annotation_guidelines.md": "d96c2fba26a2fe53e0a5bddb25a8c892f02e51fbbf6fab8395ed3320c97dedaa",
+    "evaluation/qa_report.json": "a864b001d5834ac822ec64d91d9c998b03b969618e228db06963978cadf4a065",
+    "evaluation/blind_review_results.json": "76fef2d3b56eccfcbb8519f1a36f8cf0c74275c2db29a0dc45e36083a8e6bb1a",
+    "evaluation/annotation_changes.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluation/drafts.json": "60c90fffbdbfd5294220283822040f40752004222eb22bcc2b7645de43c571fd",
+    "evaluation/review_revisions.jsonl": "bf0c4628e2750d6174c4a7246607dc6ab46589e69f5aa4f9e9202013341b034b",
+    "evaluation/review_attestation.json": "fe45447120594cfdc59be4d584ea7214bac2f7649c0106040fb70b3aa846619b"
+  }
+}

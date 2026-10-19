@@ -14,9 +14,9 @@ Stage 1 is in progress:
 - [x] Gemini free-tier smoke test passed (gemini-3.5-flash-lite).
 - [x] Dense RAG baseline: documents/chunks (docs-v1), BGE + LanceDB exact index, retrieval and evidence packets (pack-v1), RAG-P1 / NR-P1 generation with validation and run records. Settings: [configs/baseline.toml](configs/baseline.toml).
 - [x] Evaluation set drafted (30 questions, 10 dev / 20 test) with exact evidence spans; rules in [evaluation/annotation_guidelines.md](evaluation/annotation_guidelines.md).
-- [ ] Blind human review and v1 freeze of the evaluation set.
+- [x] Blind second pass by the user (Codex-assisted, disclosed) and eval-v1 freeze ([evaluation/evaluation_manifest.json](evaluation/evaluation_manifest.json)): answerability agreement 30/30, 29 accepted, 1 revised.
 - [x] Metric specification, judgement rubric, deterministic scorer and synthetic validity suite ([evaluation/metric_spec.md](evaluation/metric_spec.md)).
-- [x] Gated development-baseline runner (blocked until the evaluation set is frozen) with an offline self-test.
+- [x] Gated development-baseline runner (needs the frozen evaluation set and a passing sanity suite; both gates now pass) with an offline self-test.
 - [ ] Development baselines, weakness selection, hypotheses, experiments, final test, report.
 
 Decisions and their chronology are in [RESEARCH_LOG.md](RESEARCH_LOG.md).
@@ -59,7 +59,7 @@ uv run python -m rag_assessment.evalset plan      # split + slot reservations (s
 uv run python -m rag_assessment.evalset dossier B0C9FZ39BL   # every canonical source of a product
 uv run python -m rag_assessment.evalset build     # evaluation/drafts.json -> canonical files + automatic checks
 uv run python scripts/make_blind_review.py        # evaluation/review/blind_review.html for the blind second pass
-uv run python -m rag_assessment.evalset ingest ~/Downloads/blind_review_results.json   # apply review; freeze v1 if all accepted
+uv run python -m rag_assessment.evalset ingest ~/Downloads/blind_review_results.json   # apply review + review_revisions.jsonl; freeze v1 when all end accepted
 ```
 
 ## Metrics and development baseline
