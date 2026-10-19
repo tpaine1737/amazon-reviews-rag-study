@@ -128,7 +128,7 @@ the same model without retrieval. Every number on this page is read from the sav
 <div class="stats">{cards}</div>
 </div></header>
 <nav><div class="wrap"><a href="#result">Result</a><a href="#weakness">Weakness</a><a href="#experiments">Experiments</a><a href="#test">Final test</a>
-<a href="#cases">Cases</a><a href="#process">Process</a><a href="#files">Files</a></div></nav>
+<a href="#cases">Cases</a><a href="#next">Next</a><a href="#process">Process</a><a href="#files">Files</a></div></nav>
 <main class="wrap">
 
 <h2 id="result">The result in one paragraph</h2>
@@ -189,6 +189,14 @@ question is about.</div></div>
 identity failures, and that removing distractors and adding same-product evidence act as predicted on these questions. It cannot establish that
 product-coherent selection improves answer quality in general: the sets are small and purposive, each condition was sampled once, and the test
 difference is one half-point.</div>
+
+<h2 id="next">Next experiment (proposed, not run)</h2>
+<div class="card"><b>Oracle-anchor diagnostic.</b> Compare frozen E1 with the same E1 whose anchor is replaced by the annotated target product,
+on 8 new product-disjoint questions (4 where E1's anchor is wrong, 4 controls), with 3 fresh responses per condition (48 calls). The primary
+endpoint is the share of required facts answered correctly for the target and supported by delivered target evidence. A post-hoc look at the
+saved traces is the reason for an added offline pre-check: in all 4 observed wrong-anchor cases, the correct anchor would select exactly B's
+5 nearest. Where the count rule fails, the asked product is under-represented, so a correct anchor mostly undoes E1's harm. The experiment
+separates that path from the "more same-product evidence" path. Details are in REPORT §17.</div>
 
 <h2 id="process">Process and integrity</h2>
 {f8}

@@ -620,7 +620,68 @@ bracketed inline labels.
 
 ## 17. Next experiment
 
-*To be completed from the user's GPT 6 query, evaluated against the data before inclusion.*
+**Proposal (not run): an oracle-anchor diagnostic.**
+- The design comes from a GPT 6 research report
+  ([docs/next-experiment-research-report-tr.md](docs/next-experiment-research-report-tr.md)),
+  evaluated against the saved traces before inclusion.
+- The user chose it, with the offline pre-check below added.
+
+**Why this experiment.** E1's main failure is its anchor: wrong in 1 of 10 dev and 3 of 20 test
+questions. Before building an automatic question-to-product resolver, it is cheaper and more
+informative to ask a prior question: if the anchor were correct, would this pipeline actually use
+it?
+
+**Exploratory observation** (post-hoc, computed on the spent test traces by
+[`scripts/oracle_anchor_precheck.py`](scripts/oracle_anchor_precheck.py); not a result and not used
+for tuning):
+- **The four wrong-anchor cases** are dev q-a2096f94 and test q-02782835, q-36a66ed7 and
+  q-4ee1240d.
+  - In each, the wrong anchor had 2–3 of the 10 candidates and the asked product 1–2, all already
+    among B's 5 nearest.
+  - With the correct anchor, E1's selection would equal B's 5 nearest in all four.
+- **Both E1 test losses (q-36a66ed7, q-4ee1240d) are wrong-anchor cases.** With the correct anchor
+  their packets would have been identical to B's.
+- **Implication:** where the chunk-count rule fails, the asked product is under-represented among
+  the candidates.
+  - There a correct anchor mainly *undoes* E1's damage (returns to B); it does not add evidence.
+  - The "more same-product evidence" path needs a target with several candidates, which is where
+    the count rule is usually right already.
+  - The experiment below is designed so that both readings can be told apart.
+
+**Design** (GPT 6's protocol with our pre-check):
+
+| Element | Specification |
+|---|---|
+| Hypothesis NX1 | When the asked product is identifiable and among the 10 candidates but E1 anchors on another product, replacing *only* the anchor with the annotated target `parent_asin` increases the required facts that are answered correctly for the target and supported by delivered target evidence. It must do so without new identity or scope errors. |
+| Conditions | **C** = frozen E1. **T** = the same E1 with anchor := the target `parent_asin` when it occurs among the 10 candidates (otherwise as C). Same candidates, fill rule, packing, prompt and generator. The oracle knows only the target product: no facts, spans or documents. This is a diagnostic, not a deployable resolver. |
+| Questions | 8 new, product-disjoint questions (none of the 30 eval-v1 products or their near-duplicates), each with exactly 2 required facts (one metadata, one review). 4 **active** questions (E1 anchor wrong; target evidence for at least 1 fact among the 10) and 4 **controls** (E1 anchor right, so C and T must send byte-identical requests). Order fixed by SHA-256 of `next-anchor-v1\|seed=43\|family_id`. Recruitment stops at 24 candidate questions or 60 minutes; if the quota is not met, nothing is generated (`insufficient_activation_within_budget`), and that is not a refutation. |
+| **Our pre-check** | Before any generation, compute the C, T and B packets offline for every recruited question, and record whether T = B, T = C or T is new. The reading of each class is fixed in advance. **T = B** tests whether removing a wrong anchor restores B's quality. **T new** tests whether a correct anchor adds target evidence. Given the observation above, most active cases are expected to fall in T = B. |
+| Repeats | 3 fresh responses per question and condition = 48 generation calls (+ at most 8 technical retries). No response cache across repeats, balanced C/T order, first completed response per slot, no quality retries. |
+| Primary endpoint | **C_target** = required facts stated correctly, about the target product and supported by delivered target evidence, divided by 2. It is averaged over the 3 repeats per question. The primary effect is the mean T − C over the 4 active questions; the controls are reported separately. |
+| Secondary | Wrong-identity claims in `answer` and `limitation`; A (original definition, without rewriting historical scores); H@5 and D on each condition's own selection; G and V/CC/CP; E/U; FA; tokens and groups. |
+| Prediction | T − C > 0 on the active questions. Zero systematic difference on the controls, where any difference measures sampling variability. |
+| Decision rules (fixed in advance) | **Support:** the mean rises, at least 3 of 4 active questions are positive, and no new error type appears. **Against anchor correction as a sufficient remedy:** target evidence is delivered but C_target does not rise; this raises the priority of H3/H4. **Activation or measurement limit, not a refutation:** the packets are unchanged or the quota is unmet. **Mixed gain:** C_target rises together with any new identity, material or scope error. |
+| Strongest rival | The remaining errors are attribution failures in generation (q-4ee1240d's limitation), not selection. The measurement rival is sampling variance, addressed by the repeats and the identical-request controls. |
+| Cost | At most 56 generation attempts (free tier); no re-embedding or new index; about 4 hours, mostly question writing and review. |
+
+**Why not the alternatives first:**
+- **H1** (title on metadata continuation chunks) needs re-embedding and targets a different failure
+  (q-719acc65).
+- **H3/H4** (product identity in the packet or the prompt) are cheap and come next if the oracle
+  delivers the right evidence but answers still misattribute it.
+- **A query-aware resolver** should follow only once the oracle shows that the pipeline benefits
+  from a correct anchor.
+- **A larger k or a reranker** would add more other-product evidence along with any gain.
+
+**Sources for this design** (each checked against the publisher or arXiv page):
+- AmbER (Chen et al., ACL 2021): retrievers confuse same-name entities.
+- Deceptive Grounding (Caruzzo et al., arXiv 2026, preprint): real evidence attributed to the
+  wrong entity passes citation checks.
+- Knowledge selection (Li & Ouyang, Findings of EMNLP 2025): removing distractors helps only if
+  recall is kept.
+- LongTailQA (Xion et al., LREC 2026): disambiguation and gold-context conditions as diagnostics.
+
+Full citations are in [section 23](#23-primary-sources-linked-to-the-weakness-and-the-hypotheses).
 
 ## 18. Uncertainty and validity threats
 
@@ -655,6 +716,24 @@ bracketed inline labels.
 | Final test run | 5 min 6 s (60 retrievals, 68 new requests, 12 reused) |
 | API latency | median 1.28 s, max 10.65 s over 107 logged generation requests; requests paced at ≥ 4.5 s for the 15-RPM free tier |
 
+**Clean-environment reproduction** (measured on the same machine in a fresh clone of the delivered
+repository, with no `data/`, no `.env` and no API key; `uv` had a warm package cache, so a cold
+install will spend extra time downloading wheels):
+
+| Step | Wall time | Check |
+|---|---|---|
+| `uv sync --locked` | 1.2 s | 75 packages |
+| Sanity suite + all scoring from the evidence snapshot | under 1 s per command | 31/31 + 8/8; every recomputed file byte-identical (`git status` clean) |
+| `download_data.py` | 24.3 s | raw SHA-256 match |
+| `rag_assessment.corpus` | 8.9 s | corpus fingerprint `2a0795d2…` matches |
+| `rag_assessment.documents` | 30.4 s | document and chunk hashes match |
+| `rag_assessment.index` (MPS) | 6 min 17 s | `vectors_sha256` matches, so the embeddings are byte-identical |
+| `selftest_baseline.py` | 10.4 s | 10/10 |
+| All scoring from the rebuilt full data | about 1 s per command | byte-identical to the committed files |
+| `make_figures.py` + `make_results_page.py` | 2.2 s | figures byte-identical |
+
+No API call was made: `runs/api_ledger.jsonl` stayed at 111 lines.
+
 ## 20. API calls and tokens
 
 | Purpose | Requests | Prompt tokens | Output tokens |
@@ -677,7 +756,8 @@ bracketed inline labels.
 
 - **Time:** about 12 hours of wall clock against an 8-hour budget, with no separate effort ledger.
 - **Untested hypotheses:** H1 (title-less metadata chunks), H3 (inline product title) and H4
-  (identity-check instruction). The next experiment ([section 17](#17-next-experiment)) was not run.
+  (identity-check instruction). The next experiment ([section 17](#17-next-experiment)) is a
+  proposal; it was not run.
 - **The anchor heuristic** of the selected approach is weak: wrong in 3 of 20 test questions, and
   it assumes single-product questions.
 - **No repeated sampling,** so variance cannot be separated from method effects.
@@ -710,7 +790,8 @@ uv run python -m rag_assessment.index                 # BGE embeddings + LanceDB
 ```
 
 When `data/` exists, scoring uses the full corpus; otherwise it uses the snapshot. Both give
-byte-identical outputs.
+byte-identical outputs. Both paths were verified in a fresh clone; timings are in
+[section 19](#19-environment-hardware-and-runtime).
 
 **Saved records per run:** retrieval traces (10 candidates and the selection, with the anchor and
 the original and selected ranks), exact packets, responses with every attempt, run manifests with
@@ -750,7 +831,27 @@ config and code hashes, judgements with resolutions, and the second-review expor
   <https://aclanthology.org/2024.emnlp-main.845/>
   - Retrieval unit and budget. Equal k is not equal information.
 
-These sources were taken from the Stage 8 research report (GPT 6). The existence, venue and topic
+**Sources for the next experiment ([section 17](#17-next-experiment)):**
+
+- Chen, Gudipati, Longpre, Ling, Singh. *Evaluating Entity Disambiguation and the Role of Popularity
+  in Retrieval-Based NLP* (AmbER). ACL 2021, pp. 4472–4485. <https://aclanthology.org/2021.acl-long.345/>
+  - Retrievers prefer the popular entity among same-name entities. It supports treating product
+    identity separately from chunk counts. Wikipedia entities, not Amazon products.
+- Caruzzo, Yoo, Kim. *Deceptive Grounding: Entity Attribution Failure in Clinical
+  Retrieval-Augmented Generation.* arXiv:2607.09349, 2026 (preprint, not peer-reviewed).
+  <https://arxiv.org/abs/2607.09349>
+  - Answers built from real evidence about the wrong entity pass faithfulness and citation checks.
+    This mirrors our q-36a66ed7 and q-4ee1240d. The setting is clinical and largely adversarial.
+- Li, Ouyang. *How Does Knowledge Selection Help Retrieval Augmented Generation?* Findings of
+  EMNLP 2025, pp. 4104–4121. <https://aclanthology.org/2025.findings-emnlp.218/>
+  - Selection helps only if it keeps the needed knowledge (recall); for this reason C_target is
+    read together with delivered evidence. The setting is Wikipedia tasks with other models.
+- Xion, Hadler, Cofala, Idahl, Roy, Nejdl. *LongTailQA: Benchmarking LLMs and RAG Models on
+  Disambiguated Long-Tail Entities.* LREC 2026, pp. 5182–5191. <https://aclanthology.org/2026.lrec-1.405/>
+  - Disambiguated questions and gold-context conditions used as diagnostics. It informs the oracle's
+    role and the requirement that new questions name their product unambiguously.
+
+The sources for the weakness and the hypotheses were taken from the Stage 8 research report (GPT 6). The existence, venue and topic
 of the first five were checked against the publisher or arXiv pages before writing this report.
 Their findings come from other corpora and models (Wikipedia QA, claim verification, open models)
 and are used as motivation, not as evidence about this system.
@@ -758,8 +859,8 @@ and are used as motivation, not as evidence about this system.
 ## 24. AI assistance and reused code
 
 - **Stage research reports** (technology, data, architecture/prompts, evaluation set,
-  metrics/baseline, hypotheses) were generated with GPT 6 at the user's request; they are kept in
-  [docs/](docs/). All decisions were the user's and are recorded in
+  metrics/baseline, hypotheses, next experiment) were generated with GPT 6 at the user's request;
+  they are kept in [docs/](docs/). All decisions were the user's and are recorded in
   [docs/DECISIONS.md](docs/DECISIONS.md).
 - **Claude (Claude Opus 5.5, AI coding assistant):** all code, the data audits, the evaluation
   questions and draft gold, the first-pass judgements of model answers, the trace diagnosis, the

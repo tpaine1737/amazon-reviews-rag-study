@@ -1,0 +1,79 @@
+{
+  "note": "Exploratory, post-hoc pre-check for the proposed next experiment (oracle anchor).",
+  "cases": [
+    {
+      "split": "dev",
+      "question_id": "q-a2096f94",
+      "answerability": "answerable",
+      "e1_anchor": "B019PNT54E",
+      "e1_anchor_candidates": 3,
+      "target_candidates_in_top10": 2,
+      "gold_sources": [
+        "r022582"
+      ],
+      "gold_sources_in_top10": [
+        "r022582"
+      ],
+      "oracle_selection_equals_B_top5": true,
+      "oracle_selection_equals_E1": false,
+      "A_B": 1.0,
+      "A_E1": 1.0
+    },
+    {
+      "split": "test",
+      "question_id": "q-02782835",
+      "answerability": "answerable",
+      "e1_anchor": "B07SWV2FLM",
+      "e1_anchor_candidates": 3,
+      "target_candidates_in_top10": 2,
+      "gold_sources": [
+        "r202559"
+      ],
+      "gold_sources_in_top10": [
+        "r202559"
+      ],
+      "oracle_selection_equals_B_top5": true,
+      "oracle_selection_equals_E1": false,
+      "A_B": 1.0,
+      "A_E1": 1.0
+    },
+    {
+      "split": "test",
+      "question_id": "q-36a66ed7",
+      "answerability": "answerable",
+      "e1_anchor": "B08HMLFPD3",
+      "e1_anchor_candidates": 2,
+      "target_candidates_in_top10": 1,
+      "gold_sources": [
+        "r489305"
+      ],
+      "gold_sources_in_top10": [],
+      "oracle_selection_equals_B_top5": true,
+      "oracle_selection_equals_E1": false,
+      "A_B": 0.5,
+      "A_E1": 0.0
+    },
+    {
+      "split": "test",
+      "question_id": "q-4ee1240d",
+      "answerability": "insufficient",
+      "e1_anchor": "B07P8SQVNP",
+      "e1_anchor_candidates": 2,
+      "target_candidates_in_top10": 1,
+      "gold_sources": [],
+      "gold_sources_in_top10": [],
+      "oracle_selection_equals_B_top5": true,
+      "oracle_selection_equals_E1": false,
+      "A_B": 1.0,
+      "A_E1": 0.5
+    }
+  ],
+  "summary": {
+    "wrong_anchor_cases": 4,
+    "oracle_equals_B": 4,
+    "e1_losses_vs_B_among_them": [
+      "q-36a66ed7",
+      "q-4ee1240d"
+    ]
+  }
+}

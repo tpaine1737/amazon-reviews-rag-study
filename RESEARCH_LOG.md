@@ -774,3 +774,46 @@ converted to +03:00 local time), and added after the report. All times are on 20
   in `3080800`, final-test runner in `59f7a1d`). What precedes each run is its registration, not
   its code.
 
+## 2026-10-19 — After the report: gap closure, packaging, clean-environment check, next experiment
+
+The task file was checked line by line after the report. No new experiment was required, but the
+write-up and the packaging had gaps. They were closed as follows.
+
+- **REPORT additions:** architectural choices with reasons; leakage control; metric validity
+  checks; dev category table; failed runs; the strongest alternative explanation; what the
+  experiments can and cannot establish; hardware and runtime; the complete API call table; incomplete
+  work; reused code.
+- **This log** now holds the hypothesis cards, the predictions and a decision chronology (added by a
+  parallel session, then checked).
+- **Evidence snapshot** (user decision): 406 minimised records in `evaluation/evidence_snapshot/`.
+  Scores recomputed from the snapshot are byte-identical to the committed ones.
+- **Figures and results page:** nine deterministic figures (`scripts/make_figures.py`) and
+  `results/index.html`.
+- **New private repository** `aimultiple-rag-investigation`, holding the full history.
+
+**Clean-environment check** (fresh clone, no data, no key):
+- snapshot scoring byte-identical;
+- the rebuilt corpus fingerprint, chunk hashes and embedding vectors equal the manifests;
+- self-test 10/10;
+- full-data scoring and the figures byte-identical;
+- no API calls.
+
+Timings are in REPORT §19.
+
+**Next experiment** (input: GPT 6 report,
+[docs/next-experiment-research-report-tr.md](docs/next-experiment-research-report-tr.md)):
+- **Proposal:** an oracle-anchor diagnostic: E1 against E1 with the anchor replaced by the
+  annotated target product, on 8 new product-disjoint questions, with 3 repeats.
+- **Evaluation against our traces:** no conflict with earlier decisions.
+- **Exploratory observation** (post-hoc, `scripts/oracle_anchor_precheck.py`, spent test traces
+  only, no tuning):
+  - In all 4 wrong-anchor cases the correct anchor would select exactly B's 5 nearest; the asked
+    product had only 1–2 candidates.
+  - Both E1 test losses are wrong-anchor cases.
+  - So, where the count rule fails, a correct anchor mainly undoes E1's harm rather than adding
+    evidence.
+- **User decisions:** adopt GPT 6's design and add an offline T/C/B packet pre-check, with the
+  readings of "T = B" and "T new" fixed in advance. Include the observation, labelled as
+  exploratory.
+- **Sources** (all four verified): AmbER (ACL 2021), Deceptive Grounding (arXiv 2026, preprint),
+  Li & Ouyang (Findings of EMNLP 2025), LongTailQA (LREC 2026).
