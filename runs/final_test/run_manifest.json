@@ -1,0 +1,376 @@
+{
+  "protocol": "analysis/final_test_protocol.md",
+  "run_id": "final-test-20261019T165118Z",
+  "started_utc": "2026-10-19T16:51:18+00:00",
+  "finished_utc": "2026-10-19T16:56:24+00:00",
+  "evaluation_manifest_sha256": "c0776ad9d9fd14946f2185828e15ee358e8cf2c18b267bbb95665183709eba02",
+  "configs": {
+    "B": {
+      "path": "configs/baseline.toml",
+      "sha256": "6f1be81144821779bfbaf3cfb08534ad019cc90b639308cc94cba04b0b26d9cd"
+    },
+    "E1": {
+      "path": "configs/e1_product_coherent.toml",
+      "sha256": "cc942f299f4ff95cf2c2b64fccdee5c72544623daafb14b7cc3d48f9ddd4b3ce"
+    },
+    "E2": {
+      "path": "configs/e2_distractor_removal.toml",
+      "sha256": "c84948670e648cca268dc5bb511b54b781cbc3c2b535210cfc07af29718c9b56"
+    }
+  },
+  "code_commit": "3080800b638c5e67250f2bdcb85ed1ac28b8a401",
+  "code_sha256": {
+    "src/rag_assessment/retrieval.py": "3b43d942e65455353b54b70a59fef5be590e2caff492039dc650beb58f598251",
+    "src/rag_assessment/generation.py": "51b7808da3e7022e0e9458c2760093f3be42e6549706ea0a733b3a16c9bffdb0",
+    "src/rag_assessment/final_test.py": "e42fce0f34aa028f8f1c6ebad32206d02908af967c4eb4c49141f838dcbc7172",
+    "src/rag_assessment/scoring.py": "f22ae3988c7bacfbe8bbaaee48ffc43f89ef869b4f425636de07fc1e1db0f63a"
+  },
+  "plan": [
+    [
+      "q-d703474d",
+      "NR"
+    ],
+    [
+      "q-d703474d",
+      "B"
+    ],
+    [
+      "q-a144e6be",
+      "NR"
+    ],
+    [
+      "q-a144e6be",
+      "B"
+    ],
+    [
+      "q-02782835",
+      "B"
+    ],
+    [
+      "q-02782835",
+      "NR"
+    ],
+    [
+      "q-1452a40c",
+      "NR"
+    ],
+    [
+      "q-1452a40c",
+      "B"
+    ],
+    [
+      "q-af01b663",
+      "B"
+    ],
+    [
+      "q-af01b663",
+      "NR"
+    ],
+    [
+      "q-91ed3741",
+      "B"
+    ],
+    [
+      "q-91ed3741",
+      "NR"
+    ],
+    [
+      "q-36a66ed7",
+      "B"
+    ],
+    [
+      "q-36a66ed7",
+      "NR"
+    ],
+    [
+      "q-a9b1d665",
+      "NR"
+    ],
+    [
+      "q-a9b1d665",
+      "B"
+    ],
+    [
+      "q-9d51f07f",
+      "NR"
+    ],
+    [
+      "q-9d51f07f",
+      "B"
+    ],
+    [
+      "q-56b04342",
+      "NR"
+    ],
+    [
+      "q-56b04342",
+      "B"
+    ],
+    [
+      "q-649e8494",
+      "B"
+    ],
+    [
+      "q-649e8494",
+      "NR"
+    ],
+    [
+      "q-51dd586a",
+      "B"
+    ],
+    [
+      "q-51dd586a",
+      "NR"
+    ],
+    [
+      "q-4ee1240d",
+      "B"
+    ],
+    [
+      "q-4ee1240d",
+      "NR"
+    ],
+    [
+      "q-23206fb3",
+      "B"
+    ],
+    [
+      "q-23206fb3",
+      "NR"
+    ],
+    [
+      "q-35934e1a",
+      "NR"
+    ],
+    [
+      "q-35934e1a",
+      "B"
+    ],
+    [
+      "q-6c72f755",
+      "NR"
+    ],
+    [
+      "q-6c72f755",
+      "B"
+    ],
+    [
+      "q-b1fa0d3b",
+      "NR"
+    ],
+    [
+      "q-b1fa0d3b",
+      "B"
+    ],
+    [
+      "q-0d193bcf",
+      "B"
+    ],
+    [
+      "q-0d193bcf",
+      "NR"
+    ],
+    [
+      "q-97fe2c46",
+      "B"
+    ],
+    [
+      "q-97fe2c46",
+      "NR"
+    ],
+    [
+      "q-5f18edc9",
+      "B"
+    ],
+    [
+      "q-5f18edc9",
+      "NR"
+    ],
+    [
+      "q-d703474d",
+      "E1"
+    ],
+    [
+      "q-a144e6be",
+      "E1"
+    ],
+    [
+      "q-02782835",
+      "E1"
+    ],
+    [
+      "q-1452a40c",
+      "E1"
+    ],
+    [
+      "q-af01b663",
+      "E1"
+    ],
+    [
+      "q-91ed3741",
+      "E1"
+    ],
+    [
+      "q-36a66ed7",
+      "E1"
+    ],
+    [
+      "q-a9b1d665",
+      "E1"
+    ],
+    [
+      "q-9d51f07f",
+      "E1"
+    ],
+    [
+      "q-56b04342",
+      "E1"
+    ],
+    [
+      "q-649e8494",
+      "E1"
+    ],
+    [
+      "q-51dd586a",
+      "E1"
+    ],
+    [
+      "q-4ee1240d",
+      "E1"
+    ],
+    [
+      "q-23206fb3",
+      "E1"
+    ],
+    [
+      "q-35934e1a",
+      "E1"
+    ],
+    [
+      "q-6c72f755",
+      "E1"
+    ],
+    [
+      "q-b1fa0d3b",
+      "E1"
+    ],
+    [
+      "q-0d193bcf",
+      "E1"
+    ],
+    [
+      "q-97fe2c46",
+      "E1"
+    ],
+    [
+      "q-5f18edc9",
+      "E1"
+    ],
+    [
+      "q-d703474d",
+      "E2"
+    ],
+    [
+      "q-a144e6be",
+      "E2"
+    ],
+    [
+      "q-02782835",
+      "E2"
+    ],
+    [
+      "q-1452a40c",
+      "E2"
+    ],
+    [
+      "q-af01b663",
+      "E2"
+    ],
+    [
+      "q-91ed3741",
+      "E2"
+    ],
+    [
+      "q-36a66ed7",
+      "E2"
+    ],
+    [
+      "q-a9b1d665",
+      "E2"
+    ],
+    [
+      "q-9d51f07f",
+      "E2"
+    ],
+    [
+      "q-56b04342",
+      "E2"
+    ],
+    [
+      "q-649e8494",
+      "E2"
+    ],
+    [
+      "q-51dd586a",
+      "E2"
+    ],
+    [
+      "q-4ee1240d",
+      "E2"
+    ],
+    [
+      "q-23206fb3",
+      "E2"
+    ],
+    [
+      "q-35934e1a",
+      "E2"
+    ],
+    [
+      "q-6c72f755",
+      "E2"
+    ],
+    [
+      "q-b1fa0d3b",
+      "E2"
+    ],
+    [
+      "q-0d193bcf",
+      "E2"
+    ],
+    [
+      "q-97fe2c46",
+      "E2"
+    ],
+    [
+      "q-5f18edc9",
+      "E2"
+    ]
+  ],
+  "counts": {
+    "B": {
+      "planned": 20,
+      "provider_completed": 20,
+      "cache_reused": 0,
+      "physical_attempts": 20
+    },
+    "NR": {
+      "planned": 20,
+      "provider_completed": 20,
+      "cache_reused": 0,
+      "physical_attempts": 20
+    },
+    "E1": {
+      "planned": 20,
+      "provider_completed": 20,
+      "cache_reused": 12,
+      "physical_attempts": 8
+    },
+    "E2": {
+      "planned": 20,
+      "provider_completed": 20,
+      "cache_reused": 0,
+      "physical_attempts": 20
+    }
+  }
+}

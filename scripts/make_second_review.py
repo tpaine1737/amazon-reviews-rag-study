@@ -27,7 +27,14 @@ def load_jsonl(path):
 
 def main(variant: str | None = None) -> None:
     questions = {q["question_id"]: q for q in load_jsonl(ROOT / "evaluation/questions_dev.jsonl")}
-    if variant:
+    if variant == "final":
+        fdir = ROOT / "runs/final_test"
+        questions = {q["question_id"]: q for q in load_jsonl(ROOT / "evaluation/questions_test.jsonl")}
+        jpath, out = fdir / "judgments.jsonl", ROOT / "analysis/second_review/second_review_final.html"
+        resp = {(c, r["query_id"]): r for c in ("B", "NR", "E1", "E2") for r in load_jsonl(fdir / c / "responses.jsonl")}
+        ctxs = {c: {x["question_id"]: x for x in load_jsonl(fdir / c / "contexts.jsonl")} for c in ("B", "E1", "E2")}
+        scores = {(s["question_id"], s["condition"]): s for s in load_jsonl(fdir / "per_question_scores.jsonl")}
+    elif variant:
         from rag_assessment.experiments import VARIANTS
         vdir = VARIANTS[variant]["out"]
         jpath, out = vdir / "judgments.jsonl", ROOT / f"analysis/second_review/second_review_{variant}.html"
@@ -43,7 +50,7 @@ def main(variant: str | None = None) -> None:
     judgments = load_jsonl(jpath)
     data = []
     for j in judgments:
-        if not j["judge"].get("second_review_required") or (variant and j["judge"].get("review_outcome")):
+        if not j["judge"].get("second_review_required") or (variant and variant != "final" and j["judge"].get("review_outcome")):
             continue  # a variant row copied from an already reviewed B row is not reviewed again
         q, cond = questions[j["question_id"]], j["condition"]
         parsed = resp[(cond, q["question_id"])]["validation"].get("parsed") or {}
@@ -54,12 +61,14 @@ def main(variant: str | None = None) -> None:
             "expected": q["expected_answer"], "facts": q["required_facts"], "unresolved": q["unresolved_requests"],
             "evidence": [{k: e[k] for k in ("evidence_id", "source_id", "field_path", "role", "quote", "supports_fact_ids")} for e in q["evidence_spans"]],
             "answer": parsed.get("answer", ""), "limitation": parsed.get("limitation", ""), "status": parsed.get("answer_status"),
-            "citations": parsed.get("citations", []), "packet": ctx[q["question_id"]]["context_text"] if cond != "NR" else None,
+            "citations": parsed.get("citations", []),
+            "packet": None if cond == "NR" else (ctxs[cond] if variant == "final" else ctx)[q["question_id"]]["context_text"],
             "j": {k: j.get(k) for k in ("facts", "fact_notes", "boundaries", "boundary_notes", "E", "U", "extra_claims", "claims", "behavior", "packet_sufficiency")},
             "scores": {k: (sc.get(k) or {}).get("value") for k in ("A", "G", "H", "D")},
         })
     version = hashlib.sha256(jpath.read_bytes()).hexdigest()[:12]
-    html = TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False)).replace("__VERSION__", version)
+    download = f"second_review_results_{variant}.json" if variant else "second_review_results.json"
+    html = TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False)).replace("__VERSION__", version).replace("__DOWNLOAD__", download)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     print(f"wrote {out.relative_to(ROOT)} ({len(data)} rows, {jpath.relative_to(ROOT)} {version})")
@@ -103,7 +112,7 @@ const st = r => (S[r.key] ||= {decision: "", note: ""});
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const bit = v => v === null || v === undefined ? "—" : `<span class="lab ${v ? "one" : "zero"}">${v}</span>`;
 const COND = {B: "RAG", NR: "Retrieval'sız (NR)", E1: "E1 (ürün-tutarlı seçim)", E2: "E2"};
-const REASON = {E_or_U: "E/U = 1", partial: "kısmi soru", insufficient: "kanıt yetersiz soru", control_sample: "kontrol örneği", e1_changed_row: "B'den farklı paket/cevap", e2_changed_row: "B'den farklı paket/cevap"};
+const REASON = {E_or_U: "E/U = 1", partial: "kısmi soru", insufficient: "kanıt yetersiz soru", control_sample: "kontrol örneği", e1_changed_row: "B'den farklı paket/cevap", e2_changed_row: "B'den farklı paket/cevap", variant_differs_from_B: "B'den farklı paket/cevap", borderline_first_pass: "sınırda ilk geçiş kararı"};
 function render() {
   const r = DATA[cur], s = st(r), j = r.j;
   const done = DATA.filter(x => S[x.key] && S[x.key].decision).length;
@@ -151,7 +160,7 @@ async function showJSON() {
 }
 function exportJSON() {
   const blob = new Blob([JSON.stringify(results(), null, 2)], {type: "application/json"}); const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = DATA.length && DATA[0].cond.startsWith("E") ? "second_review_results_" + DATA[0].cond + ".json" : "second_review_results.json"; a.click();
+  a.href = URL.createObjectURL(blob); a.download = "__DOWNLOAD__"; a.click();
 }
 render();
 </script></body></html>

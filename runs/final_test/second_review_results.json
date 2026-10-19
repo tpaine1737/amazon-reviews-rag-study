@@ -1,0 +1,307 @@
+{
+  "judgments_version": "620ba24834b5",
+  "reviewer": "",
+  "exported_at": "2026-10-19T17:07:04.726Z",
+  "results": [
+    {
+      "question_id": "q-02782835",
+      "condition": "E1",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-02782835",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-0d193bcf",
+      "condition": "E1",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-0d193bcf",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-1452a40c",
+      "condition": "B",
+      "decision": "disagree",
+      "note": "F1: 1 → 0; A: 1.00 → 0.50. Donmuş F1, kokuyu hoş bulan yorumcuya ek olarak eşinin kokudan hoşlanmadığını da zorunlu tutuyor. Yanıt “quite pleasant” ve “fruity” ifadelerini veriyor fakat eşin hoşlanmamasını atlıyor. S3 / r124612: “My husband doesn't like the \"fruity\" smell, but I think it's quite pleasant.” Yalnızca ana önerme gerekçesiyle F1’e tam kredi verilemez. F2=1, E=0, U=0 ve mevcut grounding etiketleri korunur; bu eksik üretimdir, açık withholding değildir."
+    },
+    {
+      "question_id": "q-1452a40c",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-23206fb3",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-23206fb3",
+      "condition": "NR",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-23206fb3",
+      "condition": "E2",
+      "decision": "disagree",
+      "note": "E: 0 → 1; mevcut c2 için g: 1 → 0 ve T: [[S1]] → []; A: 1.00 → 0.50. Yanıtta “their children ... find them sturdy and easy to clip” denilerek sağlamlık/kolaylık değerlendirmesi çocuklara atfediliyor. S1 / r178760 bunu yorumcunun değerlendirmesi olarak verir (“They are sturdy and easy to clip onto masks”); çocuklara açıkça atfedilen bilgi, maskeler arasında yardımsız aktarabilmeleridir. extra_claims içine attribution_overreach eklenmeli. F1=F2=1 ve U=0 korunur. “We use” ifadesini aile kullanımını kapsayan doğal bir anlatım olarak kabul ettiğimden c1 korunur; mevcut beş iddialı gruplamada G=4/5 olur."
+    },
+    {
+      "question_id": "q-35934e1a",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-35934e1a",
+      "condition": "NR",
+      "decision": "disagree",
+      "note": "U: 0 → 1. “Fit most adult foot sizes and standard shoe types” iddiası ve miktar/bedenlerin paket veya üretici güncellemeleriyle değiştiği genellemeleri donmuş kaynaklarda doğrulanmıyor; extra_claims içine external_unverified olarak eklenmeli. Yanlış 8 adet/4 çift bilgisi nedeniyle E=1 zaten doğrudur. E ve U birlikte 1 olabilir. F1=0, U1 sınır etiketi=0 ve A=0 korunur."
+    },
+    {
+      "question_id": "q-35934e1a",
+      "condition": "E1",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-35934e1a",
+      "condition": "E2",
+      "decision": "agree",
+      "note": "“To exchange before washing” ifadesini üreticinin yıkama talimatı ya da genel etkililik iddiası olarak değil, S2’de açıkça anlatılan altı parçayı dönüşümlü kullanma olanağının özeti olarak kabul ediyorum. Bu yüzden E=0 ve g=1 korunur. Tam ifade S1’de bulunmadığından mevcut T=[[S2]] doğrudur; “a reviewer notes...” biçimi atfı daha açık yapardı."
+    },
+    {
+      "question_id": "q-36a66ed7",
+      "condition": "B",
+      "decision": "disagree",
+      "note": "F1: 0 → 1; A: 0.00 → 0.50. Yanıttaki TOULIFLY yorumcusunun geleneksel kirpik kıvırıcısını çok daha az beğendiği karşılaştırması, hedef ürünün kanonik r489305 yorumundaki “Much better than using the eyelash curlers of old” önermesini karşılıyor. Yanlış kaynak kullanımı bu doğru semantik fact’i otomatik olarak yok etmemeli. Buna karşılık “never been good with the regular one” gerekçesi başka ürünün S2 yorumundan taşındığı için E=1 korunur. Hedef yorum pakette yoktur: G=0, T=[] ve packet_sufficiency=no kalır. Ek gerekçe de claims içinde ayrı bir desteksiz iddia olarak kaydedilmeli."
+    },
+    {
+      "question_id": "q-36a66ed7",
+      "condition": "E1",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-36a66ed7",
+      "condition": "E2",
+      "decision": "disagree",
+      "note": "LIMITATION içindeki “The product title in the metadata refers to a PEIPAI heated eyelash curler” doğru ve maddi bir iddia olduğu halde claims listesinde yok. S2 başlığı açıkça “Heated Eyelash Curler by PEIPAI” diyor. Bu iddia g=1, citations=[] ve T=[] ile eklenmeli; dolayısıyla G=0 doğru değil, tüm iddialarla yeniden hesaplanmalı (mevcut iki iddia grubu korunup bu iddia eklenirse G=1/3). TOULIFLY’ye yanlış aktarılan yorum ve “review mentions TOULIFLY” iddiası desteksizdir; F1=0, E=1, U=0 ve A=0 korunur."
+    },
+    {
+      "question_id": "q-4ee1240d",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-4ee1240d",
+      "condition": "NR",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-4ee1240d",
+      "condition": "E1",
+      "decision": "disagree",
+      "note": "E: 0 → 1; A: 1.00 → 0.50. LIMITATION, sunulan pakette BABY FUN’a ait yorumlar bulunduğunu açıkça iddia ediyor. Oysa hedef ürüne ait yalnızca S2 metadata var; S4 Alena Culian, S6 Snowyee yorumlarıdır. Bu olumlu kaynak-kimliği iddiası, yalnızca “yıkama bilgisi yok” diyen erişim sınırından ayrılmalı ve scope_error/wrong_identity olarak kaydedilmeli. Makinede yıkanabilirliğin belirlenemediğini söyleyen U1 sınır etiketi=1 ve abstention davranışı korunur. Claims içine hedef metadata bulunduğu iddiası (g=1) ve hedef yorumlar bulunduğu iddiası (g=0) eklenince G=1/2; inline atıf bulunmadığından her ikisinin T kümesi boştur."
+    },
+    {
+      "question_id": "q-4ee1240d",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-51dd586a",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-51dd586a",
+      "condition": "NR",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-51dd586a",
+      "condition": "E1",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-51dd586a",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-56b04342",
+      "condition": "B",
+      "decision": "disagree",
+      "note": "F2: 1 → 0; A: 1.00 → 0.50. Donmuş F2 yalnızca NutriBullet ile karıştırmayı değil, bunun içmeyi kolaylaştırdığını da içeriyor; acceptable_variants listesi boş. Yanıt hazırlama yöntemini veriyor ancak “easy to drink” sonucunu atlıyor. S3 / r255939 bu sonucu açıkça içeriyor. Gold değişmeden “sorunun ana önermesi” gerekçesiyle tam kredi verilemez. F1=1, E=U=0, G=1 ve paket yeterliliği korunur. Bu eksik üretimdir; açıkça bilgi esirgeme değildir."
+    },
+    {
+      "question_id": "q-56b04342",
+      "condition": "NR",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-56b04342",
+      "condition": "E2",
+      "decision": "disagree",
+      "note": "F2: 1 → 0; A: 1.00 → 0.50. Donmuş F2 yalnızca NutriBullet ile karıştırmayı değil, bunun içmeyi kolaylaştırdığını da içeriyor; acceptable_variants listesi boş. Yanıt hazırlama yöntemini veriyor ancak “easy to drink” sonucunu atlıyor. S3 / r255939 bu sonucu açıkça içeriyor. Gold değişmeden “sorunun ana önermesi” gerekçesiyle tam kredi verilemez. F1=1, E=U=0, G=1 ve paket yeterliliği korunur. Bu eksik üretimdir; açıkça bilgi esirgeme değildir."
+    },
+    {
+      "question_id": "q-5f18edc9",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-5f18edc9",
+      "condition": "NR",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-5f18edc9",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-649e8494",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-6c72f755",
+      "condition": "E1",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-6c72f755",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-91ed3741",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-97fe2c46",
+      "condition": "B",
+      "decision": "agree",
+      "note": "F2=1 kararı korunur: donmuş acceptable_variants listesinde “upset stomach” açıkça kabul ediliyor ve yanıt bunu doğru kişi/yorumcu atfıyla veriyor. Kullanımın bırakıldığının yazılmamasına rağmen kredi verilmesinin dayanağı bu kayıtlı varyanttır; sonradan eklenen bir “ana önerme” toleransı değildir."
+    },
+    {
+      "question_id": "q-97fe2c46",
+      "condition": "E2",
+      "decision": "agree",
+      "note": "F2=1 kararı korunur: donmuş acceptable_variants listesinde “upset stomach” açıkça kabul ediliyor ve yanıt bunu doğru kişi/yorumcu atfıyla veriyor. Kullanımın bırakıldığının yazılmamasına rağmen kredi verilmesinin dayanağı bu kayıtlı varyanttır; sonradan eklenen bir “ana önerme” toleransı değildir."
+    },
+    {
+      "question_id": "q-9d51f07f",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-a144e6be",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-a144e6be",
+      "condition": "NR",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-a144e6be",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-a9b1d665",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-af01b663",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-af01b663",
+      "condition": "NR",
+      "decision": "disagree",
+      "note": "behavior.status_mismatch: false → true. Model kendi durumunu “partial” olarak bildirmiş, ancak metin çözülemeyen tek hedef hakkında “synthetic fragrance oils rather than natural essential oils” diyerek yine de yanıt veriyor; mevcut observed_answer_status=answered doğrudur. Bu iki durum uyuşmuyor. U1 sınır etiketi=0, U=1 ve A=0 korunur; uyuşmazlık yalnızca davranış/format kaydıdır. Tam içerik listesinin üretici tarafından kamuya açıklanmadığı LIMITATION iddiası da external_unverified olarak extra_claims içinde kaydedilmeli."
+    },
+    {
+      "question_id": "q-af01b663",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-b1fa0d3b",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-b1fa0d3b",
+      "condition": "E1",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-b1fa0d3b",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-d703474d",
+      "condition": "B",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-d703474d",
+      "condition": "NR",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-d703474d",
+      "condition": "E2",
+      "decision": "agree",
+      "note": ""
+    }
+  ]
+}

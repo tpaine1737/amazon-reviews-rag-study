@@ -422,3 +422,88 @@ User decisions:
 The test control sample was chosen from question IDs only, before any test retrieval or output.
 Protocol: [`analysis/final_test_protocol.md`](analysis/final_test_protocol.md).
 
+## 2026-10-19 — Final test run (`final-test-20261019T165118Z`)
+
+**Run:**
+- 80 of 80 requests completed: B 20, NR 20, E1 20, E2 20.
+- All RAG packets delivery-confirmed; no retries.
+- E1: 12 packets were identical to B and answered from cache; 68 physical calls in total; 111 logged
+  overall.
+
+**Manipulation check:** the anchor was wrong in 3 of 20 questions (q-02782835, q-36a66ed7,
+q-4ee1240d). E2's no-op clause never applied: in each wrong-anchor case the wrong product had
+chunks in B's top 5, so E2 kept only those.
+
+**First-pass results** (Claude; the user's second review of 50 rows is pending):
+
+| | B | NR | E1 (selected) | E2 |
+|---|---|---|---|---|
+| A | 0.90 | 0.00 | 0.925 | 0.85 |
+| H@5 / D | 0.82 / 0.82 | n/a | 0.88 / 0.88 | 0.76 / 0.76 |
+| G | 0.91 | n/a | 1.00 | 0.94 |
+| CC / CP | 0.85 / 0.97 | n/a | 0.81 / 1.00 | 0.88 / 0.90 |
+| Wrong-identity answers | 2 | 0 | 0 | 1 |
+| CAR / FA-corpus / UAR | 3/3 · 0/17 · 0/4 | 0/3 · 16/17 · 4/4 | 3/3 · 1/17 · 0/4 | 3/3 · 1/17 · 0/4 |
+
+**Paired A differences:**
+- E1 − B: +0.025, 1 win / 19 ties / 0 losses (q-b1fa0d3b: the asked product's second review
+  replaces another product's review); ΔH@5 +1/17; leave-one-out [0.00, 0.03].
+- E2 − B: −0.05, 0 wins / 19 ties / 1 loss (q-02782835: the wrong anchor removed the gold review).
+- B − NR: +0.90 (19 wins / 1 tie).
+
+**Cases:**
+- **q-36a66ed7:** the gold review was not retrieved by any condition. B attributes another
+  product's review to the asked curler. E1 says no review of it is available. E2, whose packet held
+  only the wrong product, attributes it and even claims that the review names TOULIFLY.
+- **q-b1fa0d3b:** B mixes in another product's review and misses F2. E1 adds the asked product's
+  second review and answers both facts.
+
+Borderline first-pass calls (judged on the core proposition, flagged for review): q-1452a40c B
+F1, q-56b04342 B/E2 F2, q-97fe2c46 B/E2 F2, q-23206fb3 E2 c1.
+
+**Final test after the user's second review (50 rows):** 41 agreed and 9 disputed, all resolved to
+the user's labels after checking sources and rubric. Old and new labels are kept in
+`judge.resolution`; corrections to B rows were propagated to the E1 rows copied from them.
+
+- **Core-proposition leniency withdrawn.** Claude's first pass had credited some facts on their
+  "core proposition", a tolerance invented after seeing outputs, which the rubric forbids.
+  Reverted: q-1452a40c B F1, q-56b04342 B/E2 F2.
+- **q-97fe2c46 F2 stays credited,** because "upset stomach" is a frozen acceptable variant.
+- **New material errors:**
+  - q-23206fb3 E2: attribution overreach (E = 1).
+  - q-4ee1240d E1: the limitation claims the packet holds reviews of the asked product; they are
+    other products' reviews (E = 1).
+- **q-36a66ed7 B: F1 0 → 1.** The comparison it asserts is true of the asked product's own review,
+  although it was taken from another product's review (E = 1, G = 0).
+- **Also:** q-35934e1a NR U = 1; q-36a66ed7 E2 gains a correct PEIPAI-title claim (G = 1/3);
+  q-af01b663 NR status mismatch.
+
+**Final test results:**
+
+| | B | NR | E1 (selected) | E2 |
+|---|---|---|---|---|
+| A | 0.875 | 0.00 | 0.85 | 0.80 |
+| H@5 / D | 0.82 / 0.82 | n/a | 0.88 / 0.88 | 0.76 / 0.76 |
+| G | 0.91 | n/a | 0.97 | 0.95 |
+| CC / CP | 0.85 / 0.97 | n/a | 0.76 / 1.00 | 0.86 / 0.89 |
+| Wrong-identity answers | 2 | 0 | 1 | 1 |
+| CAR · FA-corpus · UAR | 3/3 · 0/17 · 0/4 | 0/3 · 16/17 · 4/4 | 2/3 · 1/17 · 0/4 | 3/3 · 1/17 · 0/4 |
+
+**Paired A differences:**
+- **E1 − B: −0.025.** 1 win (q-b1fa0d3b), 17 ties, 2 losses (q-36a66ed7, q-4ee1240d);
+  leave-one-out [−0.05, 0.00]. ΔH@5 +1/17 (q-b1fa0d3b), ΔG +0.03.
+- **E2 − B: −0.075.** 1 win, 16 ties, 3 losses (q-02782835, q-23206fb3, q-36a66ed7).
+- **B − NR: +0.875.** 20 wins.
+
+**Reading:** on unseen questions the selected approach raised evidence coverage (H@5, D) and
+grounding (G) but not answer quality; A is −0.025, a single-question-sized difference.
+
+The two E1 losses differ in kind:
+- **q-36a66ed7:** E1 declined to attribute another product's review, which is the correct
+  identity behaviour, and scored 0. B attributed that review and scored 0.5, because its content
+  happens to match the asked product's own unseen review.
+- **q-4ee1240d:** a new identity error in E1's limitation text.
+
+The anchor was wrong in 3 of 20 test questions and 1 of 10 dev questions. That is E1's main risk,
+and it caused E2's loss on q-02782835.
+
