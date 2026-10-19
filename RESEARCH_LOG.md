@@ -817,3 +817,19 @@ Timings are in REPORT §19.
   exploratory.
 - **Sources** (all four verified): AmbER (ACL 2021), Deceptive Grounding (arXiv 2026, preprint),
   Li & Ouyang (Findings of EMNLP 2025), LongTailQA (LREC 2026).
+
+### Deeper analysis figures (packaging, after the test)
+
+- **Input:** a gallery of 16 candidate charts and 4 visual fixes, all computed from saved runs.
+- **User decisions:** add 8 charts (paired outcomes, dev → test, packet composition, anchor
+  diagnostic, citation behaviour, answer status and length, tokens and latency, bootstrap). Do not
+  adopt the title rewrites, the figure cuts or the page restructuring.
+- **What the new views show** (descriptive, no new calls):
+  - E2's packets are almost product-pure but carry about half the evidence of B's.
+  - E1's anchor was another product only when the asked product had 1–2 of the 10 candidates.
+  - Lower CC coincides with more answers that carry no inline label (E2 dev, E1 test).
+  - Latency stays at 1–2 s across prompt sizes; E2's test prompts are about a third smaller.
+- **Deviation from the metric spec, approved by the user as exploratory:** a question-level
+  bootstrap of the paired test ΔA (10,000 resamples, seed 42). E1 − B −0.025, range
+  [−0.10, +0.05]; E2 − B −0.075, [−0.225, +0.05]; B − NR +0.875, [+0.775, +0.95]. It changes no
+  conclusion and is reported in REPORT §18 as resampling variability only.

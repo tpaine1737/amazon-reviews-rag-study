@@ -43,6 +43,7 @@ def main():
     dev, e1, e2, test = (load("analysis/development_summary.json"), load("runs/e1_product_coherent_dev/comparison_with_B.json"),
                          load("runs/e2_distractor_removal_dev/comparison_with_B.json"), load("runs/final_test/final_test_summary.json"))
     tc, tp = test["conditions"], test["paired"]
+    bs = load("analysis/exploratory_bootstrap.json")["comparisons"]  # written by scripts/make_figures.py
     m = lambda c, k: tc[c][k]["mean"]
     stats = [
         (num(m("B", "A"), 3), "Test answer score, dense RAG (B)", f"no retrieval: {num(m('NR', 'A'))}; paired {sign(tp['B-NR']['mean_delta'])}, "
@@ -71,7 +72,8 @@ def main():
     testrow = "<tr><td>Test (20)</td>" + "".join(f"<td>{num(m(c, 'A'))}</td>" for c in ("B", "NR", "E1", "E2")) + "</tr>"
     cards = "".join(f'<div class="stat"><div class="v">{html.escape(v)}</div><div class="k">{html.escape(k)}</div><div class="s">{html.escape(s)}</div></div>'
                     for v, k, s in stats)
-    fig = lambda name, cap: f'<figure>{svg(name)}<figcaption>{cap}</figcaption></figure>'
+    fig = lambda name, cap, cls="": f'<figure class="{cls}">{svg(name)}<figcaption>{cap}</figcaption></figure>' if cls else \
+        f'<figure>{svg(name)}<figcaption>{cap}</figcaption></figure>'
     page = TEMPLATE.format(cards=cards, table=table, paired=paired, devrow=devrow, testrow=testrow,
                            f9=fig("fig9_pipeline", "The pipeline. The experiments change only the selection step."),
                            f1=fig("fig1_answer_scores", "Answer score A by condition on dev and on the held-out test, with paired differences."),
@@ -81,7 +83,22 @@ def main():
                            f5=fig("fig5_behaviour", "Abstention behaviour on the test set (events / scored questions)."),
                            f6=fig("fig6_identity", "The weakness: where identity is lost (dev), wrong-identity answers, and how often E1's anchor was wrong."),
                            f7=fig("fig7_corpus", "Corpus: why review-level sampling, review depth per product, and the chunk mix (including the 2,524 title-less metadata chunks behind H1)."),
-                           f8=fig("fig8_timeline", "Decision chronology from git and the run manifests. Each registration was committed before the run it describes."))
+                           f8=fig("fig8_timeline", "Decision chronology from git and the run manifests. Each registration was committed before the run it describes."),
+                           f10=fig("fig10_paired_outcomes", "Paired win / tie / loss on A for each comparison, dev and test. The mean Δ is the paired difference in A."),
+                           f11=fig("fig11_dev_to_test", "Dev (hollow) → test (filled) for each condition. E1's gains in H@5 and G held on test; its gain in A did not."),
+                           f12=fig("fig12_packet_composition", "What each RAG condition selected and sent: the asked product's share of the 5 selected chunks, "
+                                   "groups packed, estimated evidence tokens and distinct products per packet."),
+                           f13=fig("fig13_anchor_diagnostic", "E1's anchor rule on all 30 questions. The anchor was another product only when the asked product "
+                                   "had 1–2 of the 10 candidates (4 cases: 3 test, 1 dev).", "narrow"),
+                           f14=fig("fig14_citation_behaviour", "Citation behaviour from the validator. The lower CC of E2 (dev) and E1 (test) coincides with more "
+                                   "answers that carry no inline [S] label."),
+                           f15=fig("fig15_status_length", "Self-reported answer status and answer length per condition."),
+                           f16=fig("fig16_tokens_latency", "Cost: prompt tokens and latency of every new API request (cache hits excluded), and the mean test "
+                                   "prompt size per question."),
+                           f17=fig("fig17_bootstrap_exploratory", "Exploratory, not pre-registered: bootstrap of the paired test ΔA (20 questions resampled with "
+                                   f"replacement, 10,000 draws, seed 42). E1 − B: {sign(bs['E1-B']['observed'])}, 2.5–97.5% "
+                                   f"[{sign(bs['E1-B']['p2.5'])}, {sign(bs['E1-B']['p97.5'])}]; B − NR: {sign(bs['B-NR']['observed'])} "
+                                   f"[{sign(bs['B-NR']['p2.5'])}, {sign(bs['B-NR']['p97.5'])}]."))
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)")
@@ -109,7 +126,7 @@ nav a{{color:var(--muted);text-decoration:none;font-size:14px}}nav a:hover{{colo
 .stat .v{{font-size:24px;font-weight:700;color:var(--accent)}}.stat .k{{font-size:13px;font-weight:600;margin-top:2px}}.stat .s{{font-size:12px;color:var(--muted);margin-top:4px}}
 .card{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}}
 figure{{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:hidden}}
-figure svg{{width:100%;height:auto;display:block}}
+figure svg{{width:100%;height:auto;display:block}}figure.narrow svg{{max-width:680px;margin:0 auto}}
 figcaption{{color:#59636e;font-size:13px;margin-top:6px}}
 .tablewrap{{overflow-x:auto}}table{{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}}
 th,td{{border-bottom:1px solid var(--line);padding:7px 10px;text-align:right}}th:first-child,td:first-child{{text-align:left}}
@@ -128,7 +145,7 @@ the same model without retrieval. Every number on this page is read from the sav
 <div class="stats">{cards}</div>
 </div></header>
 <nav><div class="wrap"><a href="#result">Result</a><a href="#weakness">Weakness</a><a href="#experiments">Experiments</a><a href="#test">Final test</a>
-<a href="#cases">Cases</a><a href="#next">Next</a><a href="#process">Process</a><a href="#files">Files</a></div></nav>
+<a href="#deeper">Deeper analysis</a><a href="#cases">Cases</a><a href="#next">Next</a><a href="#process">Process</a><a href="#files">Files</a></div></nav>
 <main class="wrap">
 
 <h2 id="result">The result in one paragraph</h2>
@@ -173,6 +190,21 @@ unchanged. Identity comes from removing distractors; coverage needs the added ev
 {f3}
 {f4}
 {f5}
+
+<h2 id="deeper">Deeper analysis</h2>
+<p>The same saved runs, compared from more directions: per-question outcomes, dev versus test, what each selector actually sent, why the anchor
+fails, how the model cited and answered, and what each condition cost. No new model calls.</p>
+{f10}
+{f11}
+{f12}
+{f13}
+{f14}
+{f15}
+{f16}
+<div class="callout"><b>Exploratory, outside the pre-registered metric spec.</b> The spec reports no confidence intervals. The bootstrap below
+was added afterwards to show how much a 20-question mean can move. It treats the test questions as a sample from a wider population, which the
+purposive design does not guarantee, so the ranges describe resampling variability only. Numbers: <code>analysis/exploratory_bootstrap.json</code>.</div>
+{f17}
 
 <h2 id="cases">Three cases</h2>
 <div class="grid2">

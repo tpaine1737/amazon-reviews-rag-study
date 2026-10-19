@@ -240,7 +240,8 @@ from saved judgements.
   - FA-corpus: a known fact explicitly withheld.
   - UAR: an unresolved target asserted anyway.
 - **Aggregation and uncertainty:** question-macro means; paired differences with win/tie/loss and
-  the leave-one-out range. No p-values or confidence intervals on a 10/20 purposive set.
+  the leave-one-out range. No p-values or confidence intervals on a 10/20 purposive set (an
+  exploratory bootstrap added during packaging is reported separately in section 18).
 - **Why these metrics:**
   - H@5/C/D separate "the evidence was never found" from "it was found but not delivered".
   - A separates answer quality from citations, and G separates support from correctness. A correct
@@ -425,6 +426,14 @@ reading).
 
 ![Retrieval, answer and grounding metrics for B, E1 and E2 on dev and test](figures/fig2_metric_profile.svg)
 
+**What each selector actually sent** (dev and test). E2 is almost product-pure (0.94 of the selected chunks on dev and
+0.85 on test come from the asked product, against 0.54 and 0.44 for B), but it packs about half the evidence
+(3.0 and 2.2 groups, against 5). E1 keeps B's packet size, and the asked product's share rises only a little on
+average (0.58 and 0.49): most E1 packets equal B's (7 of 10 on dev, 12 of 20 on test), and a wrong anchor fills
+slots with another product.
+
+![Packet composition: the asked product's share of the selected chunks, groups packed, evidence tokens and distinct products per packet](figures/fig12_packet_composition.svg)
+
 **Category-level A on dev** (2 questions per category):
 
 | Category | B | NR | E1 | E2 |
@@ -477,6 +486,8 @@ reading).
 
 ![Per-question paired differences in A on dev and test](figures/fig3_paired_deltas.svg)
 
+![Paired win / tie / loss counts on A for each comparison, dev and test](figures/fig10_paired_outcomes.svg)
+
 **Category A (B / NR / E1 / E2):**
 
 | Category | B | NR | E1 | E2 |
@@ -491,6 +502,8 @@ reading).
 
 ![Abstention behaviour on the test set](figures/fig5_behaviour.svg)
 
+![Self-reported answer status and answer length per condition](figures/fig15_status_length.svg)
+
 **Reading.**
 - The mechanism signature repeats on unseen data. Coverage rises (+1/17, q-b1fa0d3b), grounding
   rises (+0.06) and wrong-identity answers fall (2 → 1).
@@ -499,6 +512,8 @@ reading).
   zero, so the test supports neither an improvement nor a reliable degradation in A.
 - E2 is clearly worse. With no backfill, a wrong anchor removes all of the asked product's
   evidence.
+
+![Dev to test for each condition: E1's gains in H@5 and G held on test, its gain in A did not](figures/fig11_dev_to_test.svg)
 
 ## 13. Three cases
 
@@ -551,11 +566,22 @@ against the approach.**
 - The anchor heuristic was wrong in 1 of 10 dev and 3 of 20 test questions. It also assumes
   single-product questions, so a comparison question would be harmed by design.
 
+**When the anchor fails.** Over all 30 questions, the anchor was another product only when the asked
+product had 1 or 2 of the 10 candidates (all 4 wrong-anchor cases). When it had 3 or more, the count
+rule always found it. This is the condition the oracle pre-check in [section 17](#17-next-experiment)
+builds on.
+
+![E1 anchor diagnostic: the asked product's candidates against the anchor product's candidates, by whether the anchor was correct](figures/fig13_anchor_diagnostic.svg)
+
 **New errors in fresh samples:** dev q-966ed90a (E1 scope error); test q-23206fb3 (E2) and
 q-4ee1240d (E1). With one sample per condition, some differences are sampling variation.
 
 **Citation format:** CC fell in E1 (test 0.76) and in E2 (dev 0.67), because some answers carry no
 bracketed inline labels.
+The validator's records show it directly: a third of E2's non-abstaining dev answers and a fifth of
+E1's non-abstaining test answers carry no inline `[S]` label, the highest share in each split.
+
+![Citation behaviour: non-abstaining answers with no inline label, and answers flagged citation_list_mismatch](figures/fig14_citation_behaviour.svg)
 
 **Failed runs and abandoned attempts:**
 - **OpenCode GLM-5.3-Flash "free":** 1 call returned HTTP 403 `FreeTierError` (usable only inside
@@ -685,8 +711,8 @@ Full citations are in [section 23](#23-primary-sources-linked-to-the-weakness-an
 
 ## 18. Uncertainty and validity threats
 
-- **Small, purposive sets:** 10 dev and 20 test questions. No inferential statistics. Each question
-  is its own leave-one-out group.
+- **Small, purposive sets:** 10 dev and 20 test questions. No inferential statistics in the
+  registered analysis. Each question is its own leave-one-out group.
 - **One sample per condition.** Unchanged packets reuse the identical response, which removes
   sampling noise from ties but not from changed rows.
 - **Judgements:**
@@ -702,6 +728,24 @@ Full citations are in [section 23](#23-primary-sources-linked-to-the-weakness-an
   outscore a correct abstention (case 2). G and the wrong-identity counts should be read alongside A.
 - **Generator drift:** a hosted model can change behind a stable name. Every response records the
   returned model version and the request fingerprint.
+
+**Exploratory addition, outside the pre-registered metric spec.** The spec reports no confidence
+intervals, and the conclusions above do not rely on any. To show how far a 20-question mean can move,
+a question-level bootstrap of the paired test differences in A was added after the test, during
+packaging (10,000 resamples of the 20 questions with replacement, seed 42;
+[analysis/exploratory_bootstrap.json](analysis/exploratory_bootstrap.json)):
+
+| Comparison | Observed mean Δ | 2.5–97.5% of resampled means | Share of resamples above 0 |
+|---|---|---|---|
+| E1 − B | −0.025 | [−0.10, +0.05] | 18% |
+| E2 − B | −0.075 | [−0.225, +0.05] | 8% |
+| B − NR | +0.875 | [+0.775, +0.95] | 100% |
+
+The E1 − B and E2 − B ranges both span zero, which agrees with the leave-one-out reading; the B − NR
+range is far from zero. The questions were chosen purposively, not sampled at random, so these ranges
+describe resampling variability only and are not population confidence intervals.
+
+![Exploratory bootstrap of the paired test differences in A (not pre-registered)](figures/fig17_bootstrap_exploratory.svg)
 
 ## 19. Environment, hardware and runtime
 
@@ -751,6 +795,10 @@ No API call was made: `runs/api_ledger.jsonl` stayed at 111 lines.
 - No judge model was called through any API: judgements were written by Claude in the working
   session and second-reviewed by the user.
 - No thinking tokens were reported for any request (`thinking_level=LOW` was accepted).
+- Latency does not grow with prompt size in this range; most requests take 1–2 s. On test, E2's
+  prompts are about a third smaller than B's and E1's, at a lower answer score.
+
+![Prompt tokens against latency for every new request, and mean test prompt tokens per question](figures/fig16_tokens_latency.svg)
 
 ## 21. Incomplete work
 
@@ -793,6 +841,10 @@ uv run python -m rag_assessment.index                 # BGE embeddings + LanceDB
 When `data/` exists, scoring uses the full corpus; otherwise it uses the snapshot. Both give
 byte-identical outputs. Both paths were verified in a fresh clone; timings are in
 [section 19](#19-environment-hardware-and-runtime).
+
+**Figures and the results page:** `uv run python scripts/make_figures.py` rebuilds `figures/` (17
+figures, deterministic SVG) and the exploratory bootstrap file; `uv run python scripts/make_results_page.py`
+then rebuilds `results/index.html`. Both read only saved files.
 
 **Saved records per run:** retrieval traces (10 candidates and the selection, with the anchor and
 the original and selected ranks), exact packets, responses with every attempt, run manifests with

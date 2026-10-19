@@ -1,0 +1,32 @@
+{
+  "note": "Exploratory question-level bootstrap of paired A differences on the 20 test questions; not part of the pre-registered metric spec (which reports no confidence intervals). Percentile ranges describe resampling variability only.",
+  "comparisons": {
+    "E1-B": {
+      "observed": -0.025,
+      "p2.5": -0.1,
+      "p97.5": 0.05,
+      "share_above_0": 0.1848,
+      "share_below_0": 0.6135,
+      "n_boot": 10000,
+      "seed": 42
+    },
+    "E2-B": {
+      "observed": -0.075,
+      "p2.5": -0.225,
+      "p97.5": 0.05,
+      "share_above_0": 0.0773,
+      "share_below_0": 0.8383,
+      "n_boot": 10000,
+      "seed": 42
+    },
+    "B-NR": {
+      "observed": 0.875,
+      "p2.5": 0.775,
+      "p97.5": 0.95,
+      "share_above_0": 1.0,
+      "share_below_0": 0.0,
+      "n_boot": 10000,
+      "seed": 42
+    }
+  }
+}

@@ -2,8 +2,9 @@
 
 Inputs: analysis/development_summary.json, runs/per_question_scores.jsonl, the E1/E2 dev runs'
 per_question_scores.jsonl and comparison_with_B.json, runs/final_test/final_test_summary.json and
-per_question_scores.jsonl, manifests/{quality_summary,sampling_comparison,documents_manifest}.json
-and analysis/chronology.json. Output: figures/*.svg and figures/*.png. The output is deterministic:
+per_question_scores.jsonl, every saved run's retrieval/contexts/responses records,
+manifests/{quality_summary,sampling_comparison,documents_manifest}.json and analysis/chronology.json.
+Also writes analysis/exploratory_bootstrap.json (exploratory, not pre-registered). Output: figures/*.svg and figures/*.png. The output is deterministic:
 fixed SVG hash salt and no date metadata.
 
     uv run python scripts/make_figures.py                        # all figures
@@ -67,7 +68,17 @@ def data():
         "test": {c: {m: test["conditions"][c][m]["mean"] for m in test["conditions"][c] if isinstance(test["conditions"][c][m], dict) and "mean" in test["conditions"][c][m]}
                  for c in ("B", "NR", "E1", "E2")},
     }
-    return {"dev": dev, "e1": e1, "e2": e2, "test": test, "dev_rows": dev_rows, "test_rows": test_rows, "means": means}
+    run_dirs = {("dev", "B"): "runs/baseline_rag_dev", ("dev", "E1"): "runs/e1_product_coherent_dev", ("dev", "E2"): "runs/e2_distractor_removal_dev",
+                ("test", "B"): "runs/final_test/B", ("test", "E1"): "runs/final_test/E1", ("test", "E2"): "runs/final_test/E2"}
+    resp_dirs = {("dev", "NR"): "runs/baseline_no_retrieval_dev", ("test", "NR"): "runs/final_test/NR", **run_dirs}
+    retrieval = {k: {x["question_id"]: x for x in load_jsonl(f"{d}/retrieval.jsonl")} for k, d in run_dirs.items()}
+    contexts = {k: {x["question_id"]: x for x in load_jsonl(f"{d}/contexts.jsonl")} for k, d in run_dirs.items()}
+    responses = {k: {x["query_id"]: x for x in load_jsonl(f"{d}/responses.jsonl")} for k, d in resp_dirs.items()}
+    questions = {q["question_id"]: q for name in ("questions_dev.jsonl", "questions_test.jsonl") for q in load_jsonl(f"evaluation/{name}")}
+    qids = {"dev": [q["question_id"] for q in load_jsonl("evaluation/questions_dev.jsonl")],
+            "test": [q["question_id"] for q in load_jsonl("evaluation/questions_test.jsonl")]}
+    return {"dev": dev, "e1": e1, "e2": e2, "test": test, "dev_rows": dev_rows, "test_rows": test_rows, "means": means,
+            "retrieval": retrieval, "contexts": contexts, "responses": responses, "questions": questions, "qids": qids}
 
 
 def num(v):
@@ -396,6 +407,259 @@ def fig_pipeline():
     save(fig, "fig9_pipeline")
 
 
+
+# --- deeper analysis (approved additions) -------------------------------------------------------
+
+def rows_of(d, split):
+    return d["dev_rows"] if split == "dev" else d["test_rows"]
+
+
+def fig_paired_outcomes(d):
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.3), sharey=True)
+    pairs = [("E1", "B"), ("E2", "B"), ("B", "NR"), ("E1", "NR")]
+    for ax, split in zip(axes, ["dev", "test"]):
+        rows, qids = rows_of(d, split), d["qids"][split]
+        for i, (a, b) in enumerate(pairs):
+            dl = [val(rows[(a, q)], "A") - val(rows[(b, q)], "A") for q in qids]
+            w, t_, l_ = sum(x > 0 for x in dl), sum(x == 0 for x in dl), sum(x < 0 for x in dl)
+            left = 0
+            for n, col, lab in ((w, "#1a7f37", "win"), (t_, "#d0d7de", "tie"), (l_, "#b42318", "loss")):
+                ax.barh(i, n, left=left, color=col, label=lab if i == 0 else None)
+                if n:
+                    ax.text(left + n / 2, i, str(n), ha="center", va="center", fontsize=8.5, color="white" if col != "#d0d7de" else INK)
+                left += n
+            m = sum(dl) / len(dl)
+            ax.text(left + 0.25, i, f"mean Δ {'+' if m >= 0 else '−'}{num(abs(m))}", va="center", fontsize=8.5, color=MUTED)
+        ax.set_yticks(range(4), [f"{a} vs {b}" for a, b in pairs])
+        ax.set_title(f"{'Dev' if split == 'dev' else 'Test'} ({len(qids)} questions)")
+        ax.grid(False)
+        ax.invert_yaxis()
+        ax.set_xlim(0, len(qids) * 1.32)
+        ax.set_xlabel("Questions")
+    axes[0].legend(ncol=3, loc="upper center", bbox_to_anchor=(1.05, -0.22))
+    fig.suptitle("Paired outcomes per question (answer score A): E1 vs B is mostly ties; RAG vs NR is almost all wins", fontweight="bold", y=1.04)
+    save(fig, "fig10_paired_outcomes")
+
+
+def fig_dev_to_test(d):
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.4))
+    for ax, (m, name, lo) in zip(axes, [("A", "Answer score A", -0.05), ("H", "H@5", 0.6), ("G", "Grounding G", 0.6)]):
+        for i, c in enumerate(["B", "NR", "E1", "E2"]):
+            if m not in d["means"]["dev"][c]:
+                ax.text(lo + 0.02, i, "n/a (no retrieval)", va="center", fontsize=8, color=MUTED)
+                continue
+            a, b = d["means"]["dev"][c][m], d["means"]["test"][c][m]
+            ax.plot([a, b], [i, i], color=GRID, lw=3, zorder=1)
+            ax.scatter([a], [i], color="white", edgecolor=COLORS[c], s=62, zorder=2, lw=2)
+            ax.scatter([b], [i], color=COLORS[c], s=62, zorder=3)
+        ax.set_yticks(range(4), ["B", "NR", "E1", "E2"])
+        ax.invert_yaxis()
+        ax.set_xlim(lo, 1.05)
+        ax.set_title(name)
+        ax.grid(axis="x")
+        ax.grid(axis="y", visible=False)
+    axes[0].scatter([], [], color="white", edgecolor=INK, label="dev")
+    axes[0].scatter([], [], color=INK, label="test")
+    axes[0].legend(loc="lower left", fontsize=8)
+    fig.suptitle("Dev → test: E1's coverage and grounding gains carried over; its answer gain did not (hollow = dev, filled = test)",
+                 fontweight="bold", y=1.04)
+    save(fig, "fig11_dev_to_test")
+
+
+def fig_packet_composition(d):
+    fig, axes = plt.subplots(1, 4, figsize=(14, 3.6), gridspec_kw={"width_ratios": [1.5, 1, 1, 1], "wspace": 0.3})
+    labs, cols, data_coh, groups, tokens, products = [], [], [], [], [], []
+    for split in ("dev", "test"):
+        for c in ("B", "E1", "E2"):
+            coh, g, tk, pr = [], [], [], []
+            for q, r in d["retrieval"][(split, c)].items():
+                target = d["questions"][q]["scope"]["group_id"]
+                pa = {x["chunk_id"]: x["parent_asin"] for x in r["candidates"]}
+                sel = r["selection"]["selected_prepack"] if r.get("selection") else [x["chunk_id"] for x in r["candidates"][:5]]
+                coh.append(sum(pa[s] == target for s in sel) / len(sel))
+                x = d["contexts"][(split, c)][q]
+                g.append(len(x["selected_chunk_ids"]))
+                tk.append(x["token_count"]["estimate"])
+                pr.append(len({e["parent_asin"] for e in x["citation_map"].values()}))
+            labs.append(f"{split}\n{c}")
+            cols.append(COLORS[c])
+            data_coh.append(coh)
+            groups.append(sum(g) / len(g))
+            tokens.append(sum(tk) / len(tk))
+            products.append(sum(pr) / len(pr))
+    ax = axes[0]
+    bp = ax.boxplot(data_coh, patch_artist=True, widths=0.55, medianprops={"color": INK})
+    for b, col in zip(bp["boxes"], cols):
+        b.set_facecolor(col)
+        b.set_alpha(0.6)
+    for i, dd in enumerate(data_coh):
+        import numpy as np
+        ax.scatter(np.random.default_rng(i).normal(i + 1, 0.05, len(dd)), dd, s=10, color=INK, alpha=0.5, zorder=3)
+        ax.text(i + 1, 1.08, f"{sum(dd) / len(dd):.2f}", ha="center", fontsize=8, color=MUTED)
+    ax.set_xticks(range(1, 7), labs, fontsize=8)
+    ax.set_ylim(-0.05, 1.16)
+    ax.set_title("Asked-product share of selected chunks")
+    for ax, vals, name in ((axes[1], groups, "Groups packed"), (axes[2], tokens, "Evidence tokens (estimate)"), (axes[3], products, "Distinct products in packet")):
+        ax.bar(range(6), vals, color=cols, alpha=0.85)
+        ax.set_xticks(range(6), labs, fontsize=8)
+        ax.set_title(name)
+        for i, v in enumerate(vals):
+            ax.text(i, v, f"{v:.1f}" if v < 100 else f"{v:.0f}", ha="center", va="bottom", fontsize=8)
+    fig.suptitle("What each RAG condition selected and sent: E2 is product-pure but sends about half the evidence; E1 stays close to B in size",
+                 fontweight="bold", y=1.05)
+    save(fig, "fig12_packet_composition")
+
+
+def fig_anchor_diagnostic(d):
+    from collections import Counter
+    fig, ax = plt.subplots(figsize=(6.8, 4.3))
+    pts = Counter()
+    for split in ("dev", "test"):
+        for q, r in d["retrieval"][(split, "E1")].items():
+            target = d["questions"][q]["scope"]["group_id"]
+            t_n = sum(c["parent_asin"] == target for c in r["candidates"])
+            ok = r["selection"]["anchor_parent_asin"] == target
+            pts[(t_n, r["selection"]["anchor_candidates"], ok)] += 1
+    for (t_n, a_n, ok), n in sorted(pts.items()):
+        x = t_n + (0.13 if not ok else 0)
+        ax.scatter(x, a_n, s=70 + 55 * n, color="#56B4E9" if ok else "#D55E00", alpha=0.85, edgecolor="white", zorder=3)
+        ax.text(x, a_n, str(n), ha="center", va="center", fontsize=8, color="white", zorder=4)
+    ax.plot([0, 7], [0, 7], color=GRID, ls="--", zorder=1)
+    ax.set_xlim(0, 7)
+    ax.set_ylim(0, 7)
+    ax.set_xlabel("Asked product's chunks among the 10 candidates")
+    ax.set_ylabel("Anchor product's chunks among the 10 candidates")
+    ax.scatter([], [], color="#56B4E9", label="anchor = asked product")
+    ax.scatter([], [], color="#D55E00", label="anchor = another product")
+    ax.legend(fontsize=8, loc="upper left")
+    ax.set_title("E1's anchor fails only where the asked product has 1–2 candidates\n(30 questions; bubble = number of questions)")
+    save(fig, "fig13_anchor_diagnostic")
+
+
+def fig_citation_behaviour(d):
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.4))
+    m1, m2, labs, cols = [], [], [], []
+    for split in ("dev", "test"):
+        for c in ("B", "E1", "E2"):
+            rs = [d["responses"][(split, c)][q] for q in d["qids"][split]]
+            ans = [r for r in rs if (r["validation"].get("parsed") or {}).get("answer_status") != "abstained"]
+            m1.append(100 * sum(not r["validation"]["inline_labels"] for r in ans) / len(ans))
+            m2.append(100 * sum("citation_list_mismatch" in r["validation"]["flags"] for r in rs) / len(rs))
+            labs.append(f"{split}\n{c}")
+            cols.append(COLORS[c])
+    for ax, m, name in ((axes[0], m1, "Non-abstaining answers with no inline [S] label (%)"), (axes[1], m2, "Answers flagged citation_list_mismatch (%)")):
+        ax.bar(range(6), m, color=cols, alpha=0.85)
+        ax.set_xticks(range(6), labs, fontsize=8)
+        ax.set_title(name, fontsize=10)
+        ax.set_ylim(0, max(m) * 1.25 + 1)
+        for i, x in enumerate(m):
+            ax.text(i, x, f"{x:.0f}%", ha="center", va="bottom", fontsize=8)
+    fig.suptitle("Citation behaviour: citation coverage (CC) is lowest where more answers carry no inline [S] label (E2 dev, E1 test)",
+                 fontweight="bold", y=1.04)
+    save(fig, "fig14_citation_behaviour")
+
+
+def fig_status_length(d):
+    import numpy as np
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.6))
+    conds = ["B", "NR", "E1", "E2"]
+    labs = [f"{s}\n{c}" for s in ("dev", "test") for c in conds]
+    scol = {"answered": "#1a7f37", "partial": "#E69F00", "abstained": "#9E9E9E"}
+    bottom = np.zeros(8)
+    for st in ("answered", "partial", "abstained"):
+        vals = np.array([sum((d["responses"][(s, c)][q]["validation"].get("parsed") or {}).get("answer_status") == st for q in d["qids"][s])
+                         for s in ("dev", "test") for c in conds])
+        axes[0].bar(range(8), vals, bottom=bottom, color=scol[st], label=st)
+        bottom += vals
+    axes[0].set_xticks(range(8), labs, fontsize=7.5)
+    axes[0].set_ylabel("Questions")
+    axes[0].set_title("Self-reported answer status")
+    axes[0].yaxis.set_major_locator(plt.MaxNLocator(integer=True))
+    axes[0].legend(fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.18))
+    lens = [[d["responses"][(s, c)][q]["validation"].get("word_count") or 0 for q in d["qids"][s]] for s in ("dev", "test") for c in conds]
+    bp = axes[1].boxplot(lens, patch_artist=True, widths=0.55, medianprops={"color": INK})
+    for b, c in zip(bp["boxes"], conds * 2):
+        b.set_facecolor(COLORS[c])
+        b.set_alpha(0.6)
+    axes[1].set_xticks(range(1, 9), labs, fontsize=7.5)
+    axes[1].set_ylabel("Words (answer + limitation)")
+    axes[1].set_title("Answer length")
+    fig.suptitle("How the model answered: without retrieval it abstains on most questions; RAG answers are short and similar in length",
+                 fontweight="bold", y=1.04)
+    save(fig, "fig15_status_length")
+
+
+def fig_tokens_latency(d):
+    fig, axes = plt.subplots(1, 2, figsize=(10.8, 3.6))
+    for c in ("B", "NR", "E1", "E2"):
+        xs, ys = [], []
+        for split in ("dev", "test"):
+            for r in d["responses"][(split, c)].values():
+                if r.get("cache_hit"):
+                    continue
+                a = r["attempts"][r["selected_attempt"]]
+                if a.get("usage"):
+                    xs.append(a["usage"]["prompt"])
+                    ys.append(a["latency_s"])
+        axes[0].scatter(xs, ys, s=18, color=COLORS[c], alpha=0.75, label=c)
+    axes[0].set_xlabel("Prompt tokens (reported by the API)")
+    axes[0].set_ylabel("Latency (s)")
+    axes[0].legend(fontsize=8)
+    axes[0].set_title("Prompt size vs latency (every new request)")
+    conds = ["B", "NR", "E1", "E2"]
+    toks = []
+    for c in conds:
+        rs = [d["responses"][("test", c)][q] for q in d["qids"]["test"]]
+        toks.append(sum((r["attempts"][r["selected_attempt"]].get("usage") or {}).get("prompt", 0) for r in rs) / len(rs))
+    axes[1].bar(range(4), toks, color=[COLORS[c] for c in conds])
+    axes[1].set_xticks(range(4), conds)
+    for i, (tk, c) in enumerate(zip(toks, conds)):
+        axes[1].text(i, tk, f"{tk:.0f} tokens\nA {num(d['means']['test'][c]['A'])}", ha="center", va="bottom", fontsize=8)
+    axes[1].set_ylim(0, max(toks) * 1.32)
+    axes[1].set_title("Test: mean prompt tokens per question, with A")
+    fig.suptitle("Cost side: latency is flat around 1–2 s; E2 is a third cheaper per question but scores lower", fontweight="bold", y=1.04)
+    save(fig, "fig16_tokens_latency")
+
+
+def signed(x):
+    s = f"{abs(x):.3f}"
+    s = s[:-1] if s.endswith("0") else s
+    return ("−" if x < 0 else "+") + s
+
+
+def bootstrap_paired(d, a, b, n_boot=10000, seed=42):
+    import random
+    rows, qids = d["test_rows"], d["qids"]["test"]
+    dl = [val(rows[(a, q)], "A") - val(rows[(b, q)], "A") for q in qids]
+    rng = random.Random(seed)
+    boots = sorted(sum(dl[rng.randrange(len(dl))] for _ in dl) / len(dl) for _ in range(n_boot))
+    return dl, boots
+
+
+def fig_bootstrap(d):
+    import numpy as np
+    fig, ax = plt.subplots(figsize=(8.2, 3.6))
+    summary = {}
+    for (a, b), col in ((("E1", "B"), "#E69F00"), (("E2", "B"), "#CC79A7"), (("B", "NR"), "#0072B2")):
+        dl, boots = bootstrap_paired(d, a, b)
+        lo, hi = boots[int(0.025 * len(boots))], boots[int(0.975 * len(boots)) - 1]
+        summary[f"{a}-{b}"] = {"observed": sum(dl) / len(dl), "p2.5": lo, "p97.5": hi, "share_above_0": sum(x > 0 for x in boots) / len(boots),
+                               "share_below_0": sum(x < 0 for x in boots) / len(boots), "n_boot": len(boots), "seed": 42}
+        ax.hist(boots, bins=np.arange(-0.45, 1.05, 0.025), color=col, alpha=0.6,
+                label=f"{a} − {b}: observed {'+' if sum(dl) >= 0 else '−'}{num(abs(sum(dl) / len(dl)))}, 2.5–97.5%: [{signed(lo)}, {signed(hi)}]")
+    ax.axvline(0, color=INK, lw=1)
+    ax.set_xlabel("Mean paired ΔA when the 20 test questions are resampled with replacement (10,000 draws)")
+    ax.set_ylabel("Draws")
+    ax.legend(fontsize=8, loc="upper center", frameon=True, framealpha=1, edgecolor=GRID)
+    ax.set_ylim(0, ax.get_ylim()[1] * 1.35)
+    ax.set_title("EXPLORATORY (not in the pre-registered spec): bootstrap of paired ΔA on the test set")
+    save(fig, "fig17_bootstrap_exploratory")
+    (ROOT / "analysis/exploratory_bootstrap.json").write_text(json.dumps(
+        {"note": "Exploratory question-level bootstrap of paired A differences on the 20 test questions; not part of the pre-registered "
+                 "metric spec (which reports no confidence intervals). Percentile ranges describe resampling variability only.",
+         "comparisons": summary}, indent=2) + "\n")
+
+
 def main():
     if "--refresh-chronology" in sys.argv:
         refresh_chronology()
@@ -409,6 +673,14 @@ def main():
     fig_corpus()
     fig_timeline()
     fig_pipeline()
+    fig_paired_outcomes(d)
+    fig_dev_to_test(d)
+    fig_packet_composition(d)
+    fig_anchor_diagnostic(d)
+    fig_citation_behaviour(d)
+    fig_status_length(d)
+    fig_tokens_latency(d)
+    fig_bootstrap(d)
     print("wrote", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))
 
 
