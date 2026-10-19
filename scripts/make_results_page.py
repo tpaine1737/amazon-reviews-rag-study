@@ -153,8 +153,8 @@ the same model without retrieval. Every number on this page is read from the sav
 The weakness worth investigating was <b>product identity</b>. On dev, every lost answer point came from evidence that was not tied to the asked
 product. A pre-registered, gold-free <b>product-coherent selector</b> (E1) fixed this on dev, and a follow-up check (E2) separated the identity gain
 (from removing other-product distractors) from the coverage gain (from adding the asked product's lower-ranked evidence). On the held-out test,
-E1 raised evidence coverage and grounding and reduced wrong-identity answers, but <b>did not improve answer quality</b>: A was −0.025, one
-half-point on one question. Its anchor heuristic picked the wrong product in 3 of 20 questions. This is a neutral-to-negative result for the
+E1 raised evidence coverage and grounding and reduced wrong-identity answers, but <b>did not improve answer quality</b>: A was −0.025, a net
+half-point over 20 questions (1 win, 2 losses). Its anchor heuristic picked the wrong product in 3 of 20 questions. This is a neutral-to-negative result for the
 intervention and a clear one for the diagnosis.</div>
 {f9}
 {f1}
@@ -220,7 +220,7 @@ question is about.</div></div>
 <div class="callout"><b>What this can and cannot establish.</b> It can establish that retrieval is essential here, that the dev losses were
 identity failures, and that removing distractors and adding same-product evidence act as predicted on these questions. It cannot establish that
 product-coherent selection improves answer quality in general: the sets are small and purposive, each condition was sampled once, and the test
-difference is one half-point.</div>
+difference is a net half-point.</div>
 
 <h2 id="next">Next experiment (proposed, not run)</h2>
 <div class="card"><b>Oracle-anchor diagnostic.</b> Compare frozen E1 with the same E1 whose anchor is replaced by the annotated target product,
@@ -235,7 +235,7 @@ separates that path from the "more same-product evidence" path. Details are in R
 {f7}
 <div class="card">Two-pass judgements: Claude's first pass and the user's second review. Every disagreement was resolved against the source and
 kept on record (old and new labels). The metric validity suite passes 31/31, with 8/8 adapter checks. Scores recompute byte-identically from the
-included evidence snapshot, with no corpus download. The wall-clock time was about 12 hours against an 8-hour budget. The work was AI-assisted,
+included evidence snapshot, with no corpus download. The wall-clock time was about 13 hours against an 8-hour budget. The work was AI-assisted,
 as disclosed in the report.</div>
 
 <h2 id="files">Files</h2>

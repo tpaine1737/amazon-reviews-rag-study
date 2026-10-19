@@ -58,3 +58,5 @@ analysis/second_review/
 
 # local preview server config (not part of the project)
 .claude/launch.json
+# built into the delivery ZIP only
+git-history.bundle

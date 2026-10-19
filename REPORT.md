@@ -28,7 +28,7 @@ All numbers below are recomputed from saved outputs with no new model calls (see
 18. [Uncertainty and validity threats](#18-uncertainty-and-validity-threats)
 19. [Environment, hardware and runtime](#19-environment-hardware-and-runtime)
 20. [API calls and tokens](#20-api-calls-and-tokens)
-21. [Incomplete work](#21-incomplete-work)
+21. [Limitations and incomplete work](#21-limitations-and-incomplete-work)
 22. [Reproducing the numbers](#22-reproducing-the-numbers)
 23. [Primary sources](#23-primary-sources-linked-to-the-weakness-and-the-hypotheses)
 24. [AI assistance and reused code](#24-ai-assistance-and-reused-code)
@@ -37,8 +37,8 @@ All numbers below are recomputed from saved outputs with no new model calls (see
 
 - **The baseline works, and retrieval is what makes it work.** On the 20 held-out test questions,
   dense RAG scores **A = 0.875** (answer score: 0 / 0.5 / 1 per question). The same generator with
-  no retrieval scores **0.00**: it abstains on 16 of 17 answerable questions and asserts an
-  unsupported answer on all 4 partial or insufficient targets. The paired difference RAG − NR is
+  no retrieval scores **0.00**: it abstains on 15 of 20 questions, withholds a known fact on 16 of
+  the 17 questions that have one, and asserts an unsupported answer on all 4 partial or insufficient targets. The paired difference RAG − NR is
   **+0.875**, with RAG ahead on 20 of 20 questions.
 - **Observed weakness: product identity is lost across the pipeline.** On dev, every answer point
   RAG lost (1.5 of 10) came from evidence that was not tied to the asked product:
@@ -54,7 +54,7 @@ All numbers below are recomputed from saved outputs with no new model calls (see
     the identity gain comes from removing other-product evidence, and the coverage gain needs the
     anchor product's lower-ranked evidence.
 - **On the held-out test, the selected approach (E1) did not improve answer quality.**
-  - A fell from 0.875 to 0.85 (1 win, 17 ties, 2 losses), a single-question-sized difference.
+  - A fell from 0.875 to 0.85 (1 win, 17 ties, 2 losses), a net half-point over 20 questions.
   - Evidence coverage rose: H@5 from 0.82 to 0.88. Grounding rose: G from 0.91 to 0.97.
     Wrong-identity answers fell from 2 to 1.
   - The rule chose the wrong anchor product in 3 of 20 test questions. That is the method's main
@@ -75,9 +75,10 @@ retrieval on at least three quality dimensions, find a weakness, write at least 
 before intervening, run two linked experiments, test once on held-out data, and report.
 
 **Time.** The assessment budget is 8 hours. The repository was initialised at 08:19 (+03:00). The
-final test results were committed at 20:09 and this report at 20:15 the same day, roughly
-12 hours of wall clock. No separate effort ledger was kept, so the 8-hour budget is **not claimed
-to be met** ([section 21](#21-incomplete-work)).
+final test results were committed at 20:09 and the first full report at 20:15 the same day.
+Packaging (evidence snapshot, figures, results page, clean-environment check, the new repository)
+ended with the last commit at 21:29, about **13 hours** of wall clock in total. No separate effort
+ledger was kept, so the 8-hour budget is **not met** ([section 21](#21-limitations-and-incomplete-work)).
 
 **How the work was organised:**
 - Each stage started from a research report (GPT 6), and the user decided every open point.
@@ -276,8 +277,9 @@ from saved judgements.
   - B's packets reproduce byte for byte after each code change.
   - E1 selections reproduce.
   - Scores from the evidence snapshot equal scores from the full corpus, byte for byte.
-- **Semantic labels.** Each row is judged twice (Claude first pass, user second review), and every
-  disagreement is resolved against the source and kept on record:
+- **Semantic labels.** Every row gets Claude's first pass; the user second-reviews the rows the
+  rubric requires (the judging rule above), and every disagreement is resolved against the source and
+  kept on record:
 
   | Run | Disagreements |
   |---|---|
@@ -345,19 +347,26 @@ reviews without telling them apart, and the ambiguity is recorded as a limitatio
 | **H3 — presentation** | A review's product is shown only as a `parent_asin` plus a separate title block. | Product title inline in each review header. | Wrong-identity claims | Deferred: generation side only. |
 | **H4 — instruction** | The prompt never asks the model to check that a source is about the asked product. | One prompt sentence. | Wrong-identity claims | Deferred: generation side only. |
 
-**What would challenge each hypothesis** (from the pre-registration):
-- **H1:** the title is added, yet the gold chunk still does not reach the top 10.
-- **H2:** the selector brings the gold in, yet the answer still misses the fact; or the distractors
-  leave, yet the misattribution remains; or A or H@5 falls on any question.
-- **H3 and H4:** the format or instruction changes, yet the wrong-identity claims remain.
+**What would challenge each hypothesis.** For every hypothesis, the pre-registration recorded the
+counter-evidence already seen in the dev traces and the strongest rival explanation. Explicit
+falsifiers were registered **only for H2**, as part of the E1 pre-registration. The H1, H3 and H4
+lines below were written for this report after the test; they follow from each card's minimal test
+but were not registered in advance ([section 21](#21-limitations-and-incomplete-work)).
+- **H2 (registered):** the selector brings the gold in, yet the answer still misses the fact; or the
+  distractors leave, yet the misattribution remains; or A or H@5 falls on any question.
+- **H1 (written after the test):** the title is added, yet the gold chunk still does not reach the
+  top 10.
+- **H3 and H4 (written after the test):** the format or instruction changes, yet the wrong-identity
+  claims remain.
 
 Selection used the Stage 8 rubric (evidence, testability, rival control, feasibility and
-relevance, weighted 30/25/20/15/10). Claude's scores were H2 71, H4 69, H1 64 and H3 63, and the
+relevance, weighted 30/25/20/15/10). Claude's scores were H2 71.25, H4 68.75, H1 63.75 and H3 62.5, and the
 user chose H2. It is the only hypothesis whose traces cover both retrieval and generation, and it
 needs no re-embedding.
 
-Each card's predictions, falsifiers, rivals and confounders, the regression triggers and the
-baseline hashes were committed **before any intervention code existed** (commit `73b264c`):
+The four cards (mechanism, support, counter-evidence, minimal test, primary endpoint, rival), H2's
+predictions and falsifiers, the regression triggers and the baseline hashes were committed
+**before any intervention code existed** (commit `73b264c`):
 [analysis/stage8_hypotheses_e1_preregistration.md](analysis/stage8_hypotheses_e1_preregistration.md).
 
 ## 10. Experiment 1 — product-coherent selection (dev)
@@ -506,10 +515,12 @@ slots with another product.
 
 **Reading.**
 - The mechanism signature repeats on unseen data. Coverage rises (+1/17, q-b1fa0d3b), grounding
-  rises (+0.06) and wrong-identity answers fall (2 → 1).
+  rises (mean G 0.91 → 0.97; the paired ΔG over the 16 questions where both are scored is +0.03)
+  and wrong-identity answers fall (2 → 1).
 - The answer-level gain does not repeat. E1 ties B on 17 questions, gains on 1 and loses on 2.
-- A difference of −0.025 equals one half-point on one question. The leave-one-out range spans
-  zero, so the test supports neither an improvement nor a reliable degradation in A.
+- A difference of −0.025 is a net half-point over 20 questions (one win of +0.5, two losses of
+  −0.5). The leave-one-out range [−0.05, 0.00] reaches zero, so the test supports neither an
+  improvement nor a reliable degradation in A.
 - E2 is clearly worse. With no backfill, a wrong anchor removes all of the asked product's
   evidence.
 
@@ -617,8 +628,8 @@ E1's non-abstaining test answers carry no inline `[S]` label, the highest share 
 - **Strongest alternative:** single-sample generation variance.
   - Both E1 losses come from fresh samples on changed packets: an extra identity claim in one
     limitation, and a refusal where B's sample made a lucky misattribution.
-  - With 17 ties and a difference of one half-point, resampling alone could produce a gap of this
-    size in either direction.
+  - With 17 ties and a net difference of one half-point, resampling alone could produce a gap of
+    this size in either direction.
 - **Secondary alternatives:**
   - The anchor heuristic adds its own noise (3/20 wrong anchors).
   - A's corpus-truth design scores a correct refusal below a lucky misattribution (case 2).
@@ -741,7 +752,9 @@ packaging (10,000 resamples of the 20 questions with replacement, seed 42;
 | E2 − B | −0.075 | [−0.225, +0.05] | 8% |
 | B − NR | +0.875 | [+0.775, +0.95] | 100% |
 
-The E1 − B and E2 − B ranges both span zero, which agrees with the leave-one-out reading; the B − NR
+The E1 − B and E2 − B ranges both span zero. For E1 − B this agrees with the leave-one-out range
+[−0.05, 0.00]; for E2 − B the leave-one-out range [−0.11, −0.03] stays below zero, so the two views
+differ there and E2 is read as worse, not as unchanged. The B − NR
 range is far from zero. The questions were chosen purposively, not sampled at random, so these ranges
 describe resampling variability only and are not population confidence intervals.
 
@@ -800,9 +813,14 @@ No API call was made: `runs/api_ledger.jsonl` stayed at 111 lines.
 
 ![Prompt tokens against latency for every new request, and mean test prompt tokens per question](figures/fig16_tokens_latency.svg)
 
-## 21. Incomplete work
+## 21. Limitations and incomplete work
 
-- **Time:** about 12 hours of wall clock against an 8-hour budget, with no separate effort ledger.
+- **Time:** about 13 hours of wall clock (08:19–21:29 by the git timestamps, including about
+  1 h 15 min of packaging after the first full report) against an 8-hour budget, with no separate
+  effort ledger.
+- **Falsifiers for H1, H3 and H4 were not pre-registered.** The pre-registration recorded their
+  counter-evidence and strongest rival only; the challenge criteria in section 9 were written
+  after the test. H2, the hypothesis that was tested, has registered falsifiers.
 - **Untested hypotheses:** H1 (title-less metadata chunks), H3 (inline product title) and H4
   (identity-check instruction). The next experiment ([section 17](#17-next-experiment)) is a
   proposal; it was not run.
@@ -842,6 +860,11 @@ When `data/` exists, scoring uses the full corpus; otherwise it uses the snapsho
 byte-identical outputs. Both paths were verified in a fresh clone; timings are in
 [section 19](#19-environment-hardware-and-runtime).
 
+**Checking the commit order from the ZIP:** the ZIP carries `git-history.bundle`, the full history
+of the repository. `git clone git-history.bundle history && git -C history log --date=iso
+--format='%h %ad %s'` lists every commit with its timestamp, so the registration commits
+(`73b264c`, `6f47490`, `3080800`) can be seen to precede the runs they describe.
+
 **Figures and the results page:** `uv run python scripts/make_figures.py` rebuilds `figures/` (17
 figures, deterministic SVG) and the exploratory bootstrap file; `uv run python scripts/make_results_page.py`
 then rebuilds `results/index.html`. Both read only saved files.
@@ -876,6 +899,10 @@ config and code hashes, judgements with resolutions, and the second-review expor
   arXiv:2609.07050, 2026 (preprint). <https://arxiv.org/abs/2609.07050>
   - Complementary-evidence coverage beyond one similarity ranking; the context for H2. Its method is
     not used here.
+- Xiong, Li, Iyer, Du, Lewis, Wang, Mehdad, Yih, Riedel, Kiela, Oğuz. *Answering Complex
+  Open-Domain Questions with Multi-Hop Dense Retrieval.* ICLR 2021. <https://arxiv.org/abs/2009.12756>
+  - Evidence spread across several passages needs more than one nearest-neighbour ranking; cited
+    in the H2 card. Its iterative retrieval is not used here.
 - Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni, Liang. *Lost in the Middle: How Language
   Models Use Long Contexts.* TACL 12, 2024. <https://aclanthology.org/2024.tacl-1.9/>
   - Position as a rival explanation whenever packet composition changes. Our packets are short

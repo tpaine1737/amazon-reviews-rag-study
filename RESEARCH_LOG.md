@@ -300,7 +300,8 @@ Full cards, predictions, falsifiers, regression triggers and baseline hashes:
 **Literature linked to the weakness:**
 [Conti et al. (EMNLP 2025)](https://aclanthology.org/2025.emnlp-main.1150/),
 [Chen et al. (EMNLP 2024)](https://aclanthology.org/2024.emnlp-main.845/),
-[Yun & Kim (arXiv 2026)](https://arxiv.org/abs/2609.07050), Xiong et al. (2021),
+[Yun & Kim (arXiv 2026)](https://arxiv.org/abs/2609.07050),
+[Xiong et al. (ICLR 2021)](https://arxiv.org/abs/2009.12756),
 [Joren et al. (ICLR 2025)](https://arxiv.org/abs/2411.06037),
 [Hagström et al. (ACL 2025)](https://aclanthology.org/2025.acl-long.968/),
 [Wallat et al. (ICTIR 2025)](https://arxiv.org/abs/2412.18004) and
@@ -316,7 +317,9 @@ Copied from the "Four hypotheses" section of
 whose text has not changed since the pre-registration commit `73b264c`. The copy was added to this
 log after the report so that the log is self-contained. The source table gives each hypothesis a
 primary endpoint; the expected direction below is the one its mechanism implies. Only H2 received
-per-question predictions (E1, next subsection).
+per-question predictions and falsifiers (E1, next subsection). For H1, H3 and H4 the registered
+table holds the counter-evidence already seen and the strongest rival; the "what would challenge
+it" lines for them were written during packaging, after the test, and were not registered.
 
 **H1 — representation (deferred)**
 - Mechanism: metadata continuation chunks are embedded without the product title, so
@@ -326,8 +329,10 @@ per-question predictions (E1, next subsection).
 - Test: add the canonical title (≤ 64 BGE tokens) to the **embedding view** of the 2,524 title-less
   metadata chunks; the displayed text stays the same. Cost: re-embed 2,524 chunks and build a new
   index view; 10 calls.
-- What would challenge it: 2,524 such chunks exist, but only one dev failure shows this route.
-  Strongest rival: extra tokens or query–title overlap, not identity.
+- Counter-evidence already seen (registered): 2,524 such chunks exist, but only one dev failure
+  shows this route. Strongest rival (registered): extra tokens or query–title overlap, not identity.
+- What would challenge it (written after the test, not registered): the title is added, yet the
+  gold chunk still does not reach the top 10.
 - Literature: Conti et al., EMNLP 2025 (context outside the chunk); Chen et al., EMNLP 2024
   (retrieval unit).
 - Why deferred: a single dev case (q-719), and E1 cannot move it because the gold chunk is outside
@@ -343,11 +348,13 @@ per-question predictions (E1, next subsection).
   and mean ΔA ≥ 0.
 - Test: a gold-free product-coherent selector over the same 10 candidates (E1, rule below). Cost:
   no re-embedding; 10 calls.
-- What would challenge it: 8 of 10 answers ignore the other-product sources in their packets.
-  Strongest rival: different packet length, composition or position, not product coherence. The
-  E1 falsifiers below state which results would count against it.
-- Literature: Yun & Kim 2026, arXiv:2609.07050 (complementary-evidence coverage); Xiong et al. 2021
-  (multi-source dense retrieval).
+- Counter-evidence already seen (registered): 8 of 10 answers ignore the other-product sources in
+  their packets. Strongest rival (registered): different packet length, composition or position,
+  not product coherence.
+- What would challenge it (registered): the E1 falsifiers below.
+- Literature: [Yun & Kim 2026](https://arxiv.org/abs/2609.07050) (complementary-evidence
+  coverage); [Xiong et al., ICLR 2021](https://arxiv.org/abs/2009.12756) (multi-hop dense
+  retrieval).
 - Why selected (user decision): it is the only hypothesis whose traces cover both the retrieval and
   the generation side of W, and it needs no re-embedding. Its rubric score, 71.25, is also the
   highest of the four.
@@ -360,8 +367,10 @@ per-question predictions (E1, next subsection).
 - Expected effect: fewer wrong-identity claims (primary endpoint: their count).
 - Test: insert the product title into each review block's displayed header; members and order
   unchanged. Cost: 10 calls.
-- What would challenge it: 8 answers keep products apart under the same format. Strongest rival:
-  general salience of the header.
+- Counter-evidence already seen (registered): 8 answers keep products apart under the same
+  format. Strongest rival (registered): general salience of the header.
+- What would challenge it (written after the test, not registered): the title is shown inline,
+  yet the wrong-identity claims remain.
 - Literature: Hagström et al., ACL 2025 (context utilisation with real distractors); Joren et al.,
   ICLR 2025 (context sufficiency vs use).
 - Why deferred: it tests only the generation side, and the same format works in 8 of 10 answers.
@@ -372,8 +381,10 @@ per-question predictions (E1, next subsection).
 - Observed support: the same two misattributions; RAG-P1 has no identity-check sentence.
 - Expected effect: fewer wrong-identity claims (primary endpoint: their count).
 - Test: one sentence in RAG-P1; same packets. Cost: 10 calls.
-- What would challenge it: the same 8 answers. Strongest rival: prompt length or instruction
-  salience.
+- Counter-evidence already seen (registered): the same 8 answers. Strongest rival (registered):
+  prompt length or instruction salience.
+- What would challenge it (written after the test, not registered): the identity-check sentence
+  is added, yet the wrong-identity claims remain.
 - Literature: Joren et al., ICLR 2025; Wallat et al., ICTIR 2025 (correct citation ≠ faithful use);
   Liu et al., TACL 2024 (position, as a rival).
 - Why deferred: it tests only the generation side, and the same prompt works in 8 of 10 answers.
@@ -452,7 +463,7 @@ no quality retries; judgements use the same rubric, with Claude's first pass fro
 condition-masked view and the user's second review under the same triggers as B.
 
 **Budget:** E1 = 10 generation calls (RAG only; NR is unchanged). The free-tier limit is 15 RPM /
-500 RPD; 30 calls had been used at registration.
+500 RPD; 30 logged calls (plus the 5 smoke-test calls) had been used at registration.
 
 **E2 rule, registered with E1:** one E2, chosen from the E1 branch, with its directional prediction
 written before any E2 code or output.
@@ -709,12 +720,13 @@ the user's labels after checking sources and rubric. Old and new labels are kept
 
 **Paired A differences:**
 - **E1 − B: −0.025.** 1 win (q-b1fa0d3b), 17 ties, 2 losses (q-36a66ed7, q-4ee1240d);
-  leave-one-out [−0.05, 0.00]. ΔH@5 +1/17 (q-b1fa0d3b), ΔG +0.03.
+  leave-one-out [−0.05, 0.00]. ΔH@5 +1/17 (q-b1fa0d3b), paired ΔG +0.03 over the 16 questions where
+  both are scored (mean G 0.91 → 0.97).
 - **E2 − B: −0.075.** 1 win, 16 ties, 3 losses (q-02782835, q-23206fb3, q-36a66ed7).
 - **B − NR: +0.875.** 20 wins.
 
 **Reading:** on unseen questions the selected approach raised evidence coverage (H@5, D) and
-grounding (G) but not answer quality; A is −0.025, a single-question-sized difference.
+grounding (G) but not answer quality; A is −0.025, a net half-point over 20 questions (1 win, 2 losses).
 
 The two E1 losses differ in kind:
 - **q-36a66ed7:** E1 declined to attribute another product's review, which is the correct
@@ -836,3 +848,20 @@ Timings are in REPORT §19.
 - **README:** at the user's request, rewritten as a short walkthrough of the figures (system,
   retrieval vs no retrieval, the weakness, the two experiments, the test, the anchor failure,
   the exploratory bootstrap), with the remaining figures collapsed.
+
+### Final pre-submission check
+
+- **Secrets:** the real `.env` values were searched for in every blob of the git history (both
+  repositories, all branches), in all commit messages and in the ZIP: no match, and no generic key
+  pattern.
+- **Against the task PDF:** no forbidden step (one test run, no tuning on test, free-tier
+  generator). Two problems were found and fixed in the documents:
+  - REPORT §9 and this log presented the H1, H3 and H4 challenge criteria as pre-registered. Only
+    H2's falsifiers were registered; the others are now labelled as written after the test, and
+    REPORT §21 says so.
+  - The wall clock was understated (about 12 h); by the git timestamps it is about 13 h.
+- **Numbers:** four statements did not match their sources and were corrected (NR abstentions
+  15/20 vs FA-corpus 16/17, FA-corpus counts questions not facts, the E2 − B leave-one-out range
+  lies below zero, the second review covers the required subset rather than every row).
+- **ZIP:** now also carries `git-history.bundle`, so the commit order can be checked without access
+  to the private repository (user decision).

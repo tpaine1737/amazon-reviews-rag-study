@@ -9,7 +9,7 @@ explanation for it in two connected experiments. The selected approach is then e
 **In short:** retrieval is what makes the system work (test answer score 0.875 against 0.00
 without retrieval). The product-coherent selector improved evidence coverage and grounding, and it
 cut wrong-identity answers. It **did not improve answer quality on the held-out test** (−0.025,
-half a point on a single question). Neutral and negative results are reported as measured.
+a net half-point over 20 questions: 1 win, 2 losses). Neutral and negative results are reported as measured.
 
 ## Results at a glance (test: 20 held-out questions, run once)
 
@@ -108,7 +108,8 @@ descriptive only.
 ![Answer score by category on dev and test](figures/fig4_category_A.svg)
 
 **Abstention behaviour on test.** B and E2 abstain correctly on all 3 insufficient questions and
-E1 on 2. Without retrieval, the model withholds 16 of 17 known facts.
+E1 on 2. Without retrieval, the model withholds a known fact on 16 of the 17
+questions that have one.
 
 ![Abstention behaviour on the test set](figures/fig5_behaviour.svg)
 
@@ -149,6 +150,7 @@ committed before the run it describes.
 | [analysis/stage8_hypotheses_e1_preregistration.md](analysis/stage8_hypotheses_e1_preregistration.md) | Trace diagnosis, four hypothesis cards, the E1 pre-registration and the E2 registration, all committed before the runs |
 | [analysis/final_test_protocol.md](analysis/final_test_protocol.md) | The test protocol, committed before any test retrieval |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Every decision with its rationale; [docs/](docs/) also holds the stage research reports (GPT 6, Turkish) |
+| `git-history.bundle` (ZIP only) | The full git history, so the commit order can be checked without the repository: `git clone git-history.bundle history` |
 
 ## Quickstart
 
@@ -192,7 +194,7 @@ results.
 **3. Re-run model calls (needs a Gemini API key).**
 These commands make API calls, and fresh samples can differ from the saved ones. The saved runs are
 the ones reported. **The runners write over the saved run files** (`runs/…`), so run them in a
-scratch copy, or restore the originals afterwards with `git restore runs/`.
+scratch copy (or, in a git clone, restore the originals afterwards with `git restore runs/`).
 
 ```bash
 cp .env.example .env                        # then set GEMINI_API_KEY (Gemini API free tier)
@@ -257,5 +259,6 @@ uv run python scripts/technical_check.py        # 6 live Gemini calls on technic
   the stage research reports; Codex as an aid in the user's reviews). Details are in
   [REPORT.md §24](REPORT.md#24-ai-assistance-and-reused-code).
 - **Hardware and runtime:** Apple M5 with 16 GB RAM; the final test run took 5 minutes. The budget
-  was 8 hours, and the wall clock was about 12 hours. Details are in
-  [REPORT.md §19](REPORT.md#19-environment-hardware-and-runtime) and §21.
+  was 8 hours, and the wall clock was about 13 hours. Details are in
+  [REPORT.md §19](REPORT.md#19-environment-hardware-and-runtime) and
+  [§21](REPORT.md#21-limitations-and-incomplete-work).
