@@ -1,9 +1,36 @@
 # Report — A dense RAG pipeline over Amazon Health & Personal Care reviews: baseline, a product-identity weakness, two experiments and a held-out test
 
 All numbers below are recomputed from saved outputs with no new model calls (see
-[Reproducing the numbers](#16-reproducing-the-numbers)). The chronology of every decision is in
+[Reproducing the numbers](#22-reproducing-the-numbers)). The chronology of every decision is in
 [RESEARCH_LOG.md](RESEARCH_LOG.md), and the decision records are in
 [docs/DECISIONS.md](docs/DECISIONS.md).
+
+## Contents
+
+1. [Summary](#1-summary)
+2. [Task, constraints and how the work was done](#2-task-constraints-and-how-the-work-was-done)
+3. [Data and corpus](#3-data-and-corpus-corpus-v1)
+4. [System and architectural choices](#4-system-and-architectural-choices)
+5. [Evaluation set and leakage control](#5-evaluation-set-eval-v1-and-leakage-control)
+6. [Metrics and their validity checks](#6-metrics-and-their-validity-checks)
+7. [Development baseline](#7-development-baseline-10-dev-questions)
+8. [Observed weakness](#8-observed-weakness-product-identity-is-lost-across-the-pipeline)
+9. [Four hypotheses and the choice](#9-four-hypotheses-and-the-choice)
+10. [Experiment 1](#10-experiment-1--product-coherent-selection-dev)
+11. [Experiment 2](#11-experiment-2--distractor-removal-dev)
+12. [Final test](#12-final-test-20-held-out-questions-run-once)
+13. [Three cases](#13-three-cases)
+14. [Failures, regressions and failed runs](#14-failures-regressions-and-failed-runs)
+15. [The strongest alternative explanation](#15-the-strongest-alternative-explanation)
+16. [What the experiments can and cannot establish](#16-what-the-experiments-can-and-cannot-establish)
+17. [Next experiment](#17-next-experiment)
+18. [Uncertainty and validity threats](#18-uncertainty-and-validity-threats)
+19. [Environment, hardware and runtime](#19-environment-hardware-and-runtime)
+20. [API calls and tokens](#20-api-calls-and-tokens)
+21. [Incomplete work](#21-incomplete-work)
+22. [Reproducing the numbers](#22-reproducing-the-numbers)
+23. [Primary sources](#23-primary-sources-linked-to-the-weakness-and-the-hypotheses)
+24. [AI assistance and reused code](#24-ai-assistance-and-reused-code)
 
 ## 1. Summary
 
@@ -34,6 +61,9 @@ All numbers below are recomputed from saved outputs with no new model calls (see
   - One E1 "loss" was a correct refusal to use another product's review. B scored higher on that
     question only because the misattributed review happened to say what the unseen correct review
     says. The answer metric rewarded the lucky error, and this report keeps the score as measured.
+- **This is a neutral-to-negative result for the intervention and a clear result for the
+  diagnosis.** The mechanism is visible on dev and on test (coverage, grounding and identity move
+  as predicted). An answer-quality gain is not established.
 
 ## 2. Task, constraints and how the work was done
 
@@ -43,16 +73,19 @@ set of at least 30 questions (at least 10 dev and 20 test before any tuning), co
 retrieval on at least three quality dimensions, find a weakness, write at least four hypotheses
 before intervening, run two linked experiments, test once on held-out data, and report.
 
-**Time.** The assessment budget is 8 hours. The repository was initialised at 08:19 (+03:00), and
-the final test finished at about 20:10, roughly 12 hours of wall clock. No separate effort ledger
-was kept, so the 8-hour budget is **not claimed to be met**.
+**Time.** The assessment budget is 8 hours. The repository was initialised at 08:19 (+03:00). The
+final test results were committed at 20:09 and this report at 20:15 the same day, roughly
+12 hours of wall clock. No separate effort ledger was kept, so the 8-hour budget is **not claimed
+to be met** ([section 21](#21-incomplete-work)).
 
-**AI assistance.** The work was AI-assisted throughout:
-- Claude: code, analyses, first-pass judgements, documents.
-- GPT 6: one research report per stage, with the user making every decision.
-- Codex: an aid in the user's reviews.
+**How the work was organised:**
+- Each stage started from a research report (GPT 6), and the user decided every open point.
+- Claude implemented and ran the pipeline and drafted the gold and the first-pass judgements.
+- The user did the blind gold review and the second reviews of model answers.
+- Every stage was committed to git before the next one used it. The pre-registrations precede
+  the runs they describe ([RESEARCH_LOG.md](RESEARCH_LOG.md), decision chronology).
 
-The details are in [section 18](#18-ai-assistance-disclosure).
+The details are in [section 24](#24-ai-assistance-and-reused-code).
 
 ## 3. Data and corpus (corpus-v1)
 
@@ -61,19 +94,29 @@ The details are in [section 18](#18-ai-assistance-disclosure).
 - **Sample:** a review-level SHA-256 hash sample (seed 42) of 25,000 reviews, plus a 5,000-review
   reserve, after exact-byte deduplication (5,130 duplicates).
   - The sample covers 11,794 products, with 100% metadata match on `parent_asin`.
-  - IDs are short: `r000050` for reviews, `m-<parent_asin>` for metadata.
-  - Text views: `norm-v1` (normalisation) and `exposure-v1` (masks URLs, emails and phone numbers).
-  - Corpus fingerprint: `2a0795d2…`. Policy: [docs/data_policy.md](docs/data_policy.md).
-- **Licence:** the dataset has no explicit redistribution licence. Raw files, the corpus and the
-  index are therefore not committed; they are rebuilt from checksum-verified sources. Saved run
-  outputs contain only the evidence passages that were shown to the model.
+  - Review-level sampling was chosen after measuring the alternative on the same universe.
+    Review-level sampling gives 11,794 products, the largest holding 0.7% of the corpus.
+    Product-level draws concentrated the corpus on a few heavily reviewed products: the largest
+    held 6.0% in one draw and 11.4% in another
+    ([manifests/sampling_comparison.json](manifests/sampling_comparison.json)).
+- **Identifiers and text views:** IDs are short (`r000050` for reviews, `m-<parent_asin>` for
+  metadata), and each carries its source line locator.
+  - `norm-v1`: Unicode, whitespace and HTML normalisation.
+  - `exposure-v1`: masks URLs, emails and phone numbers before embedding or display.
+  - Corpus fingerprint `2a0795d2…`; every exclusion and duplicate alias is logged under
+    [manifests/](manifests/). Policy: [docs/data_policy.md](docs/data_policy.md).
+- **Licence:** the dataset has no explicit redistribution licence.
+  - The full corpus is rebuilt from checksum-verified sources.
+  - The deliverable carries an **evidence snapshot**: the 406 records and 482 chunks that the
+    evaluation uses, enough to recompute every metric
+    ([evaluation/evidence_snapshot/](evaluation/evidence_snapshot/)).
 
-## 4. System
+## 4. System and architectural choices
 
 | Stage | Baseline B |
 |---|---|
 | Documents | Separate review and metadata documents. Review embedding text = the product title as an identity prefix (≤ 64 BGE tokens) + the review. Metadata = labelled lines (title, features, description, details, listing snapshot). 36,794 documents → 39,585 chunks of ≤ 320 BGE tokens (40-token overlap only inside long texts). |
-| Embedding | `BAAI/bge-base-en-v1.5` at a pinned revision; CLS pooling, normalised fp32, query instruction. |
+| Embedding | `BAAI/bge-base-en-v1.5` at revision `a5beb1e3e68b9ab74eb54cfd186867f64f240e1a`; CLS pooling, normalised fp32, query instruction. |
 | Index / search | LanceDB 0.40.0, exact cosine (no ANN); 10 candidates recorded. |
 | Selection and packing | The 5 nearest chunks, packed as whole groups with response-local labels S1…Sn. A review's product title is shown as a separate "title only" metadata segment. Evidence budget 3,000 tokens; input budget 4,096 (`pack-v1.1`). |
 | Generator | `gemini-3.5-flash-lite` (Gemini API free tier, `generateContent`), thinking LOW, 2,048 output tokens, no sampling parameters, JSON output `{answer, answer_status, citations, limitation}`. Prompts RAG-P1 and NR-P1. A validator flags contract problems and never repairs them. First completed response only, at most one transient retry, exact-match cache. |
@@ -83,27 +126,88 @@ Settings: [configs/baseline.toml](configs/baseline.toml). The experiment variant
 `retrieval.selection` ([configs/e1_product_coherent.toml](configs/e1_product_coherent.toml),
 [configs/e2_distractor_removal.toml](configs/e2_distractor_removal.toml)).
 
-## 5. Evaluation set (eval-v1)
+**Why these choices.** The full records are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
-- **Design:** 30 questions, 10 dev and 20 test, split by product-group SHA-256 with one question per
-  product.
+- **Separate review and metadata documents.**
+  - Each source type keeps its own provenance, so a "review + metadata" question can be checked
+    for needing both.
+  - Copying full metadata into every review would have duplicated text and mixed sources inside
+    one citation.
+- **Product title as an identity prefix on reviews.**
+  - Reviews rarely name the product, so without the title a product-specific query would reach a
+    review only through its wording.
+  - The title is shown to the model as its own labelled segment. A citation therefore still points
+    at one source.
+  - The prefix is not repeated on metadata continuation chunks, which later turned out to matter
+    (H1).
+- **BGE-base, pinned, with no model bake-off.**
+  - It is open, English, 768-dimensional with a 512-token limit, and runs at about 200 texts/s on
+    the laptop's MPS.
+  - The assessment rewards investigating a weakness, not ranking embedders.
+  - The pinned revision makes the index rebuildable.
+- **Exact search.** 39,585 vectors are cheap to scan exhaustively. Exact search removes
+  ANN-recall loss as a possible explanation for any failure.
+- **10 recorded candidates, k = 5, whole groups, 3,000-token budget.**
+  - The packet is small enough for a free-tier lite model.
+  - Whole groups keep spans intact.
+  - Recording ranks 6–10 made later diagnosis possible; E1 uses exactly these candidates.
+- **Generator.**
+  - `gemini-3.8-flash` was the first choice, but this account's free tier allows it only 20
+    requests per day, which cannot carry about 150 planned calls.
+  - `gemini-3.5-flash-lite` allows 500 per day, so it was used for every condition, including NR,
+    as the task requires.
+  - No sampling parameters are sent; the first completed answer is kept.
+- **JSON contract and a validator that never repairs.** `answer_status`, `citations` and
+  `limitation` make abstention and citation measurable. Never repairing or re-asking means no
+  hidden quality retries.
+- **No reranker, query rewriting or hybrid search in the baseline.** Every component that is not
+  there is one less explanation to rule out when a weakness appears.
+
+## 5. Evaluation set (eval-v1) and leakage control
+
+- **Design:** 30 questions, 10 dev and 20 test.
   - Categories: metadata lookup 5, single-review lookup 5, review + metadata 8, multi-review
     synthesis 6, evidence limits 6.
-  - Answerability: 24 answerable, 2 partial, 4 insufficient.
-- **Annotation:**
-  - Claude drafted each question evidence-first from the canonical records of one product, with
-    atomic required facts and exact evidence spans in normalised coordinates.
-  - Evidence is stored as OR-of-AND sufficient sets, with joint-necessity checks and scope audits.
-  - Machine checks run on spans, sets, counts and invariants.
+  - Answerability: 24 answerable, 2 partial, 4 insufficient. Partial and insufficient questions
+    carry an expected behaviour ("say it is not established") instead of a fact.
+- **Construction:**
+  - Claude drafted each question evidence-first from the canonical records of one product.
+  - Each question has atomic required facts with exact evidence spans (normalised coordinates),
+    OR-of-AND sufficient evidence sets, joint-necessity checks for review + metadata questions and
+    scope audits for partial and insufficient ones.
   - Rules: [evaluation/annotation_guidelines.md](evaluation/annotation_guidelines.md).
-- **Second pass:** a blind review by the user: their own answerability and answer first, then the
-  draft revealed. The user reported using Codex as an assistant at one point; this is recorded.
-  - Blind answerability agreement was 30/30.
-  - 29 questions were accepted. One evidence span was extended so it supports the whole fact.
+- **Checking:**
+  - Machine checks: every quote equals its span in the canonical text; sets reference existing
+    evidence and cover every fact; category, answerability and count invariants hold.
+  - Then the user's blind second pass: their own answerability and answer first, then the draft
+    revealed. The user reported using Codex as an assistant at one point; this is recorded.
+  - Blind answerability agreement 30/30; 29 accepted; one evidence span extended so it supports
+    the whole fact.
   - Frozen as eval-v1 ([evaluation/evaluation_manifest.json](evaluation/evaluation_manifest.json))
     before any model run.
 
-## 6. Metrics
+**Leakage control between dev and test:**
+
+1. **The split unit is the product.** Products are assigned to dev or test by SHA-256 of
+   `parent_asin` (seed 42, mod 3): 3,839 products in the dev pool and 7,955 in the test pool. Each
+   question uses one product, and no product appears in both sets.
+2. **Both sets were frozen before any system output existed** (manifest SHA-256 hashes).
+3. **Until the final run, only the test set's counts and question IDs were read**, for planning:
+   the call budget and the second-review control sample, which was chosen by hashing IDs. No test
+   question went through retrieval or generation before the registered final run.
+4. **Every development decision used dev records only:** the weakness, the hypotheses, the E1 and
+   E2 designs and the choice of approach.
+   - The approach and the test protocol were committed before any test retrieval (`3080800`).
+   - Nothing was changed after the test.
+5. **Shared corpus.** Test products stay in the corpus because retrieval must be able to find
+   them. This is shared data, not leakage of questions or answers.
+6. **Caveats:**
+   - Claude drafted both sets.
+   - Five products were partly discussed in chat before the blind review
+     ([evaluation/blinding_notes.json](evaluation/blinding_notes.json)). This concerns the blindness
+     of the gold review, not dev–test leakage.
+
+## 6. Metrics and their validity checks
 
 The specification is [evaluation/metric_spec.md](evaluation/metric_spec.md) and the rubric is
 [evaluation/judgment_rubric.md](evaluation/judgment_rubric.md). Scores are computed by `scorer-v1`
@@ -115,8 +219,8 @@ from saved judgements.
   - **C:** best partial coverage.
   - **D:** the same test on the packet that was actually delivered.
 - **Answer A (0 / 0.5 / 1):**
-  - 1 = every required fact is present with its qualifiers, every unresolved target is bounded, and
-    there is no material error (E) or unverifiable extra claim (U).
+  - 1 = every required fact is present with its qualifiers, every unresolved target is bounded,
+    and there is no material error (E) or unverifiable extra claim (U).
   - 0.5 = partial.
   - 0 = no fact.
 - **Grounding:**
@@ -130,6 +234,12 @@ from saved judgements.
   - UAR: an unresolved target asserted anyway.
 - **Aggregation and uncertainty:** question-macro means; paired differences with win/tie/loss and
   the leave-one-out range. No p-values or confidence intervals on a 10/20 purposive set.
+- **Why these metrics:**
+  - H@5/C/D separate "the evidence was never found" from "it was found but not delivered".
+  - A separates answer quality from citations, and G separates support from correctness. A correct
+    answer can be unsupported, and a supported claim can be about the wrong product.
+  - The behaviour rates catch the two failure modes a plain accuracy number hides: refusing when
+    the answer exists, and answering when it does not.
 - **Who judged:**
   - Claude did the first pass, from a condition-masked correctness view and a separate packet view.
     Because Claude ran the pipeline, the judgements are not truly blind.
@@ -138,6 +248,43 @@ from saved judgements.
     that differs from B.
   - Disagreements were resolved against the sources. Old and new labels are kept in
     `judge.resolution`.
+
+**Checking that the metrics measure what we intend:**
+
+- **Synthetic validity suite** ([evaluation/metric_sanity_checks.json](evaluation/metric_sanity_checks.json),
+  `scripts/run_sanity_checks.py`). 31 hand-built cases with expected values cover:
+  - retrieval: R01–R12, including OR-of-AND sets, masked spans and "D cannot exceed H";
+  - answer, grounding and behaviour: S01–S16, including partial credit, unresolved-target handling,
+    invalid labels, zero-claim answers and pending judgements;
+  - aggregation: G01–G02.
+
+  Eight adapter checks run on real chunks and packets. They test span visibility, masking, that an
+  identity title does not expose metadata features, and the D ≤ H precondition. All pass: 31/31 and
+  8/8.
+- **Mutation test.** The label-validity check was broken on purpose (every label counted as
+  valid), and the suite did not notice. Case S16 (a label not in the delivered packet) was added
+  and now catches it.
+- **Invariants checked on every change:**
+  - B's packets reproduce byte for byte after each code change.
+  - E1 selections reproduce.
+  - Scores from the evidence snapshot equal scores from the full corpus, byte for byte.
+- **Semantic labels.** Each row is judged twice (Claude first pass, user second review), and every
+  disagreement is resolved against the source and kept on record:
+
+  | Run | Disagreements |
+  |---|---|
+  | Dev baseline | 2 |
+  | E1 | 1 |
+  | E2 | 0 |
+  | Final test | 9 |
+
+  On the test, the second review withdrew a lenient "core proposition" credit that Claude's first
+  pass had given; the rubric forbids tolerances invented after seeing outputs. A scan of the dev
+  judgements found no such credit.
+- **Known limits of the metrics:**
+  - A scores corpus truth, so an answer that is right for the wrong reason can outscore a correct
+    abstention (case 2).
+  - G and CC/CP measure textual support, not causal use of a source (Wallat et al., 2025).
 
 ## 7. Development baseline (10 dev questions)
 
@@ -187,6 +334,12 @@ reviews without telling them apart, and the ambiguity is recorded as a limitatio
 | **H2 — selection** | Distance-only top-5 selection is product-incoherent: near-identical products displace the asked product's evidence and enter the packet as distractors. | Gold-free product-coherent selector over the same 10 candidates. | ΔH@5 and the number of wrong-identity answers | **Selected** |
 | **H3 — presentation** | A review's product is shown only as a `parent_asin` plus a separate title block. | Product title inline in each review header. | Wrong-identity claims | Deferred: generation side only. |
 | **H4 — instruction** | The prompt never asks the model to check that a source is about the asked product. | One prompt sentence. | Wrong-identity claims | Deferred: generation side only. |
+
+**What would challenge each hypothesis** (from the pre-registration):
+- **H1:** the title is added, yet the gold chunk still does not reach the top 10.
+- **H2:** the selector brings the gold in, yet the answer still misses the fact; or the distractors
+  leave, yet the misattribution remains; or A or H@5 falls on any question.
+- **H3 and H4:** the format or instruction changes, yet the wrong-identity claims remain.
 
 Selection used the Stage 8 rubric (evidence, testability, rival control, feasibility and
 relevance, weighted 30/25/20/15/10). Claude's scores were H2 71, H4 69, H1 64 and H3 63, and the
@@ -261,6 +414,16 @@ bracketed inline labels (CC 0.67). Also, the E2 sample of q-966ed90a kept the qu
 sample had dropped. That is consistent with E1's scope error being sampling variation (a post-hoc
 reading).
 
+**Category-level A on dev** (2 questions per category):
+
+| Category | B | NR | E1 | E2 |
+|---|---|---|---|---|
+| Metadata lookup | 1.00 | 0.00 | 1.00 | 1.00 |
+| Single review | 1.00 | 0.00 | 1.00 | 1.00 |
+| Review + metadata | 0.75 | 0.25 | 0.75 | 0.75 |
+| Multi-review | 0.50 | 0.00 | 0.75 | 0.75 |
+| Evidence limits | 1.00 | 0.50 | 1.00 | 1.00 |
+
 ## 12. Final test (20 held-out questions, run once)
 
 **Approach fixed before the test.**
@@ -299,15 +462,15 @@ reading).
 | B − NR | +0.875 | 20 / 0 / 0 | all | [0.87, 0.89] |
 | E1 − NR | +0.85 | 19 / 1 / 0 | | [0.84, 0.89] |
 
-**Category A (B / E1 / E2):**
+**Category A (B / NR / E1 / E2):**
 
-| Category | B | E1 | E2 |
-|---|---|---|---|
-| Metadata lookup | 1.00 | 1.00 | 1.00 |
-| Single review | 0.83 | 0.67 | 0.33 |
-| Review + metadata | 0.92 | 0.92 | 0.92 |
-| Multi-review | 0.63 | 0.75 | 0.63 |
-| Evidence limits | 1.00 | 0.88 | 1.00 |
+| Category | B | NR | E1 | E2 |
+|---|---|---|---|---|
+| Metadata lookup | 1.00 | 0.00 | 1.00 | 1.00 |
+| Single review | 0.83 | 0.00 | 0.67 | 0.33 |
+| Review + metadata | 0.92 | 0.00 | 0.92 | 0.92 |
+| Multi-review | 0.63 | 0.00 | 0.75 | 0.63 |
+| Evidence limits | 1.00 | 0.00 | 0.88 | 1.00 |
 
 **Reading.**
 - The mechanism signature repeats on unseen data. Coverage rises (+1/17, q-b1fa0d3b), grounding
@@ -331,7 +494,8 @@ reading).
 - A went 0.5 → 1, H@5 0 → 1, G 0.5 → 1. E2 removed the distractor but added nothing, so it stayed
   at 0.5 without the misattribution.
 
-**Case 2 — q-36a66ed7 (test, single review): identity behaviour versus the answer metric.**
+**Case 2 — q-36a66ed7 (test, single review): identity behaviour versus the answer metric. This is
+evidence against reading A alone.**
 - *"How does a reviewer say the TOULIFLY heated eyelash curler compares with traditional eyelash
   curlers?"* The asked product's only review was not retrieved by any condition.
 - **B** attributed another curler's review ("much better than the regular eyelash curler, which I've
@@ -345,7 +509,8 @@ reading).
   The score is reported as measured and not re-labelled after the fact. The case also argues for
   reporting identity errors separately from A.
 
-**Case 3 — q-02782835 (test, single review): the anchor rule's failure mode.**
+**Case 3 — q-02782835 (test, single review): the anchor rule's failure mode. This is evidence
+against the approach.**
 - *"What caution does a reviewer give about taking down the Finypa mermaid latex balloon set?"*
 - Another balloon set had more chunks among the 10 candidates, so it became the anchor.
 - E1 still answered correctly (A = 1), because the gold review was rank 1 and entered through a fill
@@ -355,27 +520,90 @@ reading).
 - The same failure on a question whose gold sits outside the anchor's chunks would hurt E1 too.
   Counting chunks is a weak signal of which product a question is about.
 
-## 14. Failures, regressions and what did not work
+## 14. Failures, regressions and failed runs
 
-- **E1's answer-level gain on dev (+0.05) did not replicate on test (−0.025).** The dev gain came
-  from one question.
-- **The anchor heuristic** was wrong in 1 of 10 dev and 3 of 20 test questions. It also assumes
-  single-product questions. A comparison question would be harmed by design.
-- **E2 regressions on test:** q-02782835 (gold removed by a wrong anchor), q-23206fb3 (a new
-  attribution overreach in a fresh sample) and q-36a66ed7 (misattribution plus an invented claim).
-- **New errors in fresh samples:**
-  - dev: q-966ed90a E1 scope error;
-  - test: q-23206fb3 E2 attribution overreach; q-4ee1240d E1 limitation text claiming that other
-    products' reviews belonged to the asked product.
-  - With one sample per condition, some of the measured differences are sampling variation.
-- **Citation format:** CC fell in E1 (test 0.76) and in E2 (dev 0.67), because some answers carry
-  no bracketed inline labels.
-- **Not addressed:** H1 (title-less metadata chunks). The q-719acc65 failure remains, and so does a
-  test question whose gold review no condition retrieved (q-36a66ed7).
-- **Technical:** one transient 503 (E1 dev), retried once. Before the dev baseline, the runner had
-  no request pacing for the 15-RPM free tier; pacing was added without changing any request.
+**Regressions:**
+- E1's answer-level gain on dev (+0.05) did not replicate on test (−0.025); the dev gain came from
+  one question.
+- E1 test losses: q-36a66ed7 (correct refusal scored below a lucky misattribution) and q-4ee1240d
+  (a new identity error in the limitation text).
+- E2 test losses: q-02782835 (gold removed by a wrong anchor), q-23206fb3 (a new attribution
+  overreach in a fresh sample) and q-36a66ed7 (misattribution plus an invented claim).
+- The anchor heuristic was wrong in 1 of 10 dev and 3 of 20 test questions. It also assumes
+  single-product questions, so a comparison question would be harmed by design.
 
-## 15. Uncertainty and validity threats
+**New errors in fresh samples:** dev q-966ed90a (E1 scope error); test q-23206fb3 (E2) and
+q-4ee1240d (E1). With one sample per condition, some differences are sampling variation.
+
+**Citation format:** CC fell in E1 (test 0.76) and in E2 (dev 0.67), because some answers carry no
+bracketed inline labels.
+
+**Failed runs and abandoned attempts:**
+- **OpenCode GLM-5.3-Flash "free":** 1 call returned HTTP 403 `FreeTierError` (usable only inside
+  the OpenCode client). Rejected before any baseline.
+- **`gemini-3.8-flash`:** this account's free tier allows 20 requests per day, too few for about
+  150 planned calls. Switched to `gemini-3.5-flash-lite` before any baseline run.
+- **E1 dev:** one request got a transient HTTP 503 ("high demand") and succeeded on its single
+  allowed retry.
+- **No run ended in a terminal failure.** Every planned row of the dev baseline, E1, E2 and the
+  final test (120 rows, 100 of them new requests and 20 exact reuses) completed, and the one transient 503 was retried
+  once. All RAG packets were delivery-confirmed, and no response was contract-unusable.
+- **Bugs found before they could affect results:**
+  - The URL mask swallowed trailing punctuation; fixed and the corpus rebuilt before any index.
+  - A truncated identity prefix could hide the full title (`pack-v1.1`, fixed before any run).
+  - The validity suite's label gap (S16).
+  - The runner sent requests faster than the 15-RPM free tier allows; pacing was added before the
+    dev baseline without changing any request.
+
+**Not addressed:** H1 (title-less metadata chunks), so q-719acc65 still fails. One test question
+(q-36a66ed7) has a gold review that no condition retrieved.
+
+## 15. The strongest alternative explanation
+
+**Finding on dev: misattributions come from other-product distractors in the packet.**
+- **Strongest alternative:** any change to the packet's composition, length or order changes the
+  answer, through prompt sensitivity or sampling, regardless of product identity.
+- **What speaks against it:** E2 changed the packets of 9 questions and removed exactly the
+  predicted misattributions, while the per-question predictions for the other questions held.
+- **What it cannot rule out:** each condition was sampled once, and E2 also changed packet length
+  and position. The alternative is weakened, not excluded.
+
+**Finding on test: E1 raises coverage and grounding but not answer quality.**
+- **Strongest alternative:** single-sample generation variance.
+  - Both E1 losses come from fresh samples on changed packets: an extra identity claim in one
+    limitation, and a refusal where B's sample made a lucky misattribution.
+  - With 17 ties and a difference of one half-point, resampling alone could produce a gap of this
+    size in either direction.
+- **Secondary alternatives:**
+  - The anchor heuristic adds its own noise (3/20 wrong anchors).
+  - A's corpus-truth design scores a correct refusal below a lucky misattribution (case 2).
+
+## 16. What the experiments can and cannot establish
+
+**They can establish, for these 30 questions and this generator:**
+1. Retrieval is essential for these questions: B − NR = +0.875 on test (20/20 questions), +0.70 on
+   dev.
+2. All of RAG's dev answer losses are product-identity failures, each with a located first stage
+   of loss.
+3. On dev, removing other-product distractors removes the observed misattributions (E2). Adding
+   the anchor product's lower-ranked evidence restores the missing coverage (E1 on dev, and on test
+   q-b1fa0d3b).
+4. A chunk-count anchor is wrong often enough (3 of 20 test questions) to make the selection rule a
+   risk in itself.
+
+**They cannot establish:**
+1. That product-coherent selection improves answer quality in general: the test A difference is
+   −0.025 with 17 ties.
+2. How much of any difference is sampling variance, since each condition was sampled once.
+3. That the model *used* the sources it cites; citations and support are not causal use.
+4. Effect sizes for Amazon products at large: the sets are small and purposive.
+5. Anything about H1, H3 or H4, which were not run.
+
+## 17. Next experiment
+
+*To be completed from the user's GPT 6 query, evaluated against the data before inclusion.*
+
+## 18. Uncertainty and validity threats
 
 - **Small, purposive sets:** 10 dev and 20 test questions. No inferential statistics. Each question
   is its own leave-one-out group.
@@ -392,18 +620,60 @@ reading).
   model (q-74fe36fc).
 - **Metric artifact:** A scores corpus truth, so an answer that is right for the wrong reason can
   outscore a correct abstention (case 2). G and the wrong-identity counts should be read alongside A.
-- **Time and assistance:** about 12 h of wall clock with AI assistance throughout. The 8-hour budget
-  is not met.
+- **Generator drift:** a hosted model can change behind a stable name. Every response records the
+  returned model version and the request fingerprint.
 
-## 16. Reproducing the numbers
+## 19. Environment, hardware and runtime
 
-No new generation call is needed. Scores are recomputed from the saved run records and judgements:
+| Item | Value |
+|---|---|
+| Machine | Apple M5, 10 cores, 16 GB RAM, macOS 27.0.1 (arm64) |
+| Software | Python 3.12.14, uv, torch 2.14.1 (MPS), sentence-transformers 6.1.0, transformers 5.20.1, lancedb 0.40.0, google-genai 2.31.0 (`uv.lock`; CPU-only torch wheels on Linux) |
+| Embedding throughput | MPS about 200 texts/s at batch 32; CPU about 90–106 texts/s. CPU and MPS vectors agree to cosine 0.9999999 ([manifests/embedding_pilot.json](manifests/embedding_pilot.json)) |
+| Corpus build | 9.0 s ([manifests/build_record.json](manifests/build_record.json)) |
+| Dev baseline run | 1 min 40 s (10 retrievals + 20 generation calls) |
+| E1 / E2 runs | 26 s (3 new requests, 7 reused) / 50 s (9 new requests) |
+| Final test run | 5 min 6 s (60 retrievals, 68 new requests, 12 reused) |
+| API latency | median 1.28 s, max 10.65 s over 107 logged generation requests; requests paced at ≥ 4.5 s for the 15-RPM free tier |
+
+## 20. API calls and tokens
+
+| Purpose | Requests | Prompt tokens | Output tokens |
+|---|---|---|---|
+| Gemini smoke test (`runs/smoke-20261019T070449Z`) | 5 | 1,668 in total | (included) |
+| Technical check | 6 | 6,265 | 506 |
+| Token calibration (countTokens, no generation) | 4 | 3,427 | 0 |
+| Dev baseline (B + NR) | 20 | 21,164 | 1,790 |
+| E1 (dev) | 4, including one 503 and its retry | 4,159 | 354 |
+| E2 (dev) | 9 | 10,575 | 817 |
+| Final test (B, NR, E1, E2) | 68 (80 rows; 12 reused) | 76,347 | 5,684 |
+| **Gemini total** | **116** (111 in [runs/api_ledger.jsonl](runs/api_ledger.jsonl) + 5 smoke) | | |
+| OpenCode Zen (rejected probe) | 1 (HTTP 403) | | |
+
+- No judge model was called through any API: judgements were written by Claude in the working
+  session and second-reviewed by the user.
+- No thinking tokens were reported for any request (`thinking_level=LOW` was accepted).
+
+## 21. Incomplete work
+
+- **Time:** about 12 hours of wall clock against an 8-hour budget, with no separate effort ledger.
+- **Untested hypotheses:** H1 (title-less metadata chunks), H3 (inline product title) and H4
+  (identity-check instruction). The next experiment ([section 17](#17-next-experiment)) was not run.
+- **The anchor heuristic** of the selected approach is weak: wrong in 3 of 20 test questions, and
+  it assumes single-product questions.
+- **No repeated sampling,** so variance cannot be separated from method effects.
+- **No inter-annotator agreement:** one human second reviewer, who used an AI assistant at times.
+- **Full corpus not redistributed:** it is rebuilt from checksum-verified sources, and only the
+  evidence snapshot ships.
+
+## 22. Reproducing the numbers
+
+No new generation call is needed.
+
+**Fast path: recompute every reported metric from the evidence snapshot** (no download, no API key):
 
 ```bash
 uv sync --locked
-uv run python scripts/download_data.py                # raw files, SHA-256 checked against manifests/raw_sources.json
-uv run python -m rag_assessment.corpus                # deterministic rebuild of corpus-v1 (fingerprint must match)
-uv run python -m rag_assessment.documents             # chunks.jsonl, used to map gold spans to what was shown (no embedding needed)
 uv run python scripts/run_sanity_checks.py            # metric validity suite (31/31) and adapters (8/8)
 uv run python -m rag_assessment.baseline score        # dev B / NR  -> analysis/development_summary.json
 uv run python -m rag_assessment.experiments score E1  # -> runs/e1_product_coherent_dev/comparison_with_B.json
@@ -411,40 +681,43 @@ uv run python -m rag_assessment.experiments score E2  # -> runs/e2_distractor_re
 uv run python -m rag_assessment.final_test score      # -> runs/final_test/final_test_summary.json
 ```
 
+**Full rebuild:**
+
+```bash
+uv run python scripts/download_data.py                # raw files, SHA-256 checked against manifests/raw_sources.json
+uv run python -m rag_assessment.corpus                # deterministic rebuild of corpus-v1 (fingerprint must match)
+uv run python -m rag_assessment.documents             # documents and chunks (hashes in manifests/documents_manifest.json)
+uv run python -m rag_assessment.index                 # BGE embeddings + LanceDB table (hashes in manifests/index_manifest.json)
+```
+
+When `data/` exists, scoring uses the full corpus; otherwise it uses the snapshot. Both give
+byte-identical outputs.
+
 **Saved records per run:** retrieval traces (10 candidates and the selection, with the anchor and
 the original and selected ranks), exact packets, responses with every attempt, run manifests with
-config and code hashes, judgements with resolutions, and the second-review exports. Every API call
-is in [runs/api_ledger.jsonl](runs/api_ledger.jsonl): 111 requests in total.
+config and code hashes, judgements with resolutions, and the second-review exports.
 
-| Purpose | Requests |
-|---|---|
-| Technical check | 6 |
-| Token calibration (countTokens) | 4 |
-| Dev baseline | 20 |
-| E1 | 4 (including one 503 and its retry) |
-| E2 | 9 |
-| Final test | 68 |
-
-No judge model was called through the API.
-
-## 17. Primary sources linked to the weakness and the hypotheses
+## 23. Primary sources linked to the weakness and the hypotheses
 
 - Conti, Faysse, Viaud, Bosselut, Hudelot, Colombo. *Context is Gold to find the Gold Passage:
   Evaluating and Training Contextual Document Embeddings.* EMNLP 2025, pp. 22594–22608.
   <https://aclanthology.org/2025.emnlp-main.1150/>
   - Chunks whose identifying context lies outside the chunk; the motivation for H1.
+  - It applies here because our metadata continuation chunks lack the title. Its contextual
+    training method is not used.
 - Joren, Zhang, Ferng, Juan, Taly, Rashtchian. *Sufficient Context: A New Lens on Retrieval
   Augmented Generation Systems.* ICLR 2025. <https://arxiv.org/abs/2411.06037>
-  - Separates context sufficiency from context use; used to tell H2 apart from H3/H4 and to read D
-    against A.
+  - Separates context sufficiency from context use. It is why D (delivered sufficiency) is read
+    against A, and why q-966ed90a (a sufficient packet with a wrong answer) is treated as a
+    generation failure.
 - Hagström, Marjanovic, Yu, Arora, Lioma, Maistro, Atanasova, Augenstein. *A Reality Check on
   Context Utilisation for Retrieval-Augmented Generation.* ACL 2025, pp. 19691–19730.
   <https://aclanthology.org/2025.acl-long.968/>
-  - Context use with real, not synthetic, retrieved passages; the motivation for treating real
-    other-product distractors (E2) as the rival.
+  - Context use measured with real rather than synthetic passages. It motivated testing real
+    other-product distractors (E2) instead of synthetic conflicts.
 - Wallat, Heuss, de Rijke, Anand. *Correctness is not Faithfulness in Retrieval Augmented
   Generation Attributions.* ICTIR 2025. <https://arxiv.org/abs/2412.18004>
-  - Valid citations are not proof that the model used the source; V/CC/CP are kept separate from
+  - Valid citations are not proof that the model used the source. V/CC/CP are kept separate from
     any claim of causal use.
 - Yun, Kim. *Beyond One-Shot Expansion: Contrastive Evidence Exploration for Multi-Hop Retrieval.*
   arXiv:2609.07050, 2026 (preprint). <https://arxiv.org/abs/2609.07050>
@@ -452,25 +725,29 @@ No judge model was called through the API.
     not used here.
 - Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni, Liang. *Lost in the Middle: How Language
   Models Use Long Contexts.* TACL 12, 2024. <https://aclanthology.org/2024.tacl-1.9/>
-  - Position as a rival explanation whenever packet composition changes.
+  - Position as a rival explanation whenever packet composition changes. Our packets are short
+    (≤ 3,000 tokens), so its long-context effect may be weak here.
 - Chen et al. *Dense X Retrieval: What Retrieval Granularity Should We Use?* EMNLP 2024.
   <https://aclanthology.org/2024.emnlp-main.845/>
   - Retrieval unit and budget. Equal k is not equal information.
 
 These sources were taken from the Stage 8 research report (GPT 6). The existence, venue and topic
 of the first five were checked against the publisher or arXiv pages before writing this report.
-Their findings come from other corpora and models and are used as motivation, not as evidence
-about this system.
+Their findings come from other corpora and models (Wikipedia QA, claim verification, open models)
+and are used as motivation, not as evidence about this system.
 
-## 18. AI assistance disclosure
+## 24. AI assistance and reused code
 
 - **Stage research reports** (technology, data, architecture/prompts, evaluation set,
   metrics/baseline, hypotheses) were generated with GPT 6 at the user's request; they are kept in
-  [docs/](docs/). The RAG-P1 and NR-P1 prompts are used verbatim from the Stage 3–4 report. All
-  decisions were the user's and are recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
+  [docs/](docs/). All decisions were the user's and are recorded in
+  [docs/DECISIONS.md](docs/DECISIONS.md).
 - **Claude (Claude Opus 5.5, AI coding assistant):** all code, the data audits, the evaluation
   questions and draft gold, the first-pass judgements of model answers, the trace diagnosis, the
   hypothesis cards, the pre-registrations and this report.
 - **The user:** every decision, the blind gold review and the second reviews of model answers. The
   user reported using Codex as an assistant in the reviews; this is recorded in the review records.
 - **Generator:** `gemini-3.5-flash-lite`, Gemini API free tier.
+- **Reused code:** none beyond the listed libraries (LanceDB, sentence-transformers, transformers,
+  torch, google-genai, python-dotenv). The RAG-P1 and NR-P1 prompt templates are used verbatim
+  from the GPT 6 Stage 3–4 report.
