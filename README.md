@@ -51,13 +51,19 @@ does not need the corpus.
 
 ```bash
 uv sync --locked
+uv run python scripts/check_reproduction.py           # re-runs the validity suite and all scoring; expect "11/11 files identical"
+uv run python scripts/make_figures.py && uv run python scripts/make_results_page.py   # figures/ and results/index.html
+```
+
+`check_reproduction.py` hashes the reported score files, runs the commands below, and compares the
+hashes. It needs neither git nor data. The individual commands are:
+
+```bash
 uv run python scripts/run_sanity_checks.py            # metric validity suite: 31/31 cases, 8/8 adapter checks
 uv run python -m rag_assessment.baseline score        # dev B / NR   -> analysis/development_summary.json
 uv run python -m rag_assessment.experiments score E1  # dev E1 vs B  -> runs/e1_product_coherent_dev/comparison_with_B.json
 uv run python -m rag_assessment.experiments score E2  # dev E2 vs B  -> runs/e2_distractor_removal_dev/comparison_with_B.json
 uv run python -m rag_assessment.final_test score      # test         -> runs/final_test/final_test_summary.json
-git diff --stat                                       # no changes: the recomputed files equal the committed ones
-uv run python scripts/make_figures.py && uv run python scripts/make_results_page.py   # figures/ and results/index.html
 ```
 
 **2. Rebuild the corpus and the index from the source data. No API key needed.**

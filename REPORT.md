@@ -773,6 +773,7 @@ No new generation call is needed.
 
 ```bash
 uv sync --locked
+uv run python scripts/check_reproduction.py           # all of the below, plus a hash comparison: "11/11 files identical"
 uv run python scripts/run_sanity_checks.py            # metric validity suite (31/31) and adapters (8/8)
 uv run python -m rag_assessment.baseline score        # dev B / NR  -> analysis/development_summary.json
 uv run python -m rag_assessment.experiments score E1  # -> runs/e1_product_coherent_dev/comparison_with_B.json
