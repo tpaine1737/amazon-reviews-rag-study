@@ -1,0 +1,52 @@
+{
+  "variant": "E1",
+  "run_id": "e1-dev-20261019T162941Z",
+  "started_utc": "2026-10-19T16:29:41+00:00",
+  "finished_utc": "2026-10-19T16:30:07+00:00",
+  "config": {
+    "path": "configs/e1_product_coherent.toml",
+    "sha256": "cc942f299f4ff95cf2c2b64fccdee5c72544623daafb14b7cc3d48f9ddd4b3ce"
+  },
+  "selection_rule": "product_coherent",
+  "preregistration": "analysis/stage8_hypotheses_e1_preregistration.md",
+  "code_commit": "73b264cd56c9398094d2b9eeb7dffde4267f4a6f",
+  "code_sha256": {
+    "src/rag_assessment/retrieval.py": "d1badb4704e347a2965aeed900d826e954437676b8ed585180330234ac043225",
+    "src/rag_assessment/experiments.py": "882844b3be3485a19ce3bd3b443701c1acc1806e8b9e5047b2fc59a9b8e0b9a3",
+    "src/rag_assessment/generation.py": "51b7808da3e7022e0e9458c2760093f3be42e6549706ea0a733b3a16c9bffdb0"
+  },
+  "baseline_run_id": "dev-baseline-20261019T144052Z",
+  "evaluation_manifest_sha256": "c0776ad9d9fd14946f2185828e15ee358e8cf2c18b267bbb95665183709eba02",
+  "generator": {
+    "provider": "gemini-developer-api",
+    "endpoint": "generateContent",
+    "model": "gemini-3.5-flash-lite",
+    "thinking_level": "LOW",
+    "max_output_tokens": 2048,
+    "max_words": 180,
+    "prompt_rag": "RAG-P1",
+    "prompt_nr": "NR-P1",
+    "timeout_s": 90,
+    "transient_retries_per_request": 1,
+    "global_retry_reserve": 20,
+    "min_request_interval_s": 4.5
+  },
+  "order": [
+    "q-669d4b41",
+    "q-ca3347cc",
+    "q-a2096f94",
+    "q-966ed90a",
+    "q-74fe36fc",
+    "q-2bf2857e",
+    "q-719acc65",
+    "q-87c81127",
+    "q-588c8a6a",
+    "q-8c5ddc2d"
+  ],
+  "counts": {
+    "planned": 10,
+    "provider_completed": 10,
+    "cache_reused": 7,
+    "physical_calls": 4
+  }
+}

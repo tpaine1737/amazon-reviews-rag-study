@@ -304,3 +304,65 @@ will be checked against the sources before the final report.
 
 **Waiting on:** commit of the pre-registration, then the E1 implementation and run (10 calls).
 
+## 2026-10-19 — Experiment 1 (H2, product-coherent selection) on dev
+
+**Implementation (after the pre-registration commit `73b264c`):**
+- `select()` in `retrieval.py`; B's rule is unchanged, and all 10 B packets reproduce byte for byte
+  under the refactored code.
+- `configs/e1_product_coherent.toml` differs from `baseline.toml` only in
+  `retrieval.selection = "product_coherent"`.
+- Runner: `rag_assessment.experiments`.
+
+**Run `e1-dev-20261019T162941Z`:**
+- 10 of 10 completed and delivery-confirmed.
+- 7 rows had packets identical to B and were answered from the exact-match cache (recorded as
+  reused).
+- 3 new requests (q-74fe36fc, q-966ed90a, q-a2096f94), one of which needed a transient retry after
+  a 503. That makes 4 physical calls; 34 logged in total.
+
+**Manipulation check:** the anchor product was correct in 9 of 10 questions. In q-a2096f94 the rule
+picked another glass nail file set (B019PNT54E, 3 of the top 10 against the asked product's 2).
+The asked product's review (rank 1) still entered through a fill slot, so its answer did not
+change. This failure mode was not predicted and is a risk for unseen questions.
+
+**First-pass results** (Claude; the user's second review of the 3 changed rows is pending):
+
+| | B | E1 |
+|---|---|---|
+| H@5 | 0.78 | 0.89 (+1/9: q-74fe36fc; no drop) |
+| D | 0.78 | 0.89 |
+| A | 0.85 | 0.95 (paired +0.10, 2 wins / 8 ties / 0 losses; leave-one-out [0.06, 0.11]) |
+| G | 0.93 | 0.98 |
+| CC / CP | 0.81 / 0.92 | 0.87 / 0.98 |
+| Wrong-identity answers | q-74fe36fc, q-966ed90a | none |
+
+New E/U: none. FA-corpus 1/9 (B: 2/9). The predictions held for q-74fe36fc (the gold review enters;
+both facts are answered) and for q-966ed90a (the distractor leaves; the misattribution is gone).
+q-719acc65 is unchanged, as predicted. No regression trigger fired and no falsifier was met, so
+the branch is **improves**. One new grounding miss: q-966ed90a's answer drops the "first time"
+qualifier of the 3-minute soak (G stays 5/6, the same as B).
+
+**E2 registered (16:34Z, before any E2 code):** distractor removal without backfill, with a no-op
+when B's top 5 contain no anchor chunk (user decision). The rival it tests: distractor removal
+alone produces the identity gain. Predictions: misattributions vanish in both cases, while
+q-74fe36fc stays at A = 0.5 because its gold review is not added. Details are in the
+pre-registration file. E2 is a gold-free variant, so it enters the final test.
+
+**E1 after the user's second review:** 2 rows agreed. In q-966ed90a, the dropped "first time"
+qualifier became a scope error (E = 1, A 1 → 0.5), accepted after checking the source. The user
+reported working partly in the Codex browser; this is recorded on the reviewed rows.
+
+Final E1 vs B:
+- A 0.90 vs 0.85: paired +0.05, 1 win / 9 ties / 0 losses, leave-one-out [0.00, 0.06].
+- H@5 0.89 vs 0.78; D 0.89 vs 0.78; G 0.98 vs 0.93.
+- Wrong-identity answers 0 vs 2.
+
+The registered regression trigger "new material E/U on a paired question" fires when read literally
+(the new scope-error claim in q-966ed90a). The branch is therefore **degrades /
+mixed_gain_with_regression**, not the first-pass "improves". The E2 registration predates this
+label.
+
+**E2 decision after the branch change (user):** keep the registered E2 (distractor removal with
+the no-op clause) unchanged. It still tests the main rival of the mechanism. Its new samples also
+show whether fresh generations introduce new errors. The order of events is kept as it happened:
+E2 registration, then the E1 second review, then the branch label change, then this decision.

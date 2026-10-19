@@ -1,0 +1,25 @@
+{
+  "judgments_version": "665deebeca48",
+  "reviewer": "",
+  "exported_at": "2026-10-19T16:36:21.852Z",
+  "results": [
+    {
+      "question_id": "q-74fe36fc",
+      "condition": "E1",
+      "decision": "agree",
+      "note": ""
+    },
+    {
+      "question_id": "q-966ed90a",
+      "condition": "E1",
+      "decision": "disagree",
+      "note": "E: 0 → 1; A: 1.00 → 0.50. Üç dakikada yumuşama iddiası S5 / r079763 / text kaynağında yalnızca ilk kullanım için geçerli: “The first time I use a Konjac sponge it takes about 3 minutes...” Kaynak ayrıca “the sponge never gets that hard again, even in-between uses” diyor. Yanıt “ilk kullanım” koşulunu atladığı için c3 üzerindeki g=0 ve T=[] değerlendirmesi doğru; aynı kapsam genişlemesi cevap doğruluğunda da scope_error olarak extra_claims içine eklenmeli ve E=1 olmalı. F1=1, F2=1, U=0 ve mevcut altı iddia üzerinden G=5/6 korunur."
+    },
+    {
+      "question_id": "q-a2096f94",
+      "condition": "E1",
+      "decision": "agree",
+      "note": ""
+    }
+  ]
+}

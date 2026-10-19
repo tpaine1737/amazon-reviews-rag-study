@@ -2,7 +2,8 @@
 
 Flow per question: minimal query normalisation -> BGE query instruction (once) -> exact cosine
 search over the whole index -> candidates sorted by (distance, chunk_id), boundary ties resolved by
-over-fetching -> top-10 candidates recorded -> top-5 chunks packed as whole groups -> labels S1..Sn
+over-fetching -> top-10 candidates recorded -> 5 chunks selected (B: the 5 nearest; E1: product-coherent, see
+`select`) and packed as whole groups -> labels S1..Sn
 assigned per canonical source in order of first appearance.
 
 A review group shows the review excerpt plus, the first time a product appears, its metadata title
@@ -30,6 +31,37 @@ _WS = re.compile(r"\s+")
 
 def normalize_query(q: str) -> str:
     return _WS.sub(" ", unicodedata.normalize("NFC", q)).strip()
+
+
+SELECTION_VERSIONS = {"distance": "select-v1-distance", "product_coherent": "select-v2-product-coherent"}
+
+
+def select(cands: list[dict], k: int, rule: str = "distance") -> tuple[list[dict], list[dict], dict]:
+    """Choose the k groups to pack from the recorded candidates (gold-free).
+
+    distance (B): the k nearest candidates.
+    product_coherent (E1, pre-registered in analysis/stage8_hypotheses_e1_preregistration.md): the
+    anchor product is the parent_asin with the most candidates, ties going to the best rank; its
+    chunks fill the slots first, the remaining slots take the other candidates in rank order, and
+    the selected groups keep their original rank order.
+    """
+    if rule == "distance":
+        chosen, meta = list(cands[:k]), {}
+    elif rule == "product_coherent":
+        counts, best = defaultdict(int), {}
+        for c in cands:
+            counts[c["parent_asin"]] += 1
+            best.setdefault(c["parent_asin"], c["rank"])
+        anchor = min(counts, key=lambda pa: (-counts[pa], best[pa]))
+        first = [c for c in cands if c["parent_asin"] == anchor][:k]
+        rest = [c for c in cands if c["parent_asin"] != anchor][: k - len(first)]
+        chosen, meta = sorted(first + rest, key=lambda c: c["rank"]), {"anchor_parent_asin": anchor, "anchor_candidates": counts[anchor]}
+    else:
+        raise ValueError(f"unknown selection rule {rule!r}")
+    ids = {c["chunk_id"] for c in chosen}
+    reason = "outside_final_k" if rule == "distance" else "not_selected"
+    omitted = [{"chunk_id": c["chunk_id"], "rank": c["rank"], "reason": reason} for c in cands if c["chunk_id"] not in ids]
+    return chosen, omitted, {"rule": rule, "version": SELECTION_VERSIONS[rule], **meta, "selected_prepack": [c["chunk_id"] for c in chosen]}
 
 
 class Retriever:
@@ -121,8 +153,7 @@ class Retriever:
         estimate exceeds the budget (exact Gemini count before dropping a group)."""
         p, r = self.cfg["packing"], self.cfg["retrieval"]
         encoder_query, cands, search_meta = self.candidates(question)
-        selected, omitted = list(cands[: r["final_k"]]), []
-        omitted += [{"chunk_id": c["chunk_id"], "rank": c["rank"], "reason": "outside_final_k"} for c in cands[r["final_k"] :]]
+        selected, omitted, selection = select(cands, r["final_k"], r.get("selection", "distance"))
         budget = min(p["evidence_token_budget"], p["input_token_budget"] - p["schema_overhead_reserve"])
         method = "local_estimate"
         while True:
@@ -144,6 +175,7 @@ class Retriever:
             "index": {"vectors_sha256": self.index_manifest["vectors_sha256"], "table_version": self.index_manifest["lancedb"]["table_version"]},
             "candidates": cands,
             "search": search_meta,
+            "selection": selection,
             "selected_chunk_ids": [c["chunk_id"] for c in selected],
             "omitted": omitted,
             **rendered,

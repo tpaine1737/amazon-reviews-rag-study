@@ -193,3 +193,102 @@ enter the final test with B and NR. A gold-using diagnostic would not enter the 
   reviews. The 8-hour budget is therefore not claimed to be met.
 - Remaining plan, minimum: E1, E2, final test on 20 questions (B, NR, E1, and E2 if applicable),
   judgements with the user's second review, and the report.
+
+## Experiment 2 registration (written after E1 results, before any E2 code or output)
+
+Registered 2026-10-19T16:34Z. E1 artefacts seen at this point (SHA-256):
+- `responses.jsonl`: `85c82807…`
+- `contexts.jsonl`: `6e935d37…`
+- first-pass `judgments.jsonl`: `665deebe…`
+
+The user's second review of the 3 changed E1 rows is still pending.
+
+**E1 branch: improves.** H@5 +1/9, wrong-identity answers 2 → 0, A +0.10 with no losses, no
+regression trigger.
+
+**Strongest rival to H2's account of the gain:** removing other-product distractors alone would
+produce the identity gain. Pulling the anchor product's lower-ranked evidence into the packet
+would then add nothing for identity. E1 changed both at once in q-74fe36fc and q-966ed90a.
+
+**Variant `E2` = B with selection rule `select-v3-distractor-removal` (user decision).**
+
+Rule:
+1. Start from B's selection, the 5 nearest of the same 10 candidates.
+2. Compute the anchor product exactly as in E1.
+3. If at least one of B's 5 belongs to the anchor, drop the chunks of other products and do not
+   backfill, so the packet may hold fewer than 5 groups.
+4. If none of B's 5 belongs to the anchor, the rule does not apply and the selection stays B's
+   (no-op).
+
+The no-op clause exists because without it an anchor error would empty the packet. That would test
+"no evidence", not distractor removal. It was added knowing q-a2096f94 is such a case.
+
+Everything else is identical to B and E1: packing, prompt, model, decoding and budgets. The
+variant is gold-free and production-applicable, so it enters the final test with B, NR and E1.
+This status is fixed now, before E2 output.
+
+**Directional predictions** (E2 compared with B and E1):
+
+| Question | Expected E2 packet | Prediction |
+|---|---|---|
+| q-74fe36fc | B's 3 anchor reviews (the 2 other-model reviews dropped, `r401548` not added) | The wrong-identity claim disappears. H@5 stays 0 and F2 stays missing, so A = 0.5 (= B, < E1). |
+| q-966ed90a | B's 4 anchor chunks (`r212866` dropped) | The wrong-identity claim disappears. H@5 = 1, A = 1 (= E1). |
+| q-a2096f94 | No-op (the anchor has no chunk in B's top 5) | Identical to B, reused from cache. A = 1. |
+| q-719acc65 | B's 4 anchor chunks | H@5 = 0, A = 0.5 (unchanged). |
+| q-2bf2857e, q-588c8a6a, q-669d4b41, q-87c81127, q-8c5ddc2d, q-ca3347cc | Anchor chunks only (2–4 groups) | A, H@5 and D unchanged from B; no new E or U. |
+
+Overall: wrong-identity answers 0, mean ΔA (E2 − B) = +0.05, and ΔA (E1 − E2) = +0.5 on
+q-74fe36fc only.
+
+**Reading the result:**
+- **Supports the two-part account:** both misattributions vanish in E2 and q-74fe stays at 0.5.
+  Identity comes from distractor removal; coverage comes from the anchor's added evidence.
+- **Weakens the distractor explanation:** a wrong-identity claim persists in q-966ed90a or
+  q-74fe36fc with no other-product source in the packet.
+- **Cost of smaller context:** A or G drops on a question where only distractors were removed.
+  This is reported as a regression of E2 and is not netted against gains.
+
+**Endpoints:**
+- Primary: the count of wrong-identity answers (B 2, E1 0).
+- Secondary: per-question paired A, H@5, D, C_fact and G against B and against E1; new E/U;
+  behaviour rates.
+- The same regression triggers as E1. Judgements as for E1: rows identical to B are copied, and
+  changed rows get a first pass by Claude and a second review by the user.
+
+**Budget:** up to 10 RAG calls; 9 packets are expected to change.
+
+## E1 final result after the user's second review (recorded after the E2 registration above)
+
+The user's second review of the 3 changed rows: 2 agreed, 1 disputed. In q-966ed90a the dropped
+"first time" qualifier of the 3-minute soak is a scope error. Claude checked it against the source
+and accepted it: E 0 → 1, A 1 → 0.5, G unchanged at 5/6.
+
+**Final E1 vs B:**
+
+| | B | E1 |
+|---|---|---|
+| H@5 | 0.78 | 0.89 (+1/9) |
+| D | 0.78 | 0.89 |
+| A | 0.85 | 0.90 (paired +0.05: 1 win / 9 ties / 0 losses; leave-one-out [0.00, 0.06]) |
+| G | 0.93 | 0.98 |
+| Wrong-identity answers | 2 | 0 |
+
+**Regression triggers applied as registered:**
+- Mean ΔA < 0: no.
+- ΔG < 0: no.
+- A new material E or U on a paired question: **yes, read literally.** q-966ed90a's new sample
+  contains a new material error claim (the scope error). Its row-level E indicator was already 1 in
+  B (the wrong-identity claim), which E1 removed.
+
+**Branch: `degrades`, tagged `mixed_gain_with_regression`.** The mechanism endpoints rose: H@5
++1/9 and wrong-identity answers 2 → 0. The E2 registration above was written on the first-pass
+"improves" reading, before this second-review label existed. The branch change and the E2 decision
+that follows are recorded here rather than by editing the earlier text.
+
+Post-hoc observation, not a registered prediction: the 3-minute sentence appears in the same S5
+excerpt in the B and E1 packets. B's sample did not use it; E1's new sample did.
+
+**E2 decision after the branch change (user):** keep the registered E2 (distractor removal with
+the no-op clause) unchanged. It still tests the main rival of the mechanism. Its new samples also
+show whether fresh generations introduce new errors. The order of events is kept as it happened:
+E2 registration, then the E1 second review, then the branch label change, then this decision.

@@ -262,6 +262,8 @@ def review(path: Path, judgments_path: Path = RUN_RAG.parent / "judgments.jsonl"
         if not j["judge"].get("second_review_required"):
             continue
         r = by.get((j["question_id"], j["condition"])) or {}
+        if not r and j["judge"].get("review_outcome"):
+            continue  # already reviewed (e.g. a variant row copied from a reviewed B row)
         if r.get("decision") not in ("agree", "disagree"):
             missing.append([j["question_id"], j["condition"]])
             continue
@@ -282,4 +284,4 @@ if __name__ == "__main__":
     elif cmd == "score":
         print(json.dumps(score(), indent=1, default=str))
     elif cmd == "review":
-        print(json.dumps(review(Path(sys.argv[2])), indent=1))
+        print(json.dumps(review(Path(sys.argv[2]), *([Path(sys.argv[3])] if len(sys.argv) > 3 else [])), indent=1))

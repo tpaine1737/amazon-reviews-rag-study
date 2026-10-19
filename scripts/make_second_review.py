@@ -6,11 +6,14 @@ response, the RAG packet, and Claude's first-pass labels with notes. The reviewe
 disagrees per row and adds a note; state is kept in localStorage and exported as JSON, which
 `rag_assessment.baseline review <file>` applies.
 
-Run: uv run python scripts/make_second_review.py   then open the file in a browser.
+Run: uv run python scripts/make_second_review.py        (baseline B and NR rows)
+     uv run python scripts/make_second_review.py E1     (an experiment variant's rows)
+then open the file in a browser.
 """
 
 import hashlib
 import json
+import sys
 
 from rag_assessment.config import ROOT
 
@@ -22,18 +25,26 @@ def load_jsonl(path):
     return [json.loads(line) for line in path.open(encoding="utf-8")]
 
 
-def main() -> None:
-    jpath = RUNS / "judgments.jsonl"
-    judgments = load_jsonl(jpath)
+def main(variant: str | None = None) -> None:
     questions = {q["question_id"]: q for q in load_jsonl(ROOT / "evaluation/questions_dev.jsonl")}
-    resp = {("B", r["query_id"]): r for r in load_jsonl(RUNS / "baseline_rag_dev/responses.jsonl")}
-    resp |= {("NR", r["query_id"]): r for r in load_jsonl(RUNS / "baseline_no_retrieval_dev/responses.jsonl")}
-    ctx = {c["question_id"]: c for c in load_jsonl(RUNS / "baseline_rag_dev/contexts.jsonl")}
-    scores = {(s["question_id"], s["condition"]): s for s in load_jsonl(RUNS / "per_question_scores.jsonl")}
+    if variant:
+        from rag_assessment.experiments import VARIANTS
+        vdir = VARIANTS[variant]["out"]
+        jpath, out = vdir / "judgments.jsonl", ROOT / f"analysis/second_review/second_review_{variant}.html"
+        resp = {(variant, r["query_id"]): r for r in load_jsonl(vdir / "responses.jsonl")}
+        ctx = {c["question_id"]: c for c in load_jsonl(vdir / "contexts.jsonl")}
+        scores = {(s["question_id"], s["condition"]): s for s in load_jsonl(vdir / "per_question_scores.jsonl")}
+    else:
+        jpath, out = RUNS / "judgments.jsonl", OUT
+        resp = {("B", r["query_id"]): r for r in load_jsonl(RUNS / "baseline_rag_dev/responses.jsonl")}
+        resp |= {("NR", r["query_id"]): r for r in load_jsonl(RUNS / "baseline_no_retrieval_dev/responses.jsonl")}
+        ctx = {c["question_id"]: c for c in load_jsonl(RUNS / "baseline_rag_dev/contexts.jsonl")}
+        scores = {(s["question_id"], s["condition"]): s for s in load_jsonl(RUNS / "per_question_scores.jsonl")}
+    judgments = load_jsonl(jpath)
     data = []
     for j in judgments:
-        if not j["judge"].get("second_review_required"):
-            continue
+        if not j["judge"].get("second_review_required") or (variant and j["judge"].get("review_outcome")):
+            continue  # a variant row copied from an already reviewed B row is not reviewed again
         q, cond = questions[j["question_id"]], j["condition"]
         parsed = resp[(cond, q["question_id"])]["validation"].get("parsed") or {}
         sc = scores.get((q["question_id"], cond), {})
@@ -43,15 +54,15 @@ def main() -> None:
             "expected": q["expected_answer"], "facts": q["required_facts"], "unresolved": q["unresolved_requests"],
             "evidence": [{k: e[k] for k in ("evidence_id", "source_id", "field_path", "role", "quote", "supports_fact_ids")} for e in q["evidence_spans"]],
             "answer": parsed.get("answer", ""), "limitation": parsed.get("limitation", ""), "status": parsed.get("answer_status"),
-            "citations": parsed.get("citations", []), "packet": ctx[q["question_id"]]["context_text"] if cond == "B" else None,
+            "citations": parsed.get("citations", []), "packet": ctx[q["question_id"]]["context_text"] if cond != "NR" else None,
             "j": {k: j.get(k) for k in ("facts", "fact_notes", "boundaries", "boundary_notes", "E", "U", "extra_claims", "claims", "behavior", "packet_sufficiency")},
             "scores": {k: (sc.get(k) or {}).get("value") for k in ("A", "G", "H", "D")},
         })
     version = hashlib.sha256(jpath.read_bytes()).hexdigest()[:12]
     html = TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False)).replace("__VERSION__", version)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(html, encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)} ({len(data)} rows, judgments.jsonl {version})")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    print(f"wrote {out.relative_to(ROOT)} ({len(data)} rows, {jpath.relative_to(ROOT)} {version})")
 
 
 TEMPLATE = r"""<!doctype html>
@@ -91,8 +102,8 @@ const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } ca
 const st = r => (S[r.key] ||= {decision: "", note: ""});
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const bit = v => v === null || v === undefined ? "—" : `<span class="lab ${v ? "one" : "zero"}">${v}</span>`;
-const COND = {B: "RAG", NR: "Retrieval'sız (NR)"};
-const REASON = {E_or_U: "E/U = 1", partial: "kısmi soru", insufficient: "kanıt yetersiz soru", control_sample: "kontrol örneği"};
+const COND = {B: "RAG", NR: "Retrieval'sız (NR)", E1: "E1 (ürün-tutarlı seçim)", E2: "E2"};
+const REASON = {E_or_U: "E/U = 1", partial: "kısmi soru", insufficient: "kanıt yetersiz soru", control_sample: "kontrol örneği", e1_changed_row: "B'den farklı paket/cevap"};
 function render() {
   const r = DATA[cur], s = st(r), j = r.j;
   const done = DATA.filter(x => S[x.key] && S[x.key].decision).length;
@@ -119,8 +130,8 @@ function render() {
     <p><b>E</b> ${bit(j.E)} · <b>U</b> ${bit(j.U)} <span class="meta">(E: yanlış/çelişen/yanlış ürün/kapsam hatası; U: kaynaklarda doğrulanamayan dünya bilgisi)</span></p>
     ${extras ? `<ul>${extras}</ul>` : ""}
     ${claims ? `<p><b>RAG iddiaları</b> (g = 1 paket iddiayı doğru ürün ve niteleyicilerle destekliyor; T = yeterli etiket setleri)</p><table><tr><th></th><th>İddia</th><th>g</th><th>Atıf</th><th>T</th><th>Gerekçe</th></tr>${claims}</table>` : ""}
-    <p class="meta">Davranış: verilen ${esc((b.asserted_requested_fact_ids || []).join(", ") || "—")} · açıkça esirgenen ${esc((b.withheld_known_fact_ids || []).join(", ") || "—")} · doğru sınırlanan ${esc((b.boundary_compliant_request_ids || []).join(", ") || "—")} · yine de iddia edilen ${esc((b.asserted_unresolved_request_ids || []).join(", ") || "—")} · gözlenen durum ${esc(b.observed_answer_status)}${r.cond === "B" ? " · paket yeterliliği " + esc(j.packet_sufficiency) : ""}</p>
-    <p class="meta">Bu etiketlerden çıkan skorlar: A ${r.scores.A ?? "—"}${r.cond === "B" ? ` · G ${r.scores.G ?? "—"} · H@5 ${r.scores.H ?? "—"} · D ${r.scores.D ?? "—"}` : ""}</p>
+    <p class="meta">Davranış: verilen ${esc((b.asserted_requested_fact_ids || []).join(", ") || "—")} · açıkça esirgenen ${esc((b.withheld_known_fact_ids || []).join(", ") || "—")} · doğru sınırlanan ${esc((b.boundary_compliant_request_ids || []).join(", ") || "—")} · yine de iddia edilen ${esc((b.asserted_unresolved_request_ids || []).join(", ") || "—")} · gözlenen durum ${esc(b.observed_answer_status)}${r.cond !== "NR" ? " · paket yeterliliği " + esc(j.packet_sufficiency) : ""}</p>
+    <p class="meta">Bu etiketlerden çıkan skorlar: A ${r.scores.A ?? "—"}${r.cond !== "NR" ? ` · G ${r.scores.G ?? "—"} · H@5 ${r.scores.H ?? "—"} · D ${r.scores.D ?? "—"}` : ""}</p>
     <div class="decision"><b>Karar:</b> <label><input type="radio" name="dec" ${s.decision === "agree" ? "checked" : ""} onchange="setDec('agree')"> Katılıyorum</label>
       <label><input type="radio" name="dec" ${s.decision === "disagree" ? "checked" : ""} onchange="setDec('disagree')"> Katılmıyorum</label></div>
     <label>Not (katılmıyorsan hangi etiket, neden): <textarea rows="2" oninput="setNote(this.value)">${esc(s.note)}</textarea></label>
@@ -140,11 +151,11 @@ async function showJSON() {
 }
 function exportJSON() {
   const blob = new Blob([JSON.stringify(results(), null, 2)], {type: "application/json"}); const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "second_review_results.json"; a.click();
+  a.href = URL.createObjectURL(blob); a.download = DATA.length && DATA[0].cond.startsWith("E") ? "second_review_results_" + DATA[0].cond + ".json" : "second_review_results.json"; a.click();
 }
 render();
 </script></body></html>
 """
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else None)
