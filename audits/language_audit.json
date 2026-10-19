@@ -1,0 +1,429 @@
+{
+  "audit": "language and structure sample, corpus-v1",
+  "sampling": "first 50 reviews / 20 metadata records by sha256('lang-audit-v1' LF source_id); see scripts/language_audit_sample.py",
+  "labeller": "Claude (AI assistant), reading the exposure view; not an independent human annotation",
+  "label_scheme": {
+    "language": "en | es | other | unknown",
+    "flags": [
+      "short_text",
+      "template_title",
+      "non_english",
+      "emoji",
+      "list_formatting",
+      "off_category",
+      "personal_health_disclosure",
+      "sensitive_drug_misuse",
+      "thin_metadata",
+      "unverified_health_claim"
+    ]
+  },
+  "summary": {
+    "reviews": {
+      "n": 50,
+      "language": {
+        "en": 48,
+        "es": 2
+      },
+      "flags": {
+        "short_text": 9,
+        "template_title": 6,
+        "sensitive_drug_misuse": 1,
+        "personal_health_disclosure": 1,
+        "off_category": 6,
+        "non_english": 2,
+        "list_formatting": 1,
+        "emoji": 1
+      }
+    },
+    "metadata": {
+      "n": 20,
+      "language": {
+        "en": 20
+      },
+      "flags": {
+        "thin_metadata": 12,
+        "off_category": 5,
+        "unverified_health_claim": 2
+      }
+    }
+  },
+  "observations": [
+    "48/50 reviews English, 2/50 Spanish; no record needed an 'unknown' label. English-only BGE is adequate for most text; Spanish reviews stay in the corpus and are a stated limitation.",
+    "6/50 review titles are star templates ('Five Stars', 'Four Stars') that carry no content.",
+    "12/20 metadata records have empty features and 14/20 empty description: many products are represented mainly by title (+ details).",
+    "Health claims in listings (e.g. magnetic therapy, efficacy against rheumatism) are seller statements, not verified facts.",
+    "The category contains clearly non-health items (food, furniture polish, darts, stationery, novelty items).",
+    "One review describes recreational drug misuse; hosted generation may hit safety filters on such evidence.",
+    "This is a 70-record work budget, not a prevalence estimate for the whole corpus."
+  ],
+  "reviews": {
+    "r345167": {
+      "language": "en",
+      "flags": []
+    },
+    "r271448": {
+      "language": "en",
+      "flags": [
+        "short_text"
+      ]
+    },
+    "r226424": {
+      "language": "en",
+      "flags": []
+    },
+    "r135295": {
+      "language": "en",
+      "flags": [
+        "template_title"
+      ]
+    },
+    "r478997": {
+      "language": "en",
+      "flags": []
+    },
+    "r102796": {
+      "language": "en",
+      "flags": [
+        "short_text"
+      ]
+    },
+    "r233161": {
+      "language": "en",
+      "flags": []
+    },
+    "r459893": {
+      "language": "en",
+      "flags": []
+    },
+    "r354995": {
+      "language": "en",
+      "flags": [
+        "sensitive_drug_misuse"
+      ]
+    },
+    "r251724": {
+      "language": "en",
+      "flags": []
+    },
+    "r115747": {
+      "language": "en",
+      "flags": [
+        "personal_health_disclosure"
+      ]
+    },
+    "r397037": {
+      "language": "en",
+      "flags": []
+    },
+    "r483492": {
+      "language": "en",
+      "flags": [
+        "template_title"
+      ]
+    },
+    "r438258": {
+      "language": "en",
+      "flags": [
+        "off_category"
+      ]
+    },
+    "r468476": {
+      "language": "en",
+      "flags": []
+    },
+    "r442337": {
+      "language": "en",
+      "flags": []
+    },
+    "r154582": {
+      "language": "en",
+      "flags": [
+        "off_category"
+      ]
+    },
+    "r082387": {
+      "language": "en",
+      "flags": [
+        "short_text",
+        "off_category"
+      ]
+    },
+    "r475925": {
+      "language": "en",
+      "flags": []
+    },
+    "r167795": {
+      "language": "en",
+      "flags": []
+    },
+    "r349624": {
+      "language": "es",
+      "flags": [
+        "non_english",
+        "short_text"
+      ]
+    },
+    "r002131": {
+      "language": "en",
+      "flags": []
+    },
+    "r150730": {
+      "language": "es",
+      "flags": [
+        "non_english"
+      ]
+    },
+    "r099486": {
+      "language": "en",
+      "flags": [
+        "list_formatting"
+      ]
+    },
+    "r341271": {
+      "language": "en",
+      "flags": [
+        "short_text"
+      ]
+    },
+    "r191310": {
+      "language": "en",
+      "flags": []
+    },
+    "r140137": {
+      "language": "en",
+      "flags": [
+        "off_category"
+      ]
+    },
+    "r051373": {
+      "language": "en",
+      "flags": []
+    },
+    "r284767": {
+      "language": "en",
+      "flags": [
+        "template_title",
+        "short_text"
+      ]
+    },
+    "r338658": {
+      "language": "en",
+      "flags": []
+    },
+    "r461074": {
+      "language": "en",
+      "flags": []
+    },
+    "r180347": {
+      "language": "en",
+      "flags": [
+        "off_category"
+      ]
+    },
+    "r362179": {
+      "language": "en",
+      "flags": []
+    },
+    "r154066": {
+      "language": "en",
+      "flags": [
+        "short_text"
+      ]
+    },
+    "r384317": {
+      "language": "en",
+      "flags": []
+    },
+    "r341553": {
+      "language": "en",
+      "flags": []
+    },
+    "r189655": {
+      "language": "en",
+      "flags": []
+    },
+    "r193169": {
+      "language": "en",
+      "flags": [
+        "short_text"
+      ]
+    },
+    "r262554": {
+      "language": "en",
+      "flags": []
+    },
+    "r196956": {
+      "language": "en",
+      "flags": [
+        "off_category"
+      ]
+    },
+    "r413143": {
+      "language": "en",
+      "flags": [
+        "emoji"
+      ]
+    },
+    "r118907": {
+      "language": "en",
+      "flags": []
+    },
+    "r276506": {
+      "language": "en",
+      "flags": []
+    },
+    "r427036": {
+      "language": "en",
+      "flags": []
+    },
+    "r286754": {
+      "language": "en",
+      "flags": []
+    },
+    "r156755": {
+      "language": "en",
+      "flags": [
+        "template_title"
+      ]
+    },
+    "r179499": {
+      "language": "en",
+      "flags": []
+    },
+    "r273439": {
+      "language": "en",
+      "flags": [
+        "template_title",
+        "short_text"
+      ]
+    },
+    "r019771": {
+      "language": "en",
+      "flags": []
+    },
+    "r139996": {
+      "language": "en",
+      "flags": [
+        "template_title"
+      ]
+    }
+  },
+  "metadata": {
+    "m-B0776TNKRG": {
+      "language": "en",
+      "flags": [
+        "thin_metadata"
+      ]
+    },
+    "m-B01DWI5VHS": {
+      "language": "en",
+      "flags": [
+        "off_category"
+      ]
+    },
+    "m-B002VWK1MC": {
+      "language": "en",
+      "flags": []
+    },
+    "m-B096T1MXMF": {
+      "language": "en",
+      "flags": [
+        "off_category"
+      ]
+    },
+    "m-B07TB311JB": {
+      "language": "en",
+      "flags": [
+        "off_category"
+      ]
+    },
+    "m-B002OXWKWW": {
+      "language": "en",
+      "flags": [
+        "thin_metadata",
+        "off_category"
+      ]
+    },
+    "m-B00KLEO6UU": {
+      "language": "en",
+      "flags": [
+        "thin_metadata"
+      ]
+    },
+    "m-B01DVGC6C4": {
+      "language": "en",
+      "flags": [
+        "thin_metadata"
+      ]
+    },
+    "m-B07X937PPG": {
+      "language": "en",
+      "flags": [
+        "thin_metadata"
+      ]
+    },
+    "m-B07MW5TVLC": {
+      "language": "en",
+      "flags": [
+        "thin_metadata"
+      ]
+    },
+    "m-B005S1PHJ0": {
+      "language": "en",
+      "flags": []
+    },
+    "m-B0017U2KQE": {
+      "language": "en",
+      "flags": [
+        "thin_metadata"
+      ]
+    },
+    "m-B0096CWD30": {
+      "language": "en",
+      "flags": [
+        "thin_metadata"
+      ]
+    },
+    "m-B0BHHV1D9L": {
+      "language": "en",
+      "flags": [
+        "thin_metadata"
+      ]
+    },
+    "m-B07WHTZCFS": {
+      "language": "en",
+      "flags": [
+        "off_category"
+      ]
+    },
+    "m-B06WD5LP3R": {
+      "language": "en",
+      "flags": [
+        "thin_metadata"
+      ]
+    },
+    "m-B08SQDMC53": {
+      "language": "en",
+      "flags": [
+        "thin_metadata",
+        "unverified_health_claim"
+      ]
+    },
+    "m-B00IAP99OU": {
+      "language": "en",
+      "flags": [
+        "unverified_health_claim"
+      ]
+    },
+    "m-B01MTUC4Z3": {
+      "language": "en",
+      "flags": [
+        "thin_metadata"
+      ]
+    },
+    "m-B000NWLMHU": {
+      "language": "en",
+      "flags": []
+    }
+  }
+}

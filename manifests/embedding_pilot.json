@@ -12,50 +12,50 @@
     "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
     "dim": 768,
     "max_seq_length": 512,
-    "load_seconds": 27.2
+    "load_seconds": 0.9
   },
   "review_token_lengths_bge": {
-    "reviews": 25356,
-    "median": 33.0,
-    "p90": 111,
-    "p99": 319,
-    "max": 2304,
-    "share_over_320": 0.0099,
-    "share_over_512": 0.0026
+    "reviews": 25000,
+    "median": 32.0,
+    "p90": 104,
+    "p99": 298,
+    "max": 2354,
+    "share_over_320": 0.0086,
+    "share_over_512": 0.0018
   },
   "throughput_texts_per_s": {
     "sample_size": 512,
-    "note": "review title+text, untruncated except model max 512",
+    "note": "review exposure title+text (norm-v1 + exposure-v1), untruncated except model max 512",
     "cpu": {
-      "16": 112.1,
-      "32": 96.5,
-      "64": 66.4
+      "16": 106.3,
+      "32": 89.3,
+      "64": 65.8
     },
     "mps": {
-      "16": 208.7,
-      "32": 209.1,
-      "64": 153.8
+      "16": 205.0,
+      "32": 201.7,
+      "64": 147.1
     }
   },
-  "cpu_mps_min_cosine_agreement": 0.9999998211860657,
+  "cpu_mps_min_cosine_agreement": 0.9999998807907104,
   "lancedb_smoke": {
     "reopen_ok": true,
     "exact_self_retrieval_top1": "20/20",
     "example_query_top3": [
       [
-        "r027912",
-        0.589,
-        "Love this product\nLove this product !  I take it in the afternoon and it helps m"
+        "r259029",
+        0.608,
+        "Feel better overnight.\nI've used this for years, and it has helped me overcome c"
       ],
       [
-        "r358011",
-        0.568,
-        "Works!\nGreat product! Helped to suppress my appetite and gave me extra energy. I"
+        "r029190",
+        0.566,
+        "Good, All Natural Sleep aid. Works for me within 20 min.\nI'm not an insomniac or"
       ],
       [
-        "r019651",
-        0.565,
-        "Good quality supplement\nThis supplement which is used for digestive issues is ve"
+        "r341736",
+        0.56,
+        "This Substance could be Allergic to some people.\nTook one Capsule - caused Immen"
       ]
     ]
   }

@@ -9,9 +9,10 @@ The work will cover data preparation, retrieval, answer generation, and evaluati
 Stage 1 is in progress:
 
 - [x] Stack chosen and verified (LanceDB, BGE-base-en-v1.5, gemini-3.5-flash-lite, uv). See [docs/DECISIONS.md](docs/DECISIONS.md).
-- [x] Raw data downloaded and hashed; product-level corpus frozen (25,356 reviews, 3,134 products).
+- [x] Raw data downloaded and hashed; corpus-v1 frozen with review-level hash sampling (25,000 reviews, 11,794 products, 100% metadata match). Policy: [docs/data_policy.md](docs/data_policy.md).
 - [x] Embedding and LanceDB pilot run on the development machine.
-- [ ] Document builder, full index, Gemini smoke test.
+- [x] Gemini free-tier smoke test passed (gemini-3.5-flash-lite).
+- [ ] Document builder and full index.
 - [ ] Evaluation set, baselines, experiments, report.
 
 Decisions and their chronology are in [RESEARCH_LOG.md](RESEARCH_LOG.md).
@@ -31,16 +32,19 @@ On Linux the lockfile installs CPU-only torch wheels.
 
 ```bash
 uv run python scripts/download_data.py      # ~93 MB into data/raw/, verifies SHA-256 against manifests/raw_sources.json
-uv run python -m rag_assessment.corpus      # writes data/corpus/*.jsonl and manifests/corpus_manifest.json
+uv run python -m rag_assessment.corpus      # writes data/corpus/*.jsonl + manifests, fails unless every hard gate passes
 ```
 
-The corpus build is deterministic; the resulting file hashes must match `manifests/corpus_manifest.json`.
+The build is deterministic: the `corpus_fingerprint` in `manifests/corpus_manifest.json` and every file
+digest listed there must match after a rebuild. The rules are in [docs/data_policy.md](docs/data_policy.md).
 
 Optional diagnostics:
 
 ```bash
-uv run python scripts/profile_data.py       # raw-data statistics, manifests/data_profile.json
-uv run python scripts/pilot_embedding.py    # CPU/MPS throughput + LanceDB smoke, manifests/embedding_pilot.json
+uv run python scripts/sampling_comparison.py    # evidence for the sampling decision, manifests/sampling_comparison.json
+uv run python scripts/language_audit_sample.py  # prints the 50+20 audit sample; labels in audits/language_audit.json
+uv run python scripts/pilot_embedding.py        # CPU/MPS throughput + LanceDB smoke, manifests/embedding_pilot.json
+uv run python scripts/gemini_smoke.py           # 5 live Gemini calls (needs GEMINI_API_KEY), output under runs/
 ```
 
 ## Data and credentials

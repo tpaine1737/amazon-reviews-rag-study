@@ -57,4 +57,28 @@ Lost in the Middle (arXiv:2307.03172), ALCE (EMNLP 2023).
   `thinking_level=LOW` was accepted but no thought tokens were reported.
 - API calls so far: Gemini 5 (smoke), OpenCode Zen 1 (rejected probe).
 
+## 2026-10-19 — Stage 2: data selection, preprocessing and corpus freeze
+
+**Input:** Stage 2 data research report (GPT 6, [docs/stage2-data-research-report-tr.md](docs/stage2-data-research-report-tr.md)),
+written without downloading the data. Its open schema questions were answered from the raw files
+first: uniform 10-field schema, `timestamp` in ms, `helpful_vote` (no alias), no duplicate keys or
+NaN, one metadata row per parent.
+
+**Conflict re-decided:** the report proposed review-level sampling, contradicting the Stage 1
+product-level corpus. Measured on the same universe (`manifests/sampling_comparison.json`):
+review-level hash gives 11,794 products, 1,821 with ≥3 reviews, largest product 0.7%; the Stage 1
+corpus had 3,134 products, 1,358 with ≥3 reviews, largest 6.0% (another product-level draw: 11.4%).
+The Stage 1 claim that review-level sampling leaves too few multi-review products was overstated.
+User chose review-level SHA-256 sampling (seed 42, 25,000 + 5,000 reserve).
+
+**Other decisions (user):** report's canonical contract with short IDs (raw + norm-v1 + exposure-v1
+views, field statuses, stream-SHA locators, exact-byte dedup with byte-verified aliases, membership
+lists, fingerprinted manifest); mask URLs/e-mails/phones in the hosted view; run the 50+20
+language audit. Exact-byte dedup finds 5,130 duplicates vs 5,131 with the Stage 1 field-tuple rule.
+
+**Result:** corpus-v1 frozen, fingerprint `2a0795d2…`, all hard gates pass, rebuild byte-identical.
+25,000 reviews, 11,794 products, 100% metadata match, 0 exclusions, 20 reviews and 11 metadata
+records masked. Audit: 48/50 English reviews, 6/50 star-template titles, thin metadata for most
+products, `categories` empty everywhere. Embedding pilot re-run on corpus-v1: MPS ~200 texts/s.
+
 No evaluation questions, baseline runs, hypotheses or predictions yet.

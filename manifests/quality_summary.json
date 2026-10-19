@@ -1,0 +1,214 @@
+{
+  "policy_version": "corpus-policy-v1",
+  "record_accounting_reviews": {
+    "physical_lines": 494121,
+    "exact_duplicate_occurrences": 5130,
+    "eligible_unique": 488991,
+    "nonblank": 494121,
+    "initial_selected": 25000,
+    "reserve": 5000,
+    "pre_freeze_rejected": 0,
+    "promoted_from_reserve": 0,
+    "final_retained": 25000
+  },
+  "record_accounting_metadata": {
+    "physical_lines": 60293,
+    "parsed_objects": 60293
+  },
+  "hard_gates": {
+    "raw_archive_sha256_matches_manifest": true,
+    "no_unresolved_metadata_conflicts": true,
+    "review_stream_stable_between_passes": true,
+    "duplicate_aliases_byte_identical": true,
+    "record_accounting_balances": true,
+    "final_reviews_at_least_25000": true,
+    "review_rows_not_duplicated_by_join": true,
+    "no_source_id_collisions": true,
+    "all_metadata_links_resolve": true,
+    "metadata_links_same_parent": true
+  },
+  "coverage": {
+    "review_level_metadata_match": {
+      "numerator": 25000,
+      "denominator": 25000
+    },
+    "parent_level_metadata_match": {
+      "numerator": 11794,
+      "denominator": 11794
+    },
+    "parents_with_descriptive_metadata": {
+      "numerator": 11692,
+      "denominator": 11794
+    },
+    "metadata_conflict_parents": 0,
+    "variant_asin_available": {
+      "numerator": 25000,
+      "denominator": 25000
+    }
+  },
+  "product_depth": {
+    "parents": 11794,
+    "parents_with_2plus": 3578,
+    "parents_with_3plus": 1821,
+    "parents_with_5plus": 796,
+    "parents_with_10plus": 275,
+    "largest_parent_reviews": 170,
+    "largest_parent_share": 0.0068,
+    "top10_parent_share": 0.0475,
+    "review_targets": {
+      "at_least_1000_parents": true,
+      "at_least_40_parents_with_metadata_and_3_reviews": true,
+      "parents_with_metadata_and_3_reviews": 1821
+    }
+  },
+  "review_field_status": {
+    "title": {
+      "present": 25000
+    },
+    "text": {
+      "present": 24989,
+      "empty": 11
+    },
+    "rating": {
+      "valid": 25000
+    },
+    "timestamp": {
+      "valid": 25000
+    },
+    "helpful_vote": {
+      "valid": 25000
+    },
+    "verified_purchase": {
+      "valid": 25000
+    },
+    "asin": {
+      "valid": 25000
+    },
+    "user_id": {
+      "present": 25000
+    }
+  },
+  "metadata_field_status": {
+    "title": {
+      "present": 11792,
+      "empty": 2
+    },
+    "store": {
+      "present": 11386,
+      "null": 408
+    },
+    "features": {
+      "present": 3664,
+      "empty": 8130
+    },
+    "description": {
+      "present": 3522,
+      "empty": 8272
+    },
+    "details": {
+      "present": 11630,
+      "empty": 164
+    },
+    "categories": {
+      "empty": 11794
+    },
+    "price": {
+      "valid": 2602,
+      "null": 9192
+    },
+    "average_rating": {
+      "valid": 11794
+    },
+    "rating_number": {
+      "valid": 11794
+    },
+    "details.Brand": {
+      "present": 6931,
+      "absent": 4863
+    }
+  },
+  "review_distributions": {
+    "rating": {
+      "1.0": 3558,
+      "2.0": 1438,
+      "3.0": 1853,
+      "4.0": 2909,
+      "5.0": 15242
+    },
+    "review_date_min": "2003-05-30",
+    "review_date_max": "2023-09-05",
+    "review_date_unknown": 0,
+    "year": {
+      "2003": 2,
+      "2005": 6,
+      "2006": 3,
+      "2007": 9,
+      "2008": 22,
+      "2009": 32,
+      "2010": 74,
+      "2011": 103,
+      "2012": 200,
+      "2013": 488,
+      "2014": 917,
+      "2015": 1667,
+      "2016": 2782,
+      "2017": 2877,
+      "2018": 2600,
+      "2019": 2932,
+      "2020": 3935,
+      "2021": 3582,
+      "2022": 2207,
+      "2023": 562
+    },
+    "verified_purchase_true": 22579,
+    "helpful_vote_positive": 7047,
+    "title_only": 11,
+    "normalized_words": {
+      "median": 24.0,
+      "p90": 84,
+      "p99": 239,
+      "max": 1879
+    }
+  },
+  "normalization_changes_review_fields": {
+    "whitespace": 5467,
+    "html_block_tags": 2067,
+    "html_unescape": 314
+  },
+  "exposure_masking": {
+    "review_masks_by_type": {
+      "URL": 21,
+      "PHONE": 1,
+      "EMAIL": 3
+    },
+    "reviews_with_masks": 20,
+    "masked_review_ids": [
+      "r040479",
+      "r046091",
+      "r049792",
+      "r055522",
+      "r059865",
+      "r072829",
+      "r098440",
+      "r179868",
+      "r187954",
+      "r236414",
+      "r252106",
+      "r275241",
+      "r336272",
+      "r349584",
+      "r367449",
+      "r386896",
+      "r411913",
+      "r429218",
+      "r472702",
+      "r477930"
+    ],
+    "metadata_masks_by_type": {
+      "URL": 8,
+      "PHONE": 4
+    },
+    "metadata_records_with_masks": 11
+  },
+  "metadata_records": 11794
+}

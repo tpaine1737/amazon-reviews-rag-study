@@ -1,0 +1,39 @@
+{
+  "universe": {
+    "eligible_unique_reviews": 488991,
+    "parents": 60274
+  },
+  "A_review_level_sha256 (adopted)": {
+    "reviews": 25000,
+    "parents": 11794,
+    "parents_2plus": 3578,
+    "parents_3plus": 1821,
+    "parents_5plus": 796,
+    "parents_10plus": 275,
+    "parents_with_metadata_and_3plus": 1821,
+    "largest_parent_share": 0.0068,
+    "top10_parent_share": 0.0475
+  },
+  "B_product_level_random_shuffle (stage-1 corpus)": {
+    "reviews": 25356,
+    "parents": 3134,
+    "parents_2plus": 1892,
+    "parents_3plus": 1358,
+    "parents_5plus": 876,
+    "parents_10plus": 440,
+    "parents_with_metadata_and_3plus": 1358,
+    "largest_parent_share": 0.0599,
+    "top10_parent_share": 0.1947
+  },
+  "C_product_level_sha256": {
+    "reviews": 25005,
+    "parents": 3075,
+    "parents_2plus": 1814,
+    "parents_3plus": 1309,
+    "parents_5plus": 791,
+    "parents_10plus": 411,
+    "parents_with_metadata_and_3plus": 1309,
+    "largest_parent_share": 0.1139,
+    "top10_parent_share": 0.2676
+  }
+}

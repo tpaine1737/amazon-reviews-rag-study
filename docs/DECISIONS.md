@@ -74,56 +74,80 @@ A new dedicated AI Studio project `aimultiple-rag` (Free tier, no billing) holds
 (`rag-assessment`), so the per-project quota is not shared with the account's other apps. The
 account's only billed project (Appicon, Tier 1) is not used.
 
-## Corpus: product-level sampling (deviation from the report)
+## Corpus: review-level hash sampling (corpus-v1, Stage 2)
 
-The report proposed review-level reservoir sampling. Profiling the raw data showed that with
-488,990 valid reviews over 60,274 products (median 2 reviews/product, 40% with a single review),
-a uniform 25K review sample would spread over ~11,800 products with ~2.1 reviews each. That makes
-questions about what reviewers of one product report, disagreements between reviewers, or
-comparisons hard to build and verify.
+Policy `corpus-policy-v1`, full text in [data_policy.md](data_policy.md); implemented in
+`src/rag_assessment/corpus.py`; fingerprint and hard gates in
+[`manifests/corpus_manifest.json`](../manifests/corpus_manifest.json).
 
-Decision (confirmed by the user): **product-level sampling, no per-product cap.**
+| Decision (all confirmed by the user) | Value |
+|---|---|
+| Sampling unit | Review (every eligible, exact-byte-unique raw line) |
+| Order | SHA-256 priority of `namespace LF category LF seed LF raw_fingerprint LF`, ascending |
+| Namespace / seed | `aimultiple-stage2-review-sampling-v1` / `42` |
+| Corpus / reserve | First 25,000 / next 5,000 (reserve is not part of the corpus; 0 promotions) |
+| Caps or quotas | None (product, rating, date, helpfulness, verified) |
+| Eligibility | Strict UTF-8 JSON object (no duplicate keys, no NaN); usable `parent_asin`; non-empty norm-v1 title or text |
+| Dedup | Exact bytes of the physical line minus its terminal newline; smallest line kept, aliases recorded and byte-verified |
+| Metadata | Left lookup on `parent_asin`, links stored as `metadata_source_ids`; no row duplication |
+| Canonical record | Raw object unchanged + norm-v1 view + exposure-v1 view + field statuses + typed fields + locator (stream SHA-256, 1-based line) + raw fingerprint |
+| Hosted exposure | URLs, e-mails and phone numbers masked as `[URL]`/`[EMAIL]`/`[PHONE]` in the exposure view only |
+| Source IDs | `r{1-based line:06d}` (generated, not an Amazon ID) and `m-{parent_asin}` |
 
-- Valid review: non-empty `text` or `title` (all 494,121 raw lines qualify).
-- Exact duplicates on `(user_id, asin, timestamp, rating, title, text)` are removed (5,131); the
-  first occurrence is kept and the later raw line numbers are stored as provenance.
-- Sorted `parent_asin` list shuffled with seed 42; products taken whole until ≥ 25,000 reviews.
-- Metadata joined on `review.parent_asin = metadata.parent_asin` (one metadata row per parent in
-  this file, so the join cannot duplicate rows).
-
-Result (frozen, hashes in [`manifests/corpus_manifest.json`](../manifests/corpus_manifest.json)):
+Result (corpus fingerprint `2a0795d2…`, all ten hard gates PASS, rebuild is byte-identical):
 
 | | Value |
 |---|---:|
-| Reviews | 25,356 |
-| Products (parent_asin) | 3,134 |
-| Metadata records | 3,134 (0 reviews without metadata) |
-| Products with 1 review / ≥10 reviews | 1,242 / 440 |
-| Largest product share | 6.0% (`B072NHL9JQ`, 1,520 reviews) |
-| Top-10 products share | 19.5% |
+| Raw review lines / exact-byte duplicates / eligible unique | 494,121 / 5,130 / 488,991 |
+| Exclusions (parse, parent, empty text) | 0 |
+| Reviews / products / metadata records | 25,000 / 11,794 / 11,794 |
+| Review- and parent-level metadata match | 100% / 100% |
+| Products with ≥3 / ≥10 reviews | 1,821 / 275 |
+| Largest product / top-10 share | 0.7% / 4.8% |
+| Review dates | 2003-05-30 … 2023-09-05 (0 unknown) |
+| Ratings 1/2/3/4/5 | 3,558 / 1,438 / 1,853 / 2,909 / 15,242 |
+| Masked reviews / metadata records | 20 / 11 |
 
-Caps of 500/300/200/100 reviews per product were evaluated and rejected by the user in favour of
-keeping each sampled product's full review set. The popularity skew is a known property of the
-corpus and a candidate weakness to investigate later.
+### Why the Stage 1 product-level corpus was replaced
 
-### Corrections and data facts found while profiling
+The Stage 2 data report recommended review-level sampling. Measuring the three options on the same
+eligible universe ([`manifests/sampling_comparison.json`](../manifests/sampling_comparison.json))
+showed that the Stage 1 argument ("review-level sampling leaves too few products with several
+reviews") was overstated:
 
-- **The dataset's reviews are not the product's full Amazon rating population.** For sampled
-  products the number of reviews in the dataset is a median 32% of metadata `rating_number`, and
-  the mean dataset rating differs from metadata `average_rating` by a median 0.33 stars (products
-  with ≥10 reviews). Questions must never treat the two as interchangeable. One product
-  (`B072NHL9JQ`) has more dataset reviews (1,520) than its `rating_number` (464).
-- Metadata is sparse: `price` 17%, `features` 27%, `description` 30%, `details.Brand` 51%,
-  `store` 96%, `details` 98%, `title` 100%. There is no top-level `brand` field. Review+metadata
-  questions have to be built around fields that actually exist.
-- `timestamp` is Unix epoch milliseconds.
-- The category is noisy (it includes e.g. wedding napkins, dog clippers and trash bags).
+| | Review-level hash (adopted) | Product-level shuffle (Stage 1) | Product-level hash |
+|---|---:|---:|---:|
+| Products | 11,794 | 3,134 | 3,075 |
+| Products with ≥3 reviews | **1,821** | 1,358 | 1,309 |
+| Products with ≥10 reviews | 275 | **440** | 411 |
+| Largest product share | **0.7%** | 6.0% | 11.4% |
+| Top-10 share | **4.8%** | 19.5% | 26.8% |
 
-### Source identifiers
+Product-level sampling concentrates the corpus on whichever large products are drawn (a different
+draw puts 11.4% of reviews on one product), and `random.shuffle` is not guaranteed stable across
+Python versions. The user chose review-level hash sampling before any question, index or baseline
+existed, so nothing downstream had to be redone.
 
-- Review: `r{raw_line:06d}` (0-based line in the raw reviews file whose SHA-256 is recorded).
-- Metadata: `m-{parent_asin}`.
-- All raw fields are kept unchanged in `data/corpus/*.jsonl`.
+### Data facts
+
+- Schema is uniform: all 494,121 review lines have exactly `asin, helpful_vote, images,
+  parent_asin, rating, text, timestamp, title, user_id, verified_purchase` with consistent types;
+  `timestamp` is epoch milliseconds; there is no `sort_timestamp` / `helpful_votes` alias. Strict
+  parsing found no duplicate keys or non-finite numbers. Metadata has one row per `parent_asin`.
+- HTML remnants are common: norm-v1 removed `<br>`-type tags in 2,067 review fields and unescaped
+  entities in 314; whitespace changed in 5,467.
+- Metadata is thin for many products: `features` present for 31%, `description` 30%, `price` 22%,
+  `details.Brand` 59%, `store` 97%, `details` 99%; **`categories` is empty for every record**.
+  102 of 11,794 products have no descriptive field beyond the title.
+- **Dataset reviews are not the product's full Amazon rating population** (measured on the Stage 1
+  sample): dataset review counts are a median 32% of metadata `rating_number`, and mean ratings
+  differ from `average_rating` by a median 0.33 stars. Questions must never treat them as the same.
+- Language/structure audit of 50 reviews + 20 metadata records
+  ([`audits/language_audit.json`](../audits/language_audit.json), labelled by Claude): 48/50
+  reviews English, 2/50 Spanish; 6/50 titles are star templates ("Five Stars"); 12/20 metadata
+  records have no features; listings contain unverified health claims; the category includes
+  non-health items; one review describes recreational drug misuse (possible hosted safety-filter
+  trigger).
 
 ## Embedding pilot on this machine
 
@@ -132,26 +156,34 @@ Apple M5, 16 GB RAM, macOS 27.0.1, Python 3.12.14, torch 2.14.1
 
 | Backend | batch 16 | batch 32 | batch 64 |
 |---|---:|---:|---:|
-| CPU (texts/s) | 112 | 97 | 66 |
-| MPS (texts/s) | 209 | 209 | 154 |
+| CPU (texts/s) | 106 | 89 | 66 |
+| MPS (texts/s) | 205 | 202 | 147 |
 
-CPU and MPS embeddings agree (min cosine 0.9999998). Decision: **MPS, batch 32** for indexing
-(CPU stays the fallback in a clean environment; saved vectors and outputs are the evidence).
+Re-run on corpus-v1 (exposure view of title+text). CPU and MPS embeddings agree (min cosine
+0.9999999). Decision: **MPS, batch 32** for indexing (CPU stays the fallback in a clean
+environment; saved vectors and outputs are the evidence).
 
-BGE token lengths of review title+text: median 33, p90 111, p99 319, max 2,304. Only 0.99% of
-reviews exceed 320 tokens and 0.26% exceed 512, so the planned 320-token chunking touches ~250
-reviews. With ~29K documents the full embedding pass should take a few minutes on MPS.
+BGE token lengths of review title+text: median 32, p90 104, p99 298, max 2,354. Only 0.86% of
+reviews exceed 320 tokens and 0.18% exceed 512, so the planned 320-token chunking touches ~215
+reviews. With 25,000 reviews + 11,794 metadata documents (~37K documents before chunking) the full
+embedding pass should take about 3–4 minutes on MPS.
 
 ## Not decided yet
 
-- Document builder details (identity header, metadata field rendering, chunk overlap) — the report's
-  starting values (320-token body, ≤64-token identity header, 40-token overlap) are the default.
-- Gemini quota check and smoke requests (needs the user's `GEMINI_API_KEY` in `.env`).
+- Document builder details (identity header, metadata field rendering, chunk overlap) — the Stage 1
+  report's starting values (320-token body, ≤64-token identity header, 40-token overlap) are the
+  default; template titles such as "Five Stars" may be worth handling there.
 - Who annotates answers and claims (human, assisted, or saved LLM-judge verdicts).
+- Whether the question split is product-disjoint (optional per the Stage 2 report).
+- How much source evidence the assessment ZIP carries: the dataset has no explicit redistribution
+  licence, so the plan is checksum-verified rebuild + the evidence passages used in saved outputs.
 
 ## AI assistance disclosure
 
-- The Stage 1 technology research report was generated with GPT 6 at the user's request.
+- The Stage 1 technology research report and the Stage 2 data research report were generated with
+  GPT 6 at the user's request ([stage 1](stage1-research-report-tr.md),
+  [stage 2](stage2-data-research-report-tr.md)).
+- The 50+20 language audit labels were assigned by Claude, not by an independent human annotator.
 - The task breakdown was reviewed with Codex.
 - Verification of the report, the data profiling, and the code in this repository were produced
   with Claude Code (Claude Opus 5.5); every decision above was confirmed by the user.

@@ -33,7 +33,8 @@ OUT = ROOT / "manifests/embedding_pilot.json"
 
 
 def review_text(r: dict) -> str:
-    return f"{(r.get('title') or '').strip()}\n{(r.get('text') or '').strip()}".strip()
+    e = r["exposure"]
+    return f"{e['title']}\n{e['text']}".strip()
 
 
 def time_encode(model: SentenceTransformer, texts: list[str], batch_size: int) -> tuple[float, np.ndarray]:
@@ -103,7 +104,7 @@ def main() -> None:
             "share_over_320": round(sum(l > 320 for l in lengths) / len(lengths), 4),
             "share_over_512": round(sum(l > 512 for l in lengths) / len(lengths), 4),
         },
-        "throughput_texts_per_s": {"sample_size": SAMPLE_SIZE, "note": "review title+text, untruncated except model max 512", **results},
+        "throughput_texts_per_s": {"sample_size": SAMPLE_SIZE, "note": "review exposure title+text (norm-v1 + exposure-v1), untruncated except model max 512", **results},
         "cpu_mps_min_cosine_agreement": agreement,
         "lancedb_smoke": {"reopen_ok": True, "exact_self_retrieval_top1": f"{self_hits}/20", "example_query_top3": [[t["source_id"], round(1 - t["_distance"], 3), t["text"][:80]] for t in top]},
     }

@@ -61,25 +61,27 @@ def load_corpus() -> tuple[dict[str, list[dict]], dict[str, dict]]:
     by_product: dict[str, list[dict]] = defaultdict(list)
     for line in (ROOT / "data/corpus/reviews.jsonl").open():
         r = json.loads(line)
-        by_product[r["parent_asin"]].append(r)
+        by_product[r["raw"]["parent_asin"]].append(r)
     meta = {}
     for line in (ROOT / "data/corpus/metadata.jsonl").open():
         m = json.loads(line)
-        meta[m["parent_asin"]] = m
+        meta[m["raw"]["parent_asin"]] = m
     return by_product, meta
 
 
 def review_block(r: dict) -> str:
-    body = f"{(r.get('title') or '').strip()}. {(r.get('text') or '').strip()}"[:600]
-    return f"[{r['source_id']}] (review, rating {r['rating']:.0f}/5) {body}"
+    e = r["exposure"]
+    body = f"{e['title']}. {e['text']}"[:600]
+    return f"[{r['source_id']}] (review, rating {r['typed']['rating']:.0f}/5) {body}"
 
 
 def meta_block(m: dict) -> str:
-    parts = [f"title: {m['title']}"]
-    if m.get("store"):
-        parts.append(f"store: {m['store']}")
-    if m.get("features"):
-        parts.append("features: " + "; ".join(m["features"])[:400])
+    e = m["exposure"]
+    parts = [f"title: {e.get('title', '')}"]
+    if e.get("store"):
+        parts.append(f"store: {e['store']}")
+    if e.get("features"):
+        parts.append("features: " + "; ".join(e["features"])[:400])
     return f"[{m['source_id']}] (product listing) " + " | ".join(parts)
 
 
@@ -87,12 +89,12 @@ def build_requests() -> list[dict]:
     by_product, meta = load_corpus()
     rng = random.Random(42)
     mid = sorted(p for p, rs in by_product.items() if 8 <= len(rs) <= 30)
-    mixed = [p for p in mid if {1.0, 5.0} <= {r["rating"] for r in by_product[p]}]
+    mixed = [p for p in mid if {1.0, 5.0} <= {r["typed"]["rating"] for r in by_product[p]}]
     p1, p2 = rng.choice(mid), rng.choice(mixed)
     r1 = sorted(by_product[p1], key=lambda r: r["source_id"])[:4]
-    r2 = sorted(by_product[p2], key=lambda r: (r["rating"], r["source_id"]))
+    r2 = sorted(by_product[p2], key=lambda r: (r["typed"]["rating"], r["source_id"]))
     r2 = r2[:2] + r2[-2:]
-    t1 = meta[p1]["title"][:80]
+    t1 = meta[p1]["exposure"]["title"][:80]
 
     def rag(question: str, blocks: list[str]) -> dict:
         prompt = "Evidence:\n" + "\n".join(blocks) + f"\n\nQuestion: {question}"
