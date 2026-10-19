@@ -1,0 +1,125 @@
+{
+  "note": "commits (git, +03:00) and run starts (UTC) in time order",
+  "events": [
+    {
+      "time": "2026-10-19T08:19:50+03:00",
+      "kind": "commit",
+      "ref": "7c9d3aa",
+      "event": "Initialize assessment README and Python gitignore"
+    },
+    {
+      "time": "2026-10-19T09:27:31+03:00",
+      "kind": "commit",
+      "ref": "4a9fda4",
+      "event": "Stage 1: verified stack, frozen product-level corpus, embedding pilot"
+    },
+    {
+      "time": "2026-10-19T10:06:20+03:00",
+      "kind": "commit",
+      "ref": "b64a02e",
+      "event": "Switch generator to gemini-3.5-flash-lite; add Gemini smoke test"
+    },
+    {
+      "time": "2026-10-19T10:21:58+03:00",
+      "kind": "commit",
+      "ref": "b4a34f5",
+      "event": "Stage 2: freeze corpus-v1 with review-level hash sampling"
+    },
+    {
+      "time": "2026-10-19T11:31:08+03:00",
+      "kind": "commit",
+      "ref": "374c5b4",
+      "event": "Stage 3-4: dense RAG baseline with evidence packets and parity prompts"
+    },
+    {
+      "time": "2026-10-19T12:46:03+03:00",
+      "kind": "commit",
+      "ref": "420e0d5",
+      "event": "Stage 5: draft evaluation set before blind review"
+    },
+    {
+      "time": "2026-10-19T17:16:02+03:00",
+      "kind": "commit",
+      "ref": "9010b3b",
+      "event": "Stage 6-7: metric spec, scorer, validity suite and gated dev-baseline runner"
+    },
+    {
+      "time": "2026-10-19T17:38:43+03:00",
+      "kind": "commit",
+      "ref": "e67c7eb",
+      "event": "Stage 5: blind second pass applied, eval-v1 frozen"
+    },
+    {
+      "time": "2026-10-19T14:40:52+00:00",
+      "kind": "run",
+      "ref": "dev-baseline-20261019T144052Z",
+      "event": "Dev baseline run (B + NR)"
+    },
+    {
+      "time": "2026-10-19T18:07:23+03:00",
+      "kind": "commit",
+      "ref": "fe7d8b2",
+      "event": "Stage 7: dev baseline run, judgements and second review"
+    },
+    {
+      "time": "2026-10-19T19:27:21+03:00",
+      "kind": "commit",
+      "ref": "73b264c",
+      "event": "Stage 8: observed weakness, four hypotheses and E1 pre-registration"
+    },
+    {
+      "time": "2026-10-19T16:29:41+00:00",
+      "kind": "run",
+      "ref": "e1-dev-20261019T162941Z",
+      "event": "E1 run (dev)"
+    },
+    {
+      "time": "2026-10-19T19:39:39+03:00",
+      "kind": "commit",
+      "ref": "6f47490",
+      "event": "Experiment 1: product-coherent selection on dev; E2 registered"
+    },
+    {
+      "time": "2026-10-19T16:40:27+00:00",
+      "kind": "run",
+      "ref": "e2-dev-20261019T164027Z",
+      "event": "E2 run (dev)"
+    },
+    {
+      "time": "2026-10-19T19:49:44+03:00",
+      "kind": "commit",
+      "ref": "3080800",
+      "event": "Experiment 2 on dev; approach fixed (E1); final test protocol registered"
+    },
+    {
+      "time": "2026-10-19T16:51:18+00:00",
+      "kind": "run",
+      "ref": "final-test-20261019T165118Z",
+      "event": "Final test run"
+    },
+    {
+      "time": "2026-10-19T20:09:52+03:00",
+      "kind": "commit",
+      "ref": "59f7a1d",
+      "event": "Final test: B, NR, E1, E2 on the 20 held-out questions"
+    },
+    {
+      "time": "2026-10-19T20:15:00+03:00",
+      "kind": "commit",
+      "ref": "2ae17b7",
+      "event": "Report: baseline, product-identity weakness, two experiments and the held-out test"
+    },
+    {
+      "time": "2026-10-19T20:33:03+03:00",
+      "kind": "commit",
+      "ref": "420c524",
+      "event": "Evidence snapshot: recompute every metric without the corpus download"
+    },
+    {
+      "time": "2026-10-19T20:36:55+03:00",
+      "kind": "commit",
+      "ref": "b2ca84c",
+      "event": "REPORT: close the gaps found against the task file"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 # Report — A dense RAG pipeline over Amazon Health & Personal Care reviews: baseline, a product-identity weakness, two experiments and a held-out test
 
 All numbers below are recomputed from saved outputs with no new model calls (see
-[Reproducing the numbers](#22-reproducing-the-numbers)). The chronology of every decision is in
+[Reproducing the numbers](#22-reproducing-the-numbers)). A one-page visual summary is in
+[results/index.html](results/index.html); open it locally in a browser. The chronology of every decision is in
 [RESEARCH_LOG.md](RESEARCH_LOG.md), and the decision records are in
 [docs/DECISIONS.md](docs/DECISIONS.md).
 
@@ -87,6 +88,8 @@ to be met** ([section 21](#21-incomplete-work)).
 
 The details are in [section 24](#24-ai-assistance-and-reused-code).
 
+![Decision chronology: commits and model runs. Each registration commit precedes the run it describes](figures/fig8_timeline.svg)
+
 ## 3. Data and corpus (corpus-v1)
 
 - **Source:** Amazon Reviews 2023, *Health_and_Personal_Care* (McAuley Lab). The raw review and
@@ -111,7 +114,11 @@ The details are in [section 24](#24-ai-assistance-and-reused-code).
     evaluation uses, enough to recompute every metric
     ([evaluation/evidence_snapshot/](evaluation/evidence_snapshot/)).
 
+![Corpus: sampling comparison, reviews per product, and the chunk mix including the 2,524 title-less metadata chunks](figures/fig7_corpus.svg)
+
 ## 4. System and architectural choices
+
+![Pipeline: documents, BGE embedding, LanceDB exact search, selection, packing and generation; the experiments change only the selection step](figures/fig9_pipeline.svg)
 
 | Stage | Baseline B |
 |---|---|
@@ -317,6 +324,8 @@ Counterexamples:
 - No dev question loses evidence in packing (H = D everywhere).
 - No dev question has a sufficient packet and still misses a fact.
 
+![Identity weakness: the stage where evidence is lost on dev, wrong-identity answers by condition, and E1's anchor accuracy](figures/fig6_identity.svg)
+
 The Stage 8 research report had proposed four candidates conditional on a hypothetical symptom.
 The traces rule out its selection rule anchored on the rank-1 review (that review was the wrong
 product in q-74fe), its packing-loss class and its sufficient-context class. They confirm its
@@ -414,6 +423,8 @@ bracketed inline labels (CC 0.67). Also, the E2 sample of q-966ed90a kept the qu
 sample had dropped. That is consistent with E1's scope error being sampling variation (a post-hoc
 reading).
 
+![Retrieval, answer and grounding metrics for B, E1 and E2 on dev and test](figures/fig2_metric_profile.svg)
+
 **Category-level A on dev** (2 questions per category):
 
 | Category | B | NR | E1 | E2 |
@@ -440,6 +451,8 @@ reading).
 - Among the corrections, Claude's first pass had credited three facts on their "core proposition".
   That leniency was withdrawn, because the rubric forbids tolerance invented after seeing outputs.
 
+![Answer score A by condition on dev and test, with paired differences](figures/fig1_answer_scores.svg)
+
 | | B | NR | **E1 (selected)** | E2 |
 |---|---|---|---|---|
 | **A** | **0.875** | 0.00 | 0.85 | 0.80 |
@@ -462,6 +475,8 @@ reading).
 | B − NR | +0.875 | 20 / 0 / 0 | all | [0.87, 0.89] |
 | E1 − NR | +0.85 | 19 / 1 / 0 | | [0.84, 0.89] |
 
+![Per-question paired differences in A on dev and test](figures/fig3_paired_deltas.svg)
+
 **Category A (B / NR / E1 / E2):**
 
 | Category | B | NR | E1 | E2 |
@@ -471,6 +486,10 @@ reading).
 | Review + metadata | 0.92 | 0.00 | 0.92 | 0.92 |
 | Multi-review | 0.63 | 0.00 | 0.75 | 0.63 |
 | Evidence limits | 1.00 | 0.00 | 0.88 | 1.00 |
+
+![Answer score by category on dev and test](figures/fig4_category_A.svg)
+
+![Abstention behaviour on the test set](figures/fig5_behaviour.svg)
 
 **Reading.**
 - The mechanism signature repeats on unseen data. Coverage rises (+1/17, q-b1fa0d3b), grounding

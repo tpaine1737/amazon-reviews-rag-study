@@ -55,3 +55,6 @@ evaluation/review/
 
 # generated second-review page (results are copied into runs/ on ingest)
 analysis/second_review/
+
+# local preview server config (not part of the project)
+.claude/launch.json
