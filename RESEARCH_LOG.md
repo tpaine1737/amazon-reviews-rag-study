@@ -297,12 +297,172 @@ confirmed.
 Full cards, predictions, falsifiers, regression triggers and baseline hashes:
 [`analysis/stage8_hypotheses_e1_preregistration.md`](analysis/stage8_hypotheses_e1_preregistration.md).
 
-**Literature linked to the weakness:** Conti et al. (EMNLP 2025), Chen et al. (EMNLP 2024), Yun &
-Kim (arXiv 2026), Xiong et al. (2021), Joren et al. (ICLR 2025), Hagström et al. (ACL 2025), Wallat
-et al. (ICTIR 2025) and Liu et al. (TACL 2024). The citations are taken from the Stage 8 report and
+**Literature linked to the weakness:**
+[Conti et al. (EMNLP 2025)](https://aclanthology.org/2025.emnlp-main.1150/),
+[Chen et al. (EMNLP 2024)](https://aclanthology.org/2024.emnlp-main.845/),
+[Yun & Kim (arXiv 2026)](https://arxiv.org/abs/2609.07050), Xiong et al. (2021),
+[Joren et al. (ICLR 2025)](https://arxiv.org/abs/2411.06037),
+[Hagström et al. (ACL 2025)](https://aclanthology.org/2025.acl-long.968/),
+[Wallat et al. (ICTIR 2025)](https://arxiv.org/abs/2412.18004) and
+[Liu et al. (TACL 2024)](https://aclanthology.org/2024.tacl-1.9/). The citations are taken from the Stage 8 report and
 will be checked against the sources before the final report.
 
 **Waiting on:** commit of the pre-registration, then the E1 implementation and run (10 calls).
+
+### Hypotheses (registered before any intervention)
+
+Copied from the "Four hypotheses" section of
+[`analysis/stage8_hypotheses_e1_preregistration.md`](analysis/stage8_hypotheses_e1_preregistration.md),
+whose text has not changed since the pre-registration commit `73b264c`. The copy was added to this
+log after the report so that the log is self-contained. The source table gives each hypothesis a
+primary endpoint; the expected direction below is the one its mechanism implies. Only H2 received
+per-question predictions (E1, next subsection).
+
+**H1 — representation (deferred)**
+- Mechanism: metadata continuation chunks are embedded without the product title, so
+  product-specific queries do not reach them.
+- Observed support: q-719: the gold chunk has no title and is outside the top 10.
+- Expected effect: a gain in paired ΔH@5 (primary endpoint).
+- Test: add the canonical title (≤ 64 BGE tokens) to the **embedding view** of the 2,524 title-less
+  metadata chunks; the displayed text stays the same. Cost: re-embed 2,524 chunks and build a new
+  index view; 10 calls.
+- What would challenge it: 2,524 such chunks exist, but only one dev failure shows this route.
+  Strongest rival: extra tokens or query–title overlap, not identity.
+- Literature: Conti et al., EMNLP 2025 (context outside the chunk); Chen et al., EMNLP 2024
+  (retrieval unit).
+- Why deferred: a single dev case (q-719), and E1 cannot move it because the gold chunk is outside
+  the candidate pool.
+
+**H2 — selection (selected for E1)**
+- Mechanism: exact top-5 selection by distance is product-incoherent. Chunks of near-identical
+  products outrank or displace the asked product's evidence and enter the packet as distractors.
+- Observed support: q-74fe: gold at rank 8 behind two other-product reviews. q-966: an
+  other-product review at rank 5.
+- Expected effect: a gain in paired ΔH@5 and fewer answers with a wrong-identity claim (primary
+  endpoints); the registered overall prediction is ΔH@5 ≥ +1/9, fewer wrong-identity answers than B
+  and mean ΔA ≥ 0.
+- Test: a gold-free product-coherent selector over the same 10 candidates (E1, rule below). Cost:
+  no re-embedding; 10 calls.
+- What would challenge it: 8 of 10 answers ignore the other-product sources in their packets.
+  Strongest rival: different packet length, composition or position, not product coherence. The
+  E1 falsifiers below state which results would count against it.
+- Literature: Yun & Kim 2026, arXiv:2609.07050 (complementary-evidence coverage); Xiong et al. 2021
+  (multi-source dense retrieval).
+- Why selected (user decision): it is the only hypothesis whose traces cover both the retrieval and
+  the generation side of W, and it needs no re-embedding. Its rubric score, 71.25, is also the
+  highest of the four.
+
+**H3 — presentation (deferred)**
+- Mechanism: a review's product is shown only as a `parent_asin` in its header, plus a separate
+  title-only block. The model links reviews to the wrong product.
+- Observed support: q-966 and q-74fe: both misattributed sources carry another `parent_asin` and a
+  different title block.
+- Expected effect: fewer wrong-identity claims (primary endpoint: their count).
+- Test: insert the product title into each review block's displayed header; members and order
+  unchanged. Cost: 10 calls.
+- What would challenge it: 8 answers keep products apart under the same format. Strongest rival:
+  general salience of the header.
+- Literature: Hagström et al., ACL 2025 (context utilisation with real distractors); Joren et al.,
+  ICLR 2025 (context sufficiency vs use).
+- Why deferred: it tests only the generation side, and the same format works in 8 of 10 answers.
+
+**H4 — instruction (deferred)**
+- Mechanism: the prompt never asks the model to check that a source is about the asked product
+  before using it.
+- Observed support: the same two misattributions; RAG-P1 has no identity-check sentence.
+- Expected effect: fewer wrong-identity claims (primary endpoint: their count).
+- Test: one sentence in RAG-P1; same packets. Cost: 10 calls.
+- What would challenge it: the same 8 answers. Strongest rival: prompt length or instruction
+  salience.
+- Literature: Joren et al., ICLR 2025; Wallat et al., ICTIR 2025 (correct citation ≠ faithful use);
+  Liu et al., TACL 2024 (position, as a rival).
+- Why deferred: it tests only the generation side, and the same prompt works in 8 of 10 answers.
+
+**Selection rubric** (Stage 8 report: E/T/X/F/R = 30/25/20/15/10, each scored 0–4, every criterion
+≥ 2). Claude's scores:
+
+| | E | T | X | F | R | Score |
+|---|---|---|---|---|---|---|
+| H1 | 2 | 3 | 3 | 2 | 3 | 63.75 |
+| H2 | 3 | 2 | 3 | 3 | 4 | 71.25 |
+| H3 | 2 | 3 | 2 | 3 | 3 | 62.5 |
+| H4 | 2 | 3 | 3 | 4 | 2 | 68.75 |
+
+H1, H3 and H4 stay in the log and the final discussion.
+
+### Experiment 1 pre-registration (registered before any E1 code or run)
+
+Copied from the "Experiment 1 pre-registration" and "Experiment 2 rule" sections of the same file.
+They were committed in `73b264c` (19:27:21 +03:00); the E1 run started at 19:29:41 +03:00
+(`e1-dev-20261019T162941Z`).
+
+**Variant `E1`** = baseline with selection rule `select-v2-product-coherent` (single factor: the
+top-5 selection rule).
+1. Input: the same 10 candidates, in the same order, from the same frozen index and query.
+2. The anchor product is the `parent_asin` with the most chunks among those 10. Ties go to the
+   product whose best chunk ranks highest.
+3. Fill the 5 slots with anchor-product chunks in rank order. If the anchor has fewer than 5, fill
+   the remaining slots with the other candidates in rank order.
+4. Selected groups keep their original relative rank order.
+
+Unchanged: packing `pack-v1.1` (whole-group drop from the bottom, identity segments, S-labels in
+packet order, a 3,000 evidence-token budget and a 4,096 input budget), prompt RAG-P1,
+gemini-3.5-flash-lite with decoding as in B, 10 candidates, k = 5. The rule uses no gold, category
+or question type. It assumes single-product questions, which holds for every eval-v1 question; a
+comparison question would be harmed, and this is a stated limitation.
+
+**Analysis sets:** all 10 dev questions; the 9 positive-gold questions for H@5 and D. No question
+is added or removed after results.
+
+**Endpoints:**
+- Primary mechanism: paired ΔH@5 over the 9 positive-gold questions.
+- Co-primary identity: the number of RAG answers with a `wrong_identity` extra claim (B: 2 of 10).
+- Secondary: D, C_fact, A (paired d_q, win/tie/loss, every regression ID, leave-one-out range), G,
+  V/CC/CP, FA-corpus, FA-context, UAR, CAR, category A.
+
+**Predictions** (B → E1):
+- **q-74fe36fc:** the anchor is B0050X3FEA (5 of the top 10). `r401548` (rank 8) enters and the two
+  B00CN086P6 reviews leave. H@5 and D go 0 → 1. The wrong-identity claim disappears. C_fact rises if
+  the answer uses F2.
+- **q-966ed90a:** the anchor is B01AIQ7ECC. The other-product review at rank 5 is replaced by
+  `r079763:c01`. H@5 stays 1. The wrong-identity claim disappears, and A goes 0.5 → 1 if nothing
+  else changes.
+- **q-719acc65:** no change in H@5 (the gold chunk is outside the pool). The A loss remains; that
+  failure belongs to H1.
+- **Other questions:** H@5 never drops (1 → 0), and A drops on none of them.
+- **Overall:** ΔH@5 ≥ +1/9, fewer wrong-identity answers than B, and mean ΔA ≥ 0.
+
+**Falsifiers:**
+- The rule selects `r401548` for q-74fe, yet F2 is still missing. Then selection coverage did not
+  carry through to the answer.
+- Other-product chunks leave the packet, yet a wrong-identity claim persists. Then distractor
+  presence does not explain the misattribution.
+- A falls on any question, or H@5 falls on any question.
+
+**Regression triggers** (Stage 8 report §9.2, fixed at registration):
+- mean ΔA < 0 over all 10 dev questions;
+- ΔG < 0 on the commonly scored questions;
+- any new material E or U on a paired question.
+
+Any of these makes the branch `degrades`. If the mechanism endpoint still rises, the branch is also
+tagged `mixed_gain_with_regression`.
+
+**Controls:** the intended diff is the selection function only; first completed response only, with
+no quality retries; judgements use the same rubric, with Claude's first pass from the
+condition-masked view and the user's second review under the same triggers as B.
+
+**Budget:** E1 = 10 generation calls (RAG only; NR is unchanged). The free-tier limit is 15 RPM /
+500 RPD; 30 calls had been used at registration.
+
+**E2 rule, registered with E1:** one E2, chosen from the E1 branch, with its directional prediction
+written before any E2 code or output.
+- If E1 improves: E2 tests the strongest rival, namely whether the gain comes from adding the asked
+  product's evidence or from removing distractors. Plan: keep B's top 5, drop non-anchor chunks,
+  and do not backfill.
+- If E1 is unchanged or degrades: E2 targets the concrete rival path seen in the E1 traces.
+
+E1 and an E2 of this kind are gold-free system variants. If the approach is fixed after E2, they
+enter the final test with B and NR. A gold-using diagnostic would not enter the final test.
 
 ## 2026-10-19 — Experiment 1 (H2, product-coherent selection) on dev
 
@@ -368,6 +528,64 @@ show whether fresh generations introduce new errors. The order of events is kept
 E2 registration, then the E1 second review, then the branch label change, then this decision.
 
 ## 2026-10-19 — Experiment 2 (distractor removal) on dev
+
+**Registration (registered before any E2 code or run).** Copied from the "Experiment 2
+registration" section of
+[`analysis/stage8_hypotheses_e1_preregistration.md`](analysis/stage8_hypotheses_e1_preregistration.md)
+and added to this log after the report. It was written at 16:34Z (19:34 +03:00), after the E1 first
+pass and before the user's second review of E1, and committed in `6f47490` (19:39:39 +03:00); the
+E2 run started at 19:40:27 +03:00 (`e2-dev-20261019T164027Z`). The section has not changed since
+that commit; later results were appended below it.
+
+E1 artefacts seen at registration (SHA-256): `responses.jsonl` `85c82807…`, `contexts.jsonl`
+`6e935d37…`, first-pass `judgments.jsonl` `665deebe…`. E1 branch at that point: **improves**
+(H@5 +1/9, wrong-identity answers 2 → 0, A +0.10 with no losses, no regression trigger).
+
+Strongest rival to H2's account of the gain: removing other-product distractors alone would produce
+the identity gain. Pulling the anchor product's lower-ranked evidence into the packet would then
+add nothing for identity. E1 changed both at once in q-74fe36fc and q-966ed90a.
+
+**Variant `E2`** = B with selection rule `select-v3-distractor-removal` (user decision):
+1. Start from B's selection, the 5 nearest of the same 10 candidates.
+2. Compute the anchor product exactly as in E1.
+3. If at least one of B's 5 belongs to the anchor, drop the chunks of other products and do not
+   backfill, so the packet may hold fewer than 5 groups.
+4. If none of B's 5 belongs to the anchor, the rule does not apply and the selection stays B's
+   (no-op).
+
+The no-op clause exists because without it an anchor error would empty the packet. That would test
+"no evidence", not distractor removal. It was added knowing q-a2096f94 is such a case. Everything
+else is identical to B and E1: packing, prompt, model, decoding and budgets. The variant is
+gold-free and production-applicable, so it enters the final test with B, NR and E1; this status was
+fixed before E2 output.
+
+**Directional predictions** (E2 compared with B and E1):
+
+| Question | Expected E2 packet | Prediction |
+|---|---|---|
+| q-74fe36fc | B's 3 anchor reviews (the 2 other-model reviews dropped, `r401548` not added) | The wrong-identity claim disappears. H@5 stays 0 and F2 stays missing, so A = 0.5 (= B, < E1). |
+| q-966ed90a | B's 4 anchor chunks (`r212866` dropped) | The wrong-identity claim disappears. H@5 = 1, A = 1 (= E1). |
+| q-a2096f94 | No-op (the anchor has no chunk in B's top 5) | Identical to B, reused from cache. A = 1. |
+| q-719acc65 | B's 4 anchor chunks | H@5 = 0, A = 0.5 (unchanged). |
+| q-2bf2857e, q-588c8a6a, q-669d4b41, q-87c81127, q-8c5ddc2d, q-ca3347cc | Anchor chunks only (2–4 groups) | A, H@5 and D unchanged from B; no new E or U. |
+
+Overall: wrong-identity answers 0, mean ΔA (E2 − B) = +0.05, and ΔA (E1 − E2) = +0.5 on q-74fe36fc
+only.
+
+**How to read the result:**
+- **Supports the two-part account:** both misattributions vanish in E2 and q-74fe stays at 0.5.
+  Identity comes from distractor removal; coverage comes from the anchor's added evidence.
+- **Weakens the distractor explanation:** a wrong-identity claim persists in q-966ed90a or
+  q-74fe36fc with no other-product source in the packet.
+- **Cost of smaller context:** A or G drops on a question where only distractors were removed. This
+  is reported as a regression of E2 and is not netted against gains.
+
+**Endpoints:** primary, the count of wrong-identity answers (B 2, E1 0). Secondary: per-question
+paired A, H@5, D, C_fact and G against B and against E1; new E/U; behaviour rates. The same
+regression triggers as E1. Judgements as for E1: rows identical to B are copied, and changed rows
+get a first pass by Claude and a second review by the user.
+
+**Budget:** up to 10 RAG calls; 9 packets are expected to change.
 
 **Implementation (after the commit `6f47490` of the E2 registration):**
 - `select-v3-distractor-removal` uses the shared `anchor_product()`.
@@ -517,4 +735,42 @@ al. (ICLR 2025), Hagström et al. (ACL 2025), Wallat et al. (ICTIR 2025) and Yun
 - The selected approach raises coverage and grounding but not answer quality on unseen questions:
   E1 − B = −0.025.
 - The anchor heuristic is the main failure mode: wrong in 3 of 20 test questions.
+
+## Decision chronology
+
+Built from `git log --format='%h %ad %s' --date=iso` and the run IDs (their UTC start times,
+converted to +03:00 local time), and added after the report. All times are on 2026-10-19.
+
+| Time (+03:00) | Event | Commit | What was known at that moment |
+|---|---|---|---|
+| 08:19:50 | Repository initialised (assessment README, gitignore) | `7c9d3aa` | The task only. |
+| 09:27:31 | Stage 1: stack verified, product-level corpus frozen, embedding pilot | `4a9fda4` | Stack sources and dataset profiling; no evaluation questions. |
+| 10:06:20 | Generator switched to gemini-3.5-flash-lite; Gemini smoke test added | `b64a02e` | AI Studio free-tier limits (20 RPD on Gemini 3.8 Flash); smoke gate 5/5. |
+| 10:21:58 | Stage 2: corpus-v1 frozen with review-level hash sampling | `b4a34f5` | Raw-file schema and the sampling comparison; no evaluation questions. |
+| 11:31:08 | Stage 3–4: dense RAG baseline with evidence packets and parity prompts | `374c5b4` | corpus-v1, index-v1 and 3 technical probes (not evaluation questions). |
+| 12:46:03 | Stage 5: 30 evaluation questions drafted, before blind review | `420e0d5` | Dossiers of the reserved products; no retrieval or model output was used. |
+| 17:16:02 | Stages 6–7: metric spec, scorer, validity suite and gated dev-baseline runner | `9010b3b` | Draft questions; blind review pending; no baseline output. |
+| 17:38:43 | Blind second pass applied; eval-v1 frozen | `e67c7eb` | Blind review (answerability agreement 30/30, 1 revision); no system output on any evaluation question. |
+| 17:40:52 | Dev baseline run `dev-baseline-20261019T144052Z` (20 calls) | — | eval-v1 frozen 2 min 9 s earlier. |
+| 18:07:23 | Stage 7: dev baseline, judgements and second review | `fe7d8b2` | Dev outputs and final dev scores (A: RAG 0.85, NR 0.15); no test retrieval or output. |
+| 19:27:21 | Stage 8: weakness, H1–H4 and E1 pre-registration | `73b264c` | Dev baseline traces and scores only; no intervention code, no E1 output. |
+| 19:29:41 | E1 dev run `e1-dev-20261019T162941Z` | — | E1 predictions committed 2 min 20 s earlier. |
+| 19:34 | E2 registered (16:34Z) | in `6f47490` | E1 first pass (branch "improves"); the user's second review of E1 pending; no E2 code. |
+| 19:39:39 | E1 results and E2 registration committed | `6f47490` | E1 after the user's second review (A paired +0.05, branch `degrades` / `mixed_gain_with_regression`); no E2 output. |
+| 19:40:27 | E2 dev run `e2-dev-20261019T164027Z` | — | E2 predictions committed 48 s earlier. |
+| 19:49 | Final test protocol registered (16:49Z) | in `3080800` | Dev results of B, NR, E1 and E2; no test retrieval or output. |
+| 19:49:44 | E2 results, approach fixed (E1), final test protocol committed | `3080800` | E2 after the user's second review (A 0.90, wrong-identity answers 0); no test retrieval or output. |
+| 19:51:18 | Final test run `final-test-20261019T165118Z` (80 requests) | — | Protocol committed 1 min 34 s earlier. |
+| 20:09:52 | Final test on the 20 held-out questions committed | `59f7a1d` | Test outputs, Claude's first pass and the user's second review of 50 rows. |
+| 20:15:00 | Report | `2ae17b7` | All results; the five main primary sources checked. |
+
+**Order of registrations and runs:**
+- Each pre-registration commit precedes the run it describes: E1 predictions `73b264c` (19:27:21)
+  before the E1 run (19:29:41); E2 registration committed in `6f47490` (19:39:39) before the E2 run
+  (19:40:27); final test protocol `3080800` (19:49:44) before the final test run (19:51:18).
+- eval-v1 was frozen (`e67c7eb`) before the first run on evaluation questions, and the hypotheses
+  were written after the dev baseline was committed (`fe7d8b2`).
+- The code for each run was committed together with its results (E1 runner in `6f47490`, E2 rule
+  in `3080800`, final-test runner in `59f7a1d`). What precedes each run is its registration, not
+  its code.
 
