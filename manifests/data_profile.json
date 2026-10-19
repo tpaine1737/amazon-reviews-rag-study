@@ -1,0 +1,97 @@
+{
+  "reviews_raw_lines": 494121,
+  "reviews_parse_errors": 0,
+  "reviews_empty_text_and_title": 0,
+  "reviews_exact_duplicates": 5131,
+  "reviews_valid_unique": 488990,
+  "review_text_words": {
+    "median": 20.0,
+    "p90": 80,
+    "p99": 238,
+    "max": 3455
+  },
+  "products_with_reviews": 60274,
+  "reviews_per_product": {
+    "median": 2.0,
+    "mean": 8.11,
+    "p90": 14,
+    "p99": 96,
+    "max": 3147,
+    "share_with_1_review": 0.4
+  },
+  "metadata_lines": 60293,
+  "metadata_unique_parents": 60293,
+  "metadata_parents_with_multiple_rows": 0,
+  "review_products_with_metadata": 1.0,
+  "product_level_simulation": {
+    "seed": 42,
+    "products": 3134,
+    "reviews": 25356,
+    "reviews_per_product": {
+      "median": 2.0,
+      "mean": 8.09,
+      "max": 1520
+    },
+    "products_with_1_review": 1242,
+    "products_with_10plus_reviews": 440,
+    "products_with_50plus_reviews": 74,
+    "top10_products_review_share": 0.195,
+    "top10_products": [
+      [
+        "B072NHL9JQ",
+        1520,
+        true
+      ],
+      [
+        "B07G4FNLB5",
+        771,
+        true
+      ],
+      [
+        "B07VX81L84",
+        571,
+        true
+      ],
+      [
+        "B07WNKHYMY",
+        376,
+        true
+      ],
+      [
+        "B0B5RFSJ6Z",
+        351,
+        true
+      ],
+      [
+        "B07RRRKXPS",
+        322,
+        true
+      ],
+      [
+        "B001JJ69RE",
+        275,
+        true
+      ],
+      [
+        "B07XNXKLS5",
+        270,
+        true
+      ],
+      [
+        "B009JQE6RO",
+        250,
+        true
+      ],
+      [
+        "B00KA8VVVO",
+        231,
+        true
+      ]
+    ],
+    "metadata_coverage": 1.0
+  },
+  "review_level_simulation": {
+    "expected_distinct_products": 11818,
+    "mean_reviews_per_product": 2.12
+  }
+}

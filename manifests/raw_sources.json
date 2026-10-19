@@ -1,0 +1,17 @@
+{
+  "retrieved_at": "2026-10-19T06:20:10+00:00",
+  "sources": {
+    "reviews": {
+      "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Health_and_Personal_Care.jsonl.gz",
+      "file": "data/raw/Health_and_Personal_Care.jsonl.gz",
+      "bytes": 69510493,
+      "sha256": "e2aa4fb0231318feb64e75dab905463414f14b7b4f3c547881782c000e36612c"
+    },
+    "metadata": {
+      "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Health_and_Personal_Care.jsonl.gz",
+      "file": "data/raw/meta_Health_and_Personal_Care.jsonl.gz",
+      "bytes": 23317068,
+      "sha256": "8de5122410fc523f842daaf560563ec9fb289aadb0046d31c2549294c6580ba5"
+    }
+  }
+}
