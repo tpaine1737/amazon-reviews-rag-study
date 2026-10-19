@@ -20,7 +20,7 @@ Stage 1 is in progress:
 - [x] Development baselines run (RAG and no-retrieval, 20/20 calls), judged (Claude first pass, user second review on 14 rows) and scored: RAG A 0.85 vs no-retrieval 0.15.
 - [x] Observed weakness (product identity loss), four hypotheses and Experiment 1 pre-registration ([analysis/stage8_hypotheses_e1_preregistration.md](analysis/stage8_hypotheses_e1_preregistration.md)).
 - [x] Experiment 1 (product-coherent selection) and Experiment 2 (distractor removal) on dev; E1 selected; final test protocol registered ([analysis/final_test_protocol.md](analysis/final_test_protocol.md)).
-- [ ] Final test, report.
+- [x] Final test on the 20 held-out questions (B, NR, E1, E2) and the report: [REPORT.md](REPORT.md).
 
 Decisions and their chronology are in [RESEARCH_LOG.md](RESEARCH_LOG.md).
 
@@ -76,6 +76,24 @@ uv run python -m rag_assessment.baseline score    # per-question scores, develop
 uv run python scripts/make_second_review.py       # analysis/second_review/second_review.html for the user's second review
 uv run python -m rag_assessment.baseline review ~/Downloads/second_review_results.json   # apply the second review
 ```
+
+## Experiments and final test
+
+```bash
+uv run python -m rag_assessment.experiments run E1 --execute   # E1 on dev (product-coherent selection); E2 likewise
+uv run python -m rag_assessment.experiments sheets E1          # judgement views; rows identical to B are copied
+uv run python -m rag_assessment.experiments score E1           # paired comparison with B
+uv run python scripts/make_second_review.py E1                 # second-review page for the variant's changed rows
+uv run python -m rag_assessment.baseline review ~/Downloads/second_review_results_E1.json runs/e1_product_coherent_dev/judgments.jsonl
+uv run python -m rag_assessment.final_test run                 # gates + plan (add --execute for the one test run)
+uv run python -m rag_assessment.final_test sheets              # judgement views + template
+uv run python -m rag_assessment.final_test score               # runs/final_test/final_test_summary.json
+uv run python scripts/make_second_review.py final              # second-review page for the final test
+```
+
+Pre-registrations: [analysis/stage8_hypotheses_e1_preregistration.md](analysis/stage8_hypotheses_e1_preregistration.md)
+and [analysis/final_test_protocol.md](analysis/final_test_protocol.md). Results and discussion:
+[REPORT.md](REPORT.md).
 
 Optional diagnostics:
 

@@ -507,3 +507,14 @@ The two E1 losses differ in kind:
 The anchor was wrong in 3 of 20 test questions and 1 of 10 dev questions. That is E1's main risk,
 and it caused E2's loss on q-02782835.
 
+## 2026-10-19 — Report
+
+[REPORT.md](REPORT.md) is written from the saved records. Before writing, the five main primary
+sources were checked against their publisher or arXiv pages: Conti et al. (EMNLP 2025), Joren et
+al. (ICLR 2025), Hagström et al. (ACL 2025), Wallat et al. (ICTIR 2025) and Yun & Kim
+(arXiv:2609.07050). The headline conclusion follows the measurements as they are:
+- Retrieval matters: B − NR = +0.875 on test.
+- The selected approach raises coverage and grounding but not answer quality on unseen questions:
+  E1 − B = −0.025.
+- The anchor heuristic is the main failure mode: wrong in 3 of 20 test questions.
+
