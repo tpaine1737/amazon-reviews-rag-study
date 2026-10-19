@@ -251,11 +251,40 @@ blocks are 1.06–1.19 Gemini tokens per BGE token, so the 1.2 factor is a conse
 (T2, with many numbers and symbols, comes closest). Real prompt usage matches the parts
 (T1: 646 + 777 + question/wrapper ≈ 1,453). No thought tokens were reported at `LOW`.
 
+## Evaluation set (Stage 5)
+
+Input: the GPT 6 Stage 5 report
+([stage5-evaluation-dataset-research-report-tr.md](stage5-evaluation-dataset-research-report-tr.md)).
+Rules: [`evaluation/annotation_guidelines.md`](../evaluation/annotation_guidelines.md) (written before
+drafting). Tooling: `rag_assessment.evalset` (`plan`, `dossier`, `build`, `ingest`).
+
+**Conflict re-decided:** the report uses long source IDs (`review:<stream SHA>:<line>`) in gold; the
+user kept the short IDs (`r000050`, `m-<parent_asin>`), whose locators carry the same information.
+
+**New decisions (user):**
+
+| Area | Decision |
+|---|---|
+| Who annotates | Claude drafts evidence-first from canonical records (quotes machine-verified); the user does the blind second pass (own judgement first, then the draft gold is revealed and the first pass locks) and accepts / revises / rejects. Disclosed as AI draft + human verification. |
+| Set design | The report's design: 30 questions (10 dev / 20 test); metadata 5, single review 5, review+metadata 8, multi-review 6, evidence limits 6 (4 insufficient + 2 partial); ≤6 replacement candidates; product-group SHA-256 split (seed 42, mod 3), one question per product. |
+
+Measured before drafting: the split puts 3,839 products in the dev pool and 7,955 in the test pool;
+every category has hundreds to thousands of source-eligible candidates; almost all products fit the
+≤20 reviews / ≤1,000 words scope limit (≈2 reviews per product in corpus-v1); no long review text
+is shared across products, so groups are single `parent_asin`s.
+
+**Status:** 30 questions drafted from the first reserved candidate of every slot (no pre-screen
+rejections, no replacement candidates used); all automatic checks pass (quotes match spans,
+sources belong to the product, set coverage, answerability invariants, joint/synthesis/single
+source rules, exact 10/20, category and 8/1/1 + 16/1/3 answerability counts, one question per
+product). Awaiting the blind review; v1 is frozen (`evaluation/evaluation_manifest.json`) only when
+all 30 are accepted. Five products were partly unblinded in chat before the review
+([`evaluation/blinding_notes.json`](../evaluation/blinding_notes.json)).
+
 ## Not decided yet
 
-- Who annotates answers and claims (human, assisted, or saved LLM-judge verdicts); the report
-  assumes human annotation and zero model judges.
-- Whether the question split is product-disjoint (optional per the Stage 2 report).
+- Who judges model answers and claims in Stage 6 (the Stage 5 report assumes human judgements and
+  zero model judges).
 - How much source evidence the assessment ZIP carries: the dataset has no explicit redistribution
   licence, so the plan is checksum-verified rebuild + the evidence passages used in saved outputs.
 
@@ -267,6 +296,9 @@ blocks are 1.06–1.19 Gemini tokens per BGE token, so the 1.2 factor is a conse
 - The 50+20 language audit labels were assigned by Claude, not by an independent human annotator.
 - The Stage 3–4 integrated research report (including the RAG-P1 / NR-P1 prompt templates used
   verbatim) was generated with GPT 6 ([stage 3–4](stage3-4-integrated-research-report-tr.md)).
+- The Stage 5 evaluation-dataset report was generated with GPT 6
+  ([stage 5](stage5-evaluation-dataset-research-report-tr.md)). All 30 evaluation questions and their
+  draft gold were written by Claude from the canonical records; the user performs the blind review.
 - The task breakdown was reviewed with Codex.
 - Verification of the report, the data profiling, and the code in this repository were produced
   with Claude Code (Claude Opus 5.5); every decision above was confirmed by the user.

@@ -117,4 +117,26 @@ calibration with 4 `countTokens` calls: 1.06–1.19 Gemini tokens per BGE token 
 **API calls so far:** Gemini generation 11 (5 smoke + 6 technical), Gemini countTokens 4,
 OpenCode 1. All calls from the technical check onward are in `runs/api_ledger.jsonl`.
 
-No evaluation questions, baseline runs, hypotheses or predictions yet.
+## 2026-10-19 — Stage 5: evaluation set drafted
+
+**Input:** Stage 5 evaluation-dataset report (GPT 6,
+[docs/stage5-evaluation-dataset-research-report-tr.md](docs/stage5-evaluation-dataset-research-report-tr.md)).
+Primary sources it relies on and that shaped the design: TREC pooling and Buckley & Voorhees on
+incomplete judgments (known-evidence coverage, unjudged ≠ irrelevant), KILT (fixed snapshot, answer
+vs provenance), ALCE/AIS (correctness vs attribution), SQuAD 2.0 / UAEval4RAG (answerable and
+unanswerable together; partial vs full insufficient), Sufficient Context (corpus answerability vs
+context sufficiency), EACL 2021 test-train overlap (product grouping and duplicate checks).
+
+**Decisions (user):** Claude drafts, user reviews blind; the report's 30-question design; short
+source IDs kept (conflict with the report's long IDs).
+
+**Procedure:** guidelines written first; product split and candidate order computed from SHA-256
+(seed 42) on source properties only; slots filled C → F → D → B → A, dev before test; dossiers of
+all 30 reserved products read; 30 questions drafted with exact quotes, OR-of-AND evidence sets,
+joint-necessity checks (8) and scope audits (6). No retrieval or model output was used.
+
+**Result:** 30/30 drafted from the first reserved candidates; automatic checks pass. Five products
+were partly unblinded in chat before review (`evaluation/blinding_notes.json`). Blind review page:
+`scripts/make_blind_review.py` → `evaluation/review/blind_review.html` (git-ignored).
+
+No baseline runs, hypotheses or predictions yet.

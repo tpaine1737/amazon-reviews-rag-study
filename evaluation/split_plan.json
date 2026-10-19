@@ -1,0 +1,510 @@
+{
+  "seed": "42",
+  "split_namespace": "stage5-product-split-v1",
+  "order_namespace": "stage5-candidate-order-v1",
+  "corpus_fingerprint": "2a0795d2b6dbd996e2636e01a5dee44e06c14910c630eb9b008b820c756aaddd",
+  "pool_sizes": {
+    "dev": 3839,
+    "test": 7955
+  },
+  "slots": [
+    {
+      "slot": "dev-review_plus_metadata-1",
+      "split": "dev",
+      "slot_type": "review_plus_metadata",
+      "primary": "B0C9FZ39BL",
+      "backups": [
+        "B0028M9FO0",
+        "B07DKFH9C9",
+        "B01M1OXLS3",
+        "B000FK71ES",
+        "B01BDTFYWA",
+        "B0B8R42LSM",
+        "B07JMVBS96",
+        "B00OBVRNM2"
+      ]
+    },
+    {
+      "slot": "dev-review_plus_metadata-2",
+      "split": "dev",
+      "slot_type": "review_plus_metadata",
+      "primary": "B01HLGEPKQ",
+      "backups": [
+        "B0028M9FO0",
+        "B07DKFH9C9",
+        "B01M1OXLS3",
+        "B000FK71ES",
+        "B01BDTFYWA",
+        "B0B8R42LSM",
+        "B07JMVBS96",
+        "B00OBVRNM2"
+      ]
+    },
+    {
+      "slot": "dev-evidence_limits:insufficient-1",
+      "split": "dev",
+      "slot_type": "evidence_limits:insufficient",
+      "primary": "B00ISCKA7K",
+      "backups": [
+        "B017WQVDVE",
+        "B00LWY4QOE",
+        "B08HVKYTK8",
+        "B08CKKLXHD",
+        "B00H5US2JY",
+        "B074ZQ1T4B",
+        "B088NZ86BX",
+        "B000F00CYE"
+      ]
+    },
+    {
+      "slot": "dev-evidence_limits:partial-1",
+      "split": "dev",
+      "slot_type": "evidence_limits:partial",
+      "primary": "B08K85VW4M",
+      "backups": [
+        "B08HVKYTK8",
+        "B08CKKLXHD",
+        "B074ZQ1T4B",
+        "B088NZ86BX",
+        "B000F00CYE",
+        "B0B26K23BV",
+        "B0028M9FO0",
+        "B07SSJ9SWL"
+      ]
+    },
+    {
+      "slot": "dev-multi_review_synthesis-1",
+      "split": "dev",
+      "slot_type": "multi_review_synthesis",
+      "primary": "B0050X3FEA",
+      "backups": [
+        "B000F00CYE",
+        "B0028M9FO0",
+        "B07DKFH9C9",
+        "B01M1OXLS3",
+        "B000FK71ES",
+        "B01N6NFZLQ",
+        "B01M04TZTN",
+        "B01DBBHBG0"
+      ]
+    },
+    {
+      "slot": "dev-multi_review_synthesis-2",
+      "split": "dev",
+      "slot_type": "multi_review_synthesis",
+      "primary": "B01AIQ7ECC",
+      "backups": [
+        "B000F00CYE",
+        "B0028M9FO0",
+        "B07DKFH9C9",
+        "B01M1OXLS3",
+        "B000FK71ES",
+        "B01N6NFZLQ",
+        "B01M04TZTN",
+        "B01DBBHBG0"
+      ]
+    },
+    {
+      "slot": "dev-single_review_lookup-1",
+      "split": "dev",
+      "slot_type": "single_review_lookup",
+      "primary": "B07CL3K2DW",
+      "backups": [
+        "B08HVKYTK8",
+        "B08CKKLXHD",
+        "B074ZQ1T4B",
+        "B088NZ86BX",
+        "B000F00CYE",
+        "B0028M9FO0",
+        "B07SSJ9SWL",
+        "B07DKFH9C9"
+      ]
+    },
+    {
+      "slot": "dev-single_review_lookup-2",
+      "split": "dev",
+      "slot_type": "single_review_lookup",
+      "primary": "B08HGHYCJ9",
+      "backups": [
+        "B08HVKYTK8",
+        "B08CKKLXHD",
+        "B074ZQ1T4B",
+        "B088NZ86BX",
+        "B000F00CYE",
+        "B0028M9FO0",
+        "B07SSJ9SWL",
+        "B07DKFH9C9"
+      ]
+    },
+    {
+      "slot": "dev-metadata_lookup-1",
+      "split": "dev",
+      "slot_type": "metadata_lookup",
+      "primary": "B00E4MN9S0",
+      "backups": [
+        "B0B26K23BV",
+        "B0028M9FO0",
+        "B07DKFH9C9",
+        "B00JJTRAQA",
+        "B08NWJ6FQP",
+        "B01M1OXLS3",
+        "B000FK71ES",
+        "B01BDTFYWA"
+      ]
+    },
+    {
+      "slot": "dev-metadata_lookup-2",
+      "split": "dev",
+      "slot_type": "metadata_lookup",
+      "primary": "B00YCJWNAK",
+      "backups": [
+        "B0B26K23BV",
+        "B0028M9FO0",
+        "B07DKFH9C9",
+        "B00JJTRAQA",
+        "B08NWJ6FQP",
+        "B01M1OXLS3",
+        "B000FK71ES",
+        "B01BDTFYWA"
+      ]
+    },
+    {
+      "slot": "test-review_plus_metadata-1",
+      "split": "test",
+      "slot_type": "review_plus_metadata",
+      "primary": "B07JNG7YZW",
+      "backups": [
+        "B01FFZW944",
+        "B008L70GKI",
+        "B00QSMJCY4",
+        "B0BGXTPCPP",
+        "B079W1MPJ2",
+        "B07GBRTKSY",
+        "B00COQTS0G",
+        "B00X8SHHAM"
+      ]
+    },
+    {
+      "slot": "test-review_plus_metadata-2",
+      "split": "test",
+      "slot_type": "review_plus_metadata",
+      "primary": "B0716F8R6Q",
+      "backups": [
+        "B01FFZW944",
+        "B008L70GKI",
+        "B00QSMJCY4",
+        "B0BGXTPCPP",
+        "B079W1MPJ2",
+        "B07GBRTKSY",
+        "B00COQTS0G",
+        "B00X8SHHAM"
+      ]
+    },
+    {
+      "slot": "test-review_plus_metadata-3",
+      "split": "test",
+      "slot_type": "review_plus_metadata",
+      "primary": "B087BSHF5B",
+      "backups": [
+        "B01FFZW944",
+        "B008L70GKI",
+        "B00QSMJCY4",
+        "B0BGXTPCPP",
+        "B079W1MPJ2",
+        "B07GBRTKSY",
+        "B00COQTS0G",
+        "B00X8SHHAM"
+      ]
+    },
+    {
+      "slot": "test-review_plus_metadata-4",
+      "split": "test",
+      "slot_type": "review_plus_metadata",
+      "primary": "B0BJ197XLN",
+      "backups": [
+        "B01FFZW944",
+        "B008L70GKI",
+        "B00QSMJCY4",
+        "B0BGXTPCPP",
+        "B079W1MPJ2",
+        "B07GBRTKSY",
+        "B00COQTS0G",
+        "B00X8SHHAM"
+      ]
+    },
+    {
+      "slot": "test-review_plus_metadata-5",
+      "split": "test",
+      "slot_type": "review_plus_metadata",
+      "primary": "B0BTBDLVF3",
+      "backups": [
+        "B01FFZW944",
+        "B008L70GKI",
+        "B00QSMJCY4",
+        "B0BGXTPCPP",
+        "B079W1MPJ2",
+        "B07GBRTKSY",
+        "B00COQTS0G",
+        "B00X8SHHAM"
+      ]
+    },
+    {
+      "slot": "test-review_plus_metadata-6",
+      "split": "test",
+      "slot_type": "review_plus_metadata",
+      "primary": "B008FC6J7I",
+      "backups": [
+        "B01FFZW944",
+        "B008L70GKI",
+        "B00QSMJCY4",
+        "B0BGXTPCPP",
+        "B079W1MPJ2",
+        "B07GBRTKSY",
+        "B00COQTS0G",
+        "B00X8SHHAM"
+      ]
+    },
+    {
+      "slot": "test-evidence_limits:insufficient-1",
+      "split": "test",
+      "slot_type": "evidence_limits:insufficient",
+      "primary": "B074WQ3D3N",
+      "backups": [
+        "B07BB5MGGR",
+        "B01MU013BP",
+        "B0852PDN2Z",
+        "B08P55HFL3",
+        "B07JN81P84",
+        "B07TB94RF2",
+        "B06XZQHN88",
+        "B082DXBPYW"
+      ]
+    },
+    {
+      "slot": "test-evidence_limits:insufficient-2",
+      "split": "test",
+      "slot_type": "evidence_limits:insufficient",
+      "primary": "B08BC7WFYT",
+      "backups": [
+        "B07BB5MGGR",
+        "B01MU013BP",
+        "B0852PDN2Z",
+        "B08P55HFL3",
+        "B07JN81P84",
+        "B07TB94RF2",
+        "B06XZQHN88",
+        "B082DXBPYW"
+      ]
+    },
+    {
+      "slot": "test-evidence_limits:insufficient-3",
+      "split": "test",
+      "slot_type": "evidence_limits:insufficient",
+      "primary": "B00E3WTWPU",
+      "backups": [
+        "B07BB5MGGR",
+        "B01MU013BP",
+        "B0852PDN2Z",
+        "B08P55HFL3",
+        "B07JN81P84",
+        "B07TB94RF2",
+        "B06XZQHN88",
+        "B082DXBPYW"
+      ]
+    },
+    {
+      "slot": "test-evidence_limits:partial-1",
+      "split": "test",
+      "slot_type": "evidence_limits:partial",
+      "primary": "B018CDSMGU",
+      "backups": [
+        "B0852PDN2Z",
+        "B08P55HFL3",
+        "B07JN81P84",
+        "B06XZQHN88",
+        "B082DXBPYW",
+        "B01JFQZFLI",
+        "B07S5JTQ28",
+        "B00YFG294U"
+      ]
+    },
+    {
+      "slot": "test-multi_review_synthesis-1",
+      "split": "test",
+      "slot_type": "multi_review_synthesis",
+      "primary": "B088FRNCL8",
+      "backups": [
+        "B089LZB46K",
+        "B00QSMJCY4",
+        "B07RTGSF9W",
+        "B079W1MPJ2",
+        "B087WT3SHB",
+        "B07WJXT7TQ",
+        "B01MQM3KB9",
+        "B087CVKF2X"
+      ]
+    },
+    {
+      "slot": "test-multi_review_synthesis-2",
+      "split": "test",
+      "slot_type": "multi_review_synthesis",
+      "primary": "B00NQ2HAKM",
+      "backups": [
+        "B089LZB46K",
+        "B00QSMJCY4",
+        "B07RTGSF9W",
+        "B079W1MPJ2",
+        "B087WT3SHB",
+        "B07WJXT7TQ",
+        "B01MQM3KB9",
+        "B087CVKF2X"
+      ]
+    },
+    {
+      "slot": "test-multi_review_synthesis-3",
+      "split": "test",
+      "slot_type": "multi_review_synthesis",
+      "primary": "B00NK4CH18",
+      "backups": [
+        "B089LZB46K",
+        "B00QSMJCY4",
+        "B07RTGSF9W",
+        "B079W1MPJ2",
+        "B087WT3SHB",
+        "B07WJXT7TQ",
+        "B01MQM3KB9",
+        "B087CVKF2X"
+      ]
+    },
+    {
+      "slot": "test-multi_review_synthesis-4",
+      "split": "test",
+      "slot_type": "multi_review_synthesis",
+      "primary": "B08FX2ZV33",
+      "backups": [
+        "B089LZB46K",
+        "B00QSMJCY4",
+        "B07RTGSF9W",
+        "B079W1MPJ2",
+        "B087WT3SHB",
+        "B07WJXT7TQ",
+        "B01MQM3KB9",
+        "B087CVKF2X"
+      ]
+    },
+    {
+      "slot": "test-single_review_lookup-1",
+      "split": "test",
+      "slot_type": "single_review_lookup",
+      "primary": "B07ZKG8B9Z",
+      "backups": [
+        "B0852PDN2Z",
+        "B08P55HFL3",
+        "B07JN81P84",
+        "B06XZQHN88",
+        "B082DXBPYW",
+        "B01JFQZFLI",
+        "B07S5JTQ28",
+        "B00YFG294U"
+      ]
+    },
+    {
+      "slot": "test-single_review_lookup-2",
+      "split": "test",
+      "slot_type": "single_review_lookup",
+      "primary": "B01NAPEBK7",
+      "backups": [
+        "B0852PDN2Z",
+        "B08P55HFL3",
+        "B07JN81P84",
+        "B06XZQHN88",
+        "B082DXBPYW",
+        "B01JFQZFLI",
+        "B07S5JTQ28",
+        "B00YFG294U"
+      ]
+    },
+    {
+      "slot": "test-single_review_lookup-3",
+      "split": "test",
+      "slot_type": "single_review_lookup",
+      "primary": "B07QG3DF1Z",
+      "backups": [
+        "B0852PDN2Z",
+        "B08P55HFL3",
+        "B07JN81P84",
+        "B06XZQHN88",
+        "B082DXBPYW",
+        "B01JFQZFLI",
+        "B07S5JTQ28",
+        "B00YFG294U"
+      ]
+    },
+    {
+      "slot": "test-metadata_lookup-1",
+      "split": "test",
+      "slot_type": "metadata_lookup",
+      "primary": "B00I28C8W0",
+      "backups": [
+        "B00JKVL2WU",
+        "B003AY24R0",
+        "B08N1N43KL",
+        "B07VMPJVYS",
+        "B01FFZW944",
+        "B076G2P58F",
+        "B008L70GKI",
+        "B078YNCX81"
+      ]
+    },
+    {
+      "slot": "test-metadata_lookup-2",
+      "split": "test",
+      "slot_type": "metadata_lookup",
+      "primary": "B000NP5F5W",
+      "backups": [
+        "B00JKVL2WU",
+        "B003AY24R0",
+        "B08N1N43KL",
+        "B07VMPJVYS",
+        "B01FFZW944",
+        "B076G2P58F",
+        "B008L70GKI",
+        "B078YNCX81"
+      ]
+    },
+    {
+      "slot": "test-metadata_lookup-3",
+      "split": "test",
+      "slot_type": "metadata_lookup",
+      "primary": "B01IAHXMGI",
+      "backups": [
+        "B00JKVL2WU",
+        "B003AY24R0",
+        "B08N1N43KL",
+        "B07VMPJVYS",
+        "B01FFZW944",
+        "B076G2P58F",
+        "B008L70GKI",
+        "B078YNCX81"
+      ]
+    }
+  ],
+  "remaining_capacity": {
+    "dev": {
+      "evidence_limits:insufficient": 3789,
+      "metadata_lookup": 1523,
+      "evidence_limits:partial": 3010,
+      "multi_review_synthesis": 644,
+      "single_review_lookup": 2588,
+      "review_plus_metadata": 1031
+    },
+    "test": {
+      "evidence_limits:insufficient": 7853,
+      "metadata_lookup": 3058,
+      "evidence_limits:partial": 6268,
+      "single_review_lookup": 5426,
+      "review_plus_metadata": 2067,
+      "multi_review_synthesis": 1366
+    }
+  }
+}

@@ -49,3 +49,6 @@ meta_Health_and_Personal_Care*
 
 # Generation cache (duplicates the committed run records)
 runs/cache/
+
+# Blind review page (regenerable; embeds full product dossiers)
+evaluation/review/

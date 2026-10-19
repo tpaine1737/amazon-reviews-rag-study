@@ -1,0 +1,359 @@
+[
+ {"slot": "dev-review_plus_metadata-1", "parent_asin": "B0C9FZ39BL", "category": "review_plus_metadata", "tags": ["numeric"],
+  "question": "For the L'ANGE HAIR Le Clip titanium curling iron, what temperature range does the listing give, and how long did a reviewer say it took to heat up to 300 degrees?",
+  "answerability": "answerable",
+  "expected_answer": "The listing gives an adjustable temperature range of 280-400°F. One reviewer reports that it heats from off to 300 degrees in just under a minute.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The listing gives an adjustable temperature range of 280°F to 400°F.", "acceptable_variants": ["280-400 degrees Fahrenheit"]},
+   {"fact_id": "F2", "text": "A reviewer reports it heats from off to 300 degrees in just under a minute.", "acceptable_variants": ["under a minute to reach 300 degrees"]}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B0C9FZ39BL", "field_path": "details.Product Benefits", "quote": "adjustable temperature (280°-400°F)", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "r078981", "field_path": "text", "quote": "It heats super fast from off to 300 degrees is just under a minute.", "supports_fact_ids": ["F2"]}],
+  "required_evidence_sets": [["E1", "E2"]],
+  "checks": {"joint_necessity": {"metadata_only_missing_fact_ids": ["F2"], "review_only_missing_fact_ids": ["F1"], "rationale": "The listing says only 'fast, even heating' without a time; the two reviews mention choosing/locking a temperature and 300 degrees but never the 280-400°F range."}}},
+
+ {"slot": "dev-review_plus_metadata-2", "parent_asin": "B01HLGEPKQ", "category": "review_plus_metadata", "tags": ["numeric"],
+  "question": "What size is each bar in the Fels-Naptha laundry bar soap 8-pack, and how does one reviewer use a bar as a stain treatment?",
+  "answerability": "answerable",
+  "expected_answer": "Each bar is 5.5 ounces. One reviewer keeps a bar in a cup on top of the dryer to use as a \"stain stick\".",
+  "required_facts": [
+   {"fact_id": "F1", "text": "Each bar is 5.5 ounces.", "acceptable_variants": ["5.5 oz bars"]},
+   {"fact_id": "F2", "text": "A reviewer keeps a bar in a cup on top of the dryer to use as a stain stick.", "acceptable_variants": ["uses a bar kept on the dryer as a stain stick"]}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B01HLGEPKQ", "field_path": "features[4]", "quote": "5.5 ounce bar (Pack of 8)", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "m-B01HLGEPKQ", "field_path": "description[0]", "quote": "5.5 ounce bar. Pack of 8", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E3", "source_id": "r167931", "field_path": "text", "quote": "I also keep a bar in a cup on top of dryer to use as a \"stain stick\".", "supports_fact_ids": ["F2"]}],
+  "required_evidence_sets": [["E1", "E3"], ["E2", "E3"]],
+  "checks": {"joint_necessity": {"metadata_only_missing_fact_ids": ["F2"], "review_only_missing_fact_ids": ["F1"], "rationale": "The listing calls it a stain remover but never describes keeping a bar on the dryer; no review states the bar size."}}},
+
+ {"slot": "dev-evidence_limits:insufficient-1", "parent_asin": "B00ISCKA7K", "category": "evidence_limits", "tags": ["numeric"],
+  "question": "What is the absorbency capacity, in milliliters, of the NorthShore X-Small disposable baby diaper doublers?",
+  "answerability": "insufficient",
+  "expected_answer": "The available information does not state an absorbency capacity for these doublers; it gives size, pack and material details, and the one review only says they are thin pads that work well.",
+  "required_facts": [],
+  "unresolved_requests": [{"request_id": "U1", "text": "Absorbency capacity in milliliters", "expected_handling": "State that the capacity is not established; do not estimate one."}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "r456597", "field_path": "text", "quote": "These are a thin pad that works well.", "supports_fact_ids": [], "role": "scope_context", "relevance_grade": 1}],
+  "required_evidence_sets": [],
+  "checks": {"scope_audit": {"sources": ["m-B00ISCKA7K", "r456597"], "fields_read": ["metadata title", "metadata details (all keys)", "metadata typed snapshot values", "review title", "review text"], "search_terms": ["absorb", "capacity", "ml", "milliliter", "ounce", "oz", "hold", "liquid"], "near_miss": "Product Dimensions give 14.4 Ounces package weight, not absorbency; the review says the pads are thin and work well.", "result": "no_verified_support"}}},
+
+ {"slot": "dev-evidence_limits:partial-1", "parent_asin": "B08K85VW4M", "category": "evidence_limits", "tags": [],
+  "question": "What power source does the AILE car HEPA air purifier use, and how often should its filter be replaced?",
+  "answerability": "partial",
+  "expected_answer": "The listing gives its power source as solar powered. The available information does not say how often the filter should be replaced; the one reviewer only reports being unable to find replacement filters.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The listing gives the power source as solar powered.", "acceptable_variants": ["solar"]}],
+  "unresolved_requests": [{"request_id": "U1", "text": "Recommended filter replacement interval", "expected_handling": "Say the interval is not established; may mention the reviewer could not find replacement filters."}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B08K85VW4M", "field_path": "details.Power Source", "quote": "Solar Powered", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "r249340", "field_path": "text", "quote": "Can’t find them anywhere.", "supports_fact_ids": [], "role": "scope_context", "relevance_grade": 1}],
+  "required_evidence_sets": [["E1"]],
+  "checks": {"scope_audit": {"sources": ["m-B08K85VW4M", "r249340"], "fields_read": ["metadata title", "metadata details (all keys)", "review title", "review text"], "search_terms": ["replace", "replacement", "filter life", "months", "hours", "change", "every"], "near_miss": "details give Filter Type HEPA only; the review says replacement filters cannot be found.", "result": "no_verified_support"}}},
+
+ {"slot": "dev-multi_review_synthesis-1", "parent_asin": "B0050X3FEA", "category": "multi_review_synthesis", "tags": ["conflict"],
+  "question": "How do reviewers describe the effect of the Hitachi HADA CRIE facial moisturizer massager on skin moisture and the face products they apply?",
+  "answerability": "answerable",
+  "expected_answer": "One reviewer says their skin feels very moist after using it. Another says the device dries face products too quickly, so they need to apply more product, and doubts it helps absorption.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "One reviewer says skin feels very moist after use.", "acceptable_variants": []},
+   {"fact_id": "F2", "text": "Another reviewer says the machine head dries face products too quickly, so more product is needed.", "acceptable_variants": ["it dries products faster and they doubt it helps absorption"]}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "r096681", "field_path": "text", "quote": "Skin feels very moist after.", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "r401548", "field_path": "text", "quote": "It seems as if I need to apply more face product because the machine head dries it up too quickly.", "supports_fact_ids": ["F2"]}],
+  "required_evidence_sets": [["E1", "E2"]]},
+
+ {"slot": "dev-multi_review_synthesis-2", "parent_asin": "B01AIQ7ECC", "category": "multi_review_synthesis", "tags": ["conflict"],
+  "question": "What do reviewers say about how soft the Konjac bamboo charcoal face sponges are and whether they exfoliate?",
+  "answerability": "answerable",
+  "expected_answer": "One reviewer says the sponges exfoliate even though they are smooth and leave skin soft and smooth. Another found them much softer than expected, more like a regular sponge, with less friction than they wanted from an exfoliating sponge.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "One reviewer says the sponges exfoliate even though they are smooth.", "acceptable_variants": ["smooth yet exfoliating"]},
+   {"fact_id": "F2", "text": "Another reviewer found them much softer than expected, like a regular sponge with too little friction for exfoliation.", "acceptable_variants": []}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "r079763", "field_path": "text", "quote": "Even though the sponges are smooth they do exfoliate my skin and leave it soft and smooth.", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "r212018", "field_path": "text", "quote": "They are much softer than I expected from an exfoliating sponge.", "supports_fact_ids": ["F2"]},
+   {"evidence_id": "E3", "source_id": "r302960", "field_path": "text", "quote": "Very gentle exfoliating sponge", "supports_fact_ids": [], "role": "supplementary", "relevance_grade": 1}],
+  "required_evidence_sets": [["E1", "E2"]]},
+
+ {"slot": "dev-single_review_lookup-1", "parent_asin": "B07CL3K2DW", "category": "single_review_lookup", "tags": [],
+  "question": "What does the reviewer of the Bysiter glass nail files (2 pieces) say about the case?",
+  "answerability": "answerable",
+  "expected_answer": "The reviewer says the case is beautiful and keeps everything safe.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The reviewer says the case is beautiful and keeps everything safe.", "acceptable_variants": ["a convenient, beautiful case"]}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "r022582", "field_path": "text", "quote": "The case is beautiful and keeps everything safe .", "supports_fact_ids": ["F1"]}],
+  "required_evidence_sets": [["E1"]]},
+
+ {"slot": "dev-single_review_lookup-2", "parent_asin": "B08HGHYCJ9", "category": "single_review_lookup", "tags": [],
+  "question": "What complaint does a reviewer make about the DFA 6 in 1 Face Beauty Device?",
+  "answerability": "answerable",
+  "expected_answer": "The reviewer says it is not chargeable and calls it a total scam and gimmick.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The reviewer says the device is not chargeable.", "acceptable_variants": ["cannot be charged"]},
+   {"fact_id": "F2", "text": "The reviewer calls it a total scam or gimmick.", "acceptable_variants": ["fake"]}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "r389076", "field_path": "text", "quote": "Its not chargable and is a total gimmick.", "supports_fact_ids": ["F1", "F2"]},
+   {"evidence_id": "E2", "source_id": "r389076", "field_path": "text", "quote": "This product is a total scam", "supports_fact_ids": ["F2"]}],
+  "required_evidence_sets": [["E1"]]},
+
+ {"slot": "dev-metadata_lookup-1", "parent_asin": "B00E4MN9S0", "category": "metadata_lookup", "tags": ["numeric"],
+  "question": "What was the listed price of the S.S.S. Tonic Liquid 10 oz two-pack when the listing data was captured?",
+  "answerability": "answerable",
+  "expected_answer": "The listing price at crawl time was $20.71 (a historical listing value, not a current price).",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The listing price at crawl time was $20.71.", "acceptable_variants": ["20.71 USD"]}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B00E4MN9S0", "field_path": "typed.price_usd_at_crawl", "quote": "20.71", "supports_fact_ids": ["F1"]}],
+  "required_evidence_sets": [["E1"]]},
+
+ {"slot": "dev-metadata_lookup-2", "parent_asin": "B00YCJWNAK", "category": "metadata_lookup", "tags": [],
+  "question": "What warranty does the listing state for the Oval Window induction loop receiver itself and for its headphones?",
+  "answerability": "answerable",
+  "expected_answer": "The receiver has a 3-year warranty; the headphones (and batteries) have a 90-day warranty.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The receiver has a 3-year warranty.", "acceptable_variants": ["three years"]},
+   {"fact_id": "F2", "text": "The headphones have a 90-day warranty.", "acceptable_variants": ["90 days (headphones and batteries)"]}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B00YCJWNAK", "field_path": "description[0]", "quote": "Receiver has 3 year warranty.", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "m-B00YCJWNAK", "field_path": "description[0]", "quote": "Headphones and batteries have 90 day warranty.", "supports_fact_ids": ["F2"]}],
+  "required_evidence_sets": [["E1", "E2"]]},
+
+ {"slot": "test-review_plus_metadata-1", "parent_asin": "B07JNG7YZW", "category": "review_plus_metadata", "tags": ["numeric"],
+  "question": "How much caffeine does the listing say each Fury peanut butter chocolate protein bar contains, and did a reviewer feel an energy boost from them?",
+  "answerability": "answerable",
+  "expected_answer": "The listing says each bar has 120 mg of caffeine. One reviewer, who has a high caffeine tolerance, says the bars gave no noticeable boost.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The listing says each bar contains 120 mg of caffeine.", "acceptable_variants": ["120mg"]},
+   {"fact_id": "F2", "text": "A reviewer with a high caffeine tolerance felt no noticeable boost.", "acceptable_variants": ["did not notice any energy boost"]}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B07JNG7YZW", "field_path": "features[1]", "quote": "120 mg of caffeine in just one caffeinated energy bar", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "m-B07JNG7YZW", "field_path": "description[11]", "quote": "120 mg of caffeine sourced from coffee beans", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E3", "source_id": "r266050", "field_path": "text", "quote": "However I have a high caffeine tolerance and these did not give me any noticeable boost whatsoever.", "supports_fact_ids": ["F2"]}],
+  "required_evidence_sets": [["E1", "E3"], ["E2", "E3"]],
+  "checks": {"joint_necessity": {"metadata_only_missing_fact_ids": ["F2"], "review_only_missing_fact_ids": ["F1"], "rationale": "The only review does not give the caffeine amount; the listing cannot say what a reviewer experienced."}}},
+
+ {"slot": "test-review_plus_metadata-2", "parent_asin": "B0716F8R6Q", "category": "review_plus_metadata", "tags": [],
+  "question": "What does the listing for Nutru Omega Zen 3 Vegan say the capsules are coated with, and what side effect does a reviewer report?",
+  "answerability": "answerable",
+  "expected_answer": "The listing says the capsules are coated with vegan plant-derived cellulose. One reviewer reports that their son's stomach got upset while taking them, so they stopped.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The listing says the capsules are coated with vegan plant-derived cellulose.", "acceptable_variants": ["plant cellulose coating"]},
+   {"fact_id": "F2", "text": "A reviewer reports their son's stomach got upset, so they stopped taking them.", "acceptable_variants": ["upset stomach"]}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B0716F8R6Q", "field_path": "description[0]", "quote": "The capsules are coated with vegan plant-derived cellulose", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "r412610", "field_path": "text", "quote": "My son's stomach got upset while taking these so we had to stop.", "supports_fact_ids": ["F2"]}],
+  "required_evidence_sets": [["E1", "E2"]],
+  "forbidden_inferences": ["The product causes stomach upset in general."],
+  "checks": {"joint_necessity": {"metadata_only_missing_fact_ids": ["F2"], "review_only_missing_fact_ids": ["F1"], "rationale": "No review mentions the capsule coating; the listing does not mention side effects."}}},
+
+ {"slot": "test-review_plus_metadata-3", "parent_asin": "B087BSHF5B", "category": "review_plus_metadata", "tags": [],
+  "question": "How often does the listing recommend replacing the Raniaco disposable mask filter inserts, and what did a reviewer say about how they smell?",
+  "answerability": "answerable",
+  "expected_answer": "The listing recommends replacing them every two hours. One reviewer says they smell weird, very old and dusty.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The listing recommends replacing them every two hours.", "acceptable_variants": ["every 2 hours"]},
+   {"fact_id": "F2", "text": "A reviewer says they smell weird, like very old and dusty.", "acceptable_variants": ["old, dusty smell"]}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B087BSHF5B", "field_path": "features[3]", "quote": "Recommended to replace every two hours", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "r049806", "field_path": "text", "quote": "They smell weird like... very old and dusty smell", "supports_fact_ids": ["F2"]}],
+  "required_evidence_sets": [["E1", "E2"]],
+  "checks": {"joint_necessity": {"metadata_only_missing_fact_ids": ["F2"], "review_only_missing_fact_ids": ["F1"], "rationale": "The review does not mention a replacement interval; the listing does not describe a smell."}}},
+
+ {"slot": "test-review_plus_metadata-4", "parent_asin": "B0BJ197XLN", "category": "review_plus_metadata", "tags": ["numeric"],
+  "question": "When does the listing say to take the Pharmafreak Anabolic Freak pre-workout before exercise, and when did a reviewer feel its effects start to taper off?",
+  "answerability": "answerable",
+  "expected_answer": "The listing says to consume it 15-30 minutes before exercise. One reviewer felt the effects begin to taper off at around the one-hour mark.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The listing says to consume it 15 to 30 minutes before exercise.", "acceptable_variants": ["15-30 minutes before working out"]},
+   {"fact_id": "F2", "text": "A reviewer felt the effects taper off at around the hour mark.", "acceptable_variants": ["after about an hour"]}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B0BJ197XLN", "field_path": "description[0]", "quote": "consume 15-30 minutes before exercise", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "r058226", "field_path": "text", "quote": "I did feel like the effects started to taper off at around the hour mark", "supports_fact_ids": ["F2"]}],
+  "required_evidence_sets": [["E1", "E2"]],
+  "checks": {"joint_necessity": {"metadata_only_missing_fact_ids": ["F2"], "review_only_missing_fact_ids": ["F1"], "rationale": "Reviews describe the energy onset and taper but not when to take it; the listing has no user experience of duration."}}},
+
+ {"slot": "test-review_plus_metadata-5", "parent_asin": "B0BTBDLVF3", "category": "review_plus_metadata", "tags": ["numeric", "variant_specific"],
+  "question": "How many bristles does the listing say the VCZONE two-finger dog toothbrush has, and how did a reviewer compare its softness with another kit?",
+  "answerability": "answerable",
+  "expected_answer": "The listing says it has more than 800 soft bristles. One reviewer says they are much softer than the kit they bought from the feed store.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The listing says it has more than 800 soft bristles.", "acceptable_variants": ["800+ bristles"]},
+   {"fact_id": "F2", "text": "A reviewer says they are much softer than a kit bought from the feed store.", "acceptable_variants": []}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B0BTBDLVF3", "field_path": "features[1]", "quote": "more than 800 soft bristles", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "r101498", "field_path": "text", "quote": "I also liked how much softer they are compared to the kit I purchased from the feed store.", "supports_fact_ids": ["F2"]}],
+  "required_evidence_sets": [["E1", "E2"]],
+  "checks": {"joint_necessity": {"metadata_only_missing_fact_ids": ["F2"], "review_only_missing_fact_ids": ["F1"], "rationale": "Reviews call the brushes soft but give no bristle count; the listing makes no comparison with another kit. Both reviews are for child ASIN B0BMX6LJVJ; the bristle count is a parent-listing fact."}}},
+
+ {"slot": "test-review_plus_metadata-6", "parent_asin": "B008FC6J7I", "category": "review_plus_metadata", "tags": ["numeric"],
+  "question": "What container size is AIM BarleyLife Traditional powder listed in, and how does one reviewer say they prepare it?",
+  "answerability": "answerable",
+  "expected_answer": "It is listed as a 6.35 oz (180 g) powder. One reviewer blends it in a NutriBullet, which they say worked great and makes it easy to drink.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "It is listed as 6.35 oz (180 g) of powder.", "acceptable_variants": ["180 grams"]},
+   {"fact_id": "F2", "text": "A reviewer blends it in a NutriBullet, which makes it easy to drink.", "acceptable_variants": []}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B008FC6J7I", "field_path": "description[0]", "quote": "6.35 oz/180g Powder", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "r255939", "field_path": "text", "quote": "tried blending it in my NutriBullet. Worked great and is easy to drink.", "supports_fact_ids": ["F2"]}],
+  "required_evidence_sets": [["E1", "E2"]],
+  "forbidden_inferences": ["The powder relieves arthritis."],
+  "checks": {"joint_necessity": {"metadata_only_missing_fact_ids": ["F2"], "review_only_missing_fact_ids": ["F1"], "rationale": "Neither review states the container size; the listing gives no preparation experience."}}},
+
+ {"slot": "test-evidence_limits:insufficient-1", "parent_asin": "B074WQ3D3N", "category": "evidence_limits", "tags": [],
+  "question": "Does the Glade PlugIns Car New Car Feel refill contain any essential oils?",
+  "answerability": "insufficient",
+  "expected_answer": "The available information does not say whether the refill contains essential oils; it gives the scent, refill volume, scent duration and pack size, and the one review is about leakage in transit.",
+  "required_facts": [],
+  "unresolved_requests": [{"request_id": "U1", "text": "Whether the refill contains essential oils", "expected_handling": "State that ingredients are not established; do not guess."}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B074WQ3D3N", "field_path": "details.Scent Duration", "quote": "60 Days", "supports_fact_ids": [], "role": "scope_context", "relevance_grade": 1}],
+  "required_evidence_sets": [],
+  "checks": {"scope_audit": {"sources": ["m-B074WQ3D3N", "r290019"], "fields_read": ["metadata title", "metadata details (all keys)", "metadata typed snapshot values", "review title", "review text"], "search_terms": ["essential", "oil", "ingredient", "natural", "fragrance", "contain"], "near_miss": "Only scent name, 3.2 mL per refill, 60-day scent duration and power source are listed; the review says the cartridge leaked in transit.", "result": "no_verified_support"}}},
+
+ {"slot": "test-evidence_limits:insufficient-2", "parent_asin": "B08BC7WFYT", "category": "evidence_limits", "tags": [],
+  "question": "Can the BABY FUN 4-pack mesh shower loofahs with extra long back scrubber be machine washed?",
+  "answerability": "insufficient",
+  "expected_answer": "The available information does not give any care or washing instructions for these loofahs; the one review only says the scrubber is not extra long.",
+  "required_facts": [],
+  "unresolved_requests": [{"request_id": "U1", "text": "Whether the loofahs are machine washable", "expected_handling": "State that care instructions are not established."}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "r431442", "field_path": "text", "quote": "But definitely NOT extra long.", "supports_fact_ids": [], "role": "scope_context", "relevance_grade": 0}],
+  "required_evidence_sets": [],
+  "checks": {"scope_audit": {"sources": ["m-B08BC7WFYT", "r431442"], "fields_read": ["metadata title", "metadata details (all keys)", "review title", "review text"], "search_terms": ["wash", "machine", "clean", "care", "dry", "laundry"], "near_miss": "No care fields exist; details give brand, form, piece count and dimensions.", "result": "no_verified_support"}}},
+
+ {"slot": "test-evidence_limits:insufficient-3", "parent_asin": "B00E3WTWPU", "category": "evidence_limits", "tags": [],
+  "question": "Can Napisan Additive Powder be used on wool or silk garments?",
+  "answerability": "insufficient",
+  "expected_answer": "The available information does not say whether Napisan can be used on wool or silk; the listing covers disinfection, stain removal, dosing and soaking, and the one review only says it did not work for the reviewer.",
+  "required_facts": [],
+  "unresolved_requests": [{"request_id": "U1", "text": "Suitability for wool or silk", "expected_handling": "State that fabric suitability is not established; do not infer from general laundry use."}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B00E3WTWPU", "field_path": "features[0]", "quote": "Napisan disinfects, removes stains, and acts already at 30 degrees", "supports_fact_ids": [], "role": "scope_context", "relevance_grade": 1}],
+  "required_evidence_sets": [],
+  "checks": {"scope_audit": {"sources": ["m-B00E3WTWPU", "r351854"], "fields_read": ["metadata title", "metadata features (all)", "metadata description", "metadata details (all keys)", "review title", "review text"], "search_terms": ["wool", "silk", "delicate", "fabric", "colour", "color", "garment", "material"], "near_miss": "The listing gives washing-machine and hand-wash dosing and a 30-degree claim but names no fabric types.", "result": "no_verified_support"}}},
+
+ {"slot": "test-evidence_limits:partial-1", "parent_asin": "B018CDSMGU", "category": "evidence_limits", "tags": ["numeric"],
+  "question": "How many separators come in the Sendida gel toe separator pack, and what shoe or foot sizes do they fit?",
+  "answerability": "partial",
+  "expected_answer": "The pack contains 3 pairs (six separators). The available information does not say what shoe or foot sizes they fit.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The pack contains 3 pairs, i.e. six separators.", "acceptable_variants": ["six", "3 pairs"]}],
+  "unresolved_requests": [{"request_id": "U1", "text": "Shoe or foot sizes they fit", "expected_handling": "State that sizing is not established."}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B018CDSMGU", "field_path": "title", "quote": "Sendida 3 Pairs Gel Toe Separators", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "r013068", "field_path": "text", "quote": "having six to exchange before washing is a bonus", "supports_fact_ids": ["F1"]}],
+  "required_evidence_sets": [["E1"], ["E2"]],
+  "checks": {"scope_audit": {"sources": ["m-B018CDSMGU", "r013068", "r039852", "r417956"], "fields_read": ["metadata title", "metadata details (all keys)", "review titles", "review texts"], "search_terms": ["size", "fit", "shoe", "small", "large", "one size", "women", "men"], "near_miss": "Reviews discuss relief, flimsiness and staying in place, not sizing.", "result": "no_verified_support"}}},
+
+ {"slot": "test-multi_review_synthesis-1", "parent_asin": "B088FRNCL8", "category": "multi_review_synthesis", "tags": ["conflict"],
+  "question": "What do reviewers say about the quality of the Boao 5 mm elastic ear-loop cords with adjustable buckles?",
+  "answerability": "answerable",
+  "expected_answer": "One reviewer says the cords are very nice (though the installation tool was not easy to use). Another says the material feels very cheap and loses its strength after tugging, washing and drying, so it has to be replaced.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "One reviewer says the cords are very nice.", "acceptable_variants": []},
+   {"fact_id": "F2", "text": "Another reviewer says the material feels very cheap and needs replacing after tugging, washing and drying.", "acceptable_variants": ["poor-quality elastic"]}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "r009490", "field_path": "text", "quote": "The cords are very nice", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "r394972", "field_path": "text", "quote": "Material feels very very cheap.", "supports_fact_ids": ["F2"]},
+   {"evidence_id": "E3", "source_id": "r394972", "field_path": "text", "quote": "To much tugging wash and drying and then you have to replace with elastic that has more strength.", "supports_fact_ids": ["F2"]}],
+  "required_evidence_sets": [["E1", "E2", "E3"]]},
+
+ {"slot": "test-multi_review_synthesis-2", "parent_asin": "B00NQ2HAKM", "category": "multi_review_synthesis", "tags": [],
+  "question": "How do reviewers describe the scent of the Alba Botanica Very Emollient Honey Mango bath and shower gel?",
+  "answerability": "answerable",
+  "expected_answer": "One reviewer finds the fruity smell quite pleasant, although their husband does not like it. Another reviewer loves the scent and says it smells wonderful.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "One reviewer finds the fruity smell pleasant, though their husband dislikes it.", "acceptable_variants": []},
+   {"fact_id": "F2", "text": "Another reviewer loves the scent and says it smells wonderful.", "acceptable_variants": []}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "r124612", "field_path": "text", "quote": "My husband doesn't like the \"fruity\" smell, but I think it's quite pleasant.", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "r152530", "field_path": "text", "quote": "I love this scent! It smells wonderful", "supports_fact_ids": ["F2"]}],
+  "required_evidence_sets": [["E1", "E2"]]},
+
+ {"slot": "test-multi_review_synthesis-3", "parent_asin": "B00NK4CH18", "category": "multi_review_synthesis", "tags": [],
+  "question": "What do reviewers say about how the More of Me to Love spring button pant extenders stretch?",
+  "answerability": "answerable",
+  "expected_answer": "One reviewer says the spring allows a nice stretch when needed but closes snugly when not bending. Another says it adds plenty of room but stretches out if pulled too much.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "One reviewer says the spring stretches when needed but closes snugly otherwise.", "acceptable_variants": []},
+   {"fact_id": "F2", "text": "Another reviewer says it adds plenty of room but stretches out if pulled too much.", "acceptable_variants": []}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "r149491", "field_path": "text", "quote": "These also allow a nice stretch when needed but close snugly when not bending for instance.", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "r390487", "field_path": "text", "quote": "Adds plenty of room but if it's pulled to much it stretches out", "supports_fact_ids": ["F2"]}],
+  "required_evidence_sets": [["E1", "E2"]]},
+
+ {"slot": "test-multi_review_synthesis-4", "parent_asin": "B08FX2ZV33", "category": "multi_review_synthesis", "tags": ["conflict"],
+  "question": "What do reviewers say about using the Nepure face mask lanyards with children?",
+  "answerability": "answerable",
+  "expected_answer": "One reviewer says their children can transfer the lanyards to other masks without help. Another would not recommend them for kids because the spring ends unraveled on a few of theirs.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "One reviewer says their children can transfer them to other masks without assistance.", "acceptable_variants": []},
+   {"fact_id": "F2", "text": "Another reviewer would not recommend them for kids because the spring ends unraveled on a few.", "acceptable_variants": []}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "r178760", "field_path": "text", "quote": "My children are able to transfer them to other masks if necessary without assistance.", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "r179052", "field_path": "text", "quote": "I would not recommend these for kids", "supports_fact_ids": ["F2"]},
+   {"evidence_id": "E3", "source_id": "r179052", "field_path": "text", "quote": "The little spring-things at the end of ours have become \"unraveled\" on a few.", "supports_fact_ids": ["F2"]}],
+  "required_evidence_sets": [["E1", "E2", "E3"]]},
+
+ {"slot": "test-single_review_lookup-1", "parent_asin": "B07ZKG8B9Z", "category": "single_review_lookup", "tags": [],
+  "question": "How does a reviewer say the TOULIFLY heated eyelash curler compares with traditional eyelash curlers?",
+  "answerability": "answerable",
+  "expected_answer": "The reviewer says it is much better than the eyelash curlers of old.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The reviewer says it is much better than old-style eyelash curlers.", "acceptable_variants": []}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "r489305", "field_path": "text", "quote": "Much better than using the eyelash curlers of old.", "supports_fact_ids": ["F1"]}],
+  "required_evidence_sets": [["E1"]]},
+
+ {"slot": "test-single_review_lookup-2", "parent_asin": "B01NAPEBK7", "category": "single_review_lookup", "tags": [],
+  "question": "What does a reviewer say about the paddle end of the FeiGu feather paddle?",
+  "answerability": "answerable",
+  "expected_answer": "The reviewer says the paddle end is also great: a nice-sized little paddle with a good, sturdy-sounding smack.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The reviewer calls it a nice-sized little paddle with a good, sturdy-sounding smack.", "acceptable_variants": ["also great"]}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "r431415", "field_path": "text", "quote": "Nice sized little paddle, with a good sturdy sounding snack!", "supports_fact_ids": ["F1"]}],
+  "required_evidence_sets": [["E1"]]},
+
+ {"slot": "test-single_review_lookup-3", "parent_asin": "B07QG3DF1Z", "category": "single_review_lookup", "tags": [],
+  "question": "What caution does a reviewer give about taking down the Finypa mermaid latex balloon set?",
+  "answerability": "answerable",
+  "expected_answer": "The reviewer warns that the glitter-filled balloons can be messy once you let the air out.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The glitter-filled balloons can be messy once the air is let out.", "acceptable_variants": ["confetti balloons make a mess when deflated"]}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "r202559", "field_path": "text", "quote": "the glitter filled ones- once you let the air out, can be messy", "supports_fact_ids": ["F1"]}],
+  "required_evidence_sets": [["E1"]]},
+
+ {"slot": "test-metadata_lookup-1", "parent_asin": "B00I28C8W0", "category": "metadata_lookup", "tags": ["numeric"],
+  "question": "What are the listed item dimensions of the Aroma Intenso coffee hanging car air freshener?",
+  "answerability": "answerable",
+  "expected_answer": "The listing gives item dimensions of 7.5 x 0.25 x 3 inches (L x W x H).",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The item dimensions are 7.5 x 0.25 x 3 inches.", "acceptable_variants": []}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B00I28C8W0", "field_path": "details.Item Dimensions LxWxH", "quote": "7.5 x 0.25 x 3 inches", "supports_fact_ids": ["F1"]},
+   {"evidence_id": "E2", "source_id": "m-B00I28C8W0", "field_path": "details.Product Dimensions", "quote": "7.5 x 0.25 x 3 inches", "supports_fact_ids": ["F1"]}],
+  "required_evidence_sets": [["E1"], ["E2"]]},
+
+ {"slot": "test-metadata_lookup-2", "parent_asin": "B000NP5F5W", "category": "metadata_lookup", "tags": [],
+  "question": "Which safety standard does the listing say the Smith & Wesson Magnum 3G safety glasses with gold mirror lens exceed?",
+  "answerability": "answerable",
+  "expected_answer": "The listing says they exceed ANSI Z87.1+ high velocity standards.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "They exceed ANSI Z87.1+ high velocity standards.", "acceptable_variants": ["ANSI Z87.1+"]}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B000NP5F5W", "field_path": "description[0]", "quote": "Exceeds Ansi Z87.1+ High Velocity Standards.", "supports_fact_ids": ["F1"]}],
+  "required_evidence_sets": [["E1"]]},
+
+ {"slot": "test-metadata_lookup-3", "parent_asin": "B01IAHXMGI", "category": "metadata_lookup", "tags": [],
+  "question": "What sterility rating does the listing give for the BAND-AID Activ-Flex Regular bandages?",
+  "answerability": "answerable",
+  "expected_answer": "The listing gives the sterility rating as sterile.",
+  "required_facts": [
+   {"fact_id": "F1", "text": "The sterility rating is sterile.", "acceptable_variants": []}],
+  "evidence": [
+   {"evidence_id": "E1", "source_id": "m-B01IAHXMGI", "field_path": "details.Sterility Rating", "quote": "Sterile", "supports_fact_ids": ["F1"]}],
+  "required_evidence_sets": [["E1"]]}
+]

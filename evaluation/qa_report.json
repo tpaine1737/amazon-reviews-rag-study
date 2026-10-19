@@ -1,0 +1,62 @@
+{
+  "guideline_version": "eval-guidelines-v1",
+  "stage": "drafted_awaiting_blind_review",
+  "questions": 30,
+  "by_split_category": {
+    "dev": {
+      "metadata_lookup": 2,
+      "evidence_limits": 2,
+      "review_plus_metadata": 2,
+      "multi_review_synthesis": 2,
+      "single_review_lookup": 2
+    },
+    "test": {
+      "single_review_lookup": 3,
+      "review_plus_metadata": 6,
+      "multi_review_synthesis": 4,
+      "evidence_limits": 4,
+      "metadata_lookup": 3
+    }
+  },
+  "by_split_answerability": {
+    "dev": {
+      "answerable": 8,
+      "partial": 1,
+      "insufficient": 1
+    },
+    "test": {
+      "answerable": 16,
+      "partial": 1,
+      "insufficient": 3
+    }
+  },
+  "automatic_checks_passed": true,
+  "errors": [],
+  "extra_candidates_used": 0,
+  "human_review": "pending",
+  "blinding_limitations": {
+    "note": "Before the blind second pass, the drafter (Claude) mentioned parts of the draft gold for these products in chat progress messages to the reviewer. Their second pass is therefore not fully blind; the reviewer is asked to still record an independent judgement.",
+    "partially_unblinded_products": [
+      {
+        "parent_asin": "B074WQ3D3N",
+        "disclosed": "essential-oil question has no support in the corpus (insufficient)"
+      },
+      {
+        "parent_asin": "B00E3WTWPU",
+        "disclosed": "wool/silk question has no support in the corpus (insufficient)"
+      },
+      {
+        "parent_asin": "B018CDSMGU",
+        "disclosed": "partial question: pack count known (3 pairs), sizing unknown"
+      },
+      {
+        "parent_asin": "B000NP5F5W",
+        "disclosed": "answer uses the ANSI standard; the 99.9% UV claim was excluded"
+      },
+      {
+        "parent_asin": "B01NAPEBK7",
+        "disclosed": "product kept although adult; no gold content disclosed"
+      }
+    ]
+  }
+}

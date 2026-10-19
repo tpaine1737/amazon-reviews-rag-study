@@ -1,0 +1,10 @@
+{
+  "note": "Before the blind second pass, the drafter (Claude) mentioned parts of the draft gold for these products in chat progress messages to the reviewer. Their second pass is therefore not fully blind; the reviewer is asked to still record an independent judgement.",
+  "partially_unblinded_products": [
+    {"parent_asin": "B074WQ3D3N", "disclosed": "essential-oil question has no support in the corpus (insufficient)"},
+    {"parent_asin": "B00E3WTWPU", "disclosed": "wool/silk question has no support in the corpus (insufficient)"},
+    {"parent_asin": "B018CDSMGU", "disclosed": "partial question: pack count known (3 pairs), sizing unknown"},
+    {"parent_asin": "B000NP5F5W", "disclosed": "answer uses the ANSI standard; the 99.9% UV claim was excluded"},
+    {"parent_asin": "B01NAPEBK7", "disclosed": "product kept although adult; no gold content disclosed"}
+  ]
+}
