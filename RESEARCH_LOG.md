@@ -267,3 +267,40 @@ A did not change in the second review.
 **Waiting on:** Stage 8 report (GPT 6) → weakness selection and four hypotheses written before any
 intervention.
 
+## 2026-10-19 — Stage 8: observed weakness, four hypotheses, E1 pre-registration
+
+**Input:** Stage 8 report (GPT 6,
+[docs/stage8-hypothesis-research-report-tr.md](docs/stage8-hypothesis-research-report-tr.md)).
+The report had no dev data. Its H1–H4 are conditional on a hypothetical symptom, and its
+"baseline to keep" table lists an outdated stack (noted, not adopted). Its process rules are
+adopted: read-only diagnosis first, hypotheses the traces exclude are dropped, an E/T/X/F/R
+selection rubric, predictions before intervention, and one E2 registered after E1.
+
+**Diagnosis (recorded traces only):** all of RAG's lost A (1.5 points) comes from three questions,
+all about product identity:
+- q-719acc65: the required listing field sits in a title-less metadata chunk outside the top 10.
+- q-74fe36fc: the gold review is at rank 8, displaced by a near-identical product, and the answer
+  attributes that product's review to the asked one.
+- q-966ed90a: an other-product review at rank 5 is attributed to the asked product.
+
+The traces rule out three of the report's candidates: its H1 (rank-1 anchor), its H3 (no packing
+loss: H = D everywhere) and its H4 (no sufficient-packet fact loss). Its H2 precondition is
+confirmed.
+
+**Decisions (user):**
+- Weakness: product identity loss.
+- Hypotheses: H1 representation, H2 selection, H3 presentation, H4 instruction.
+- E1 tests H2 with a gold-free product-coherent selector.
+- q-74fe's ambiguity is recorded as a limitation; labels are unchanged.
+- Time is recorded as wall clock (about 11 h), with AI assistance disclosed.
+
+Full cards, predictions, falsifiers, regression triggers and baseline hashes:
+[`analysis/stage8_hypotheses_e1_preregistration.md`](analysis/stage8_hypotheses_e1_preregistration.md).
+
+**Literature linked to the weakness:** Conti et al. (EMNLP 2025), Chen et al. (EMNLP 2024), Yun &
+Kim (arXiv 2026), Xiong et al. (2021), Joren et al. (ICLR 2025), Hagström et al. (ACL 2025), Wallat
+et al. (ICTIR 2025) and Liu et al. (TACL 2024). The citations are taken from the Stage 8 report and
+will be checked against the sources before the final report.
+
+**Waiting on:** commit of the pre-registration, then the E1 implementation and run (10 calls).
+

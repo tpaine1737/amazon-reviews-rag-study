@@ -18,7 +18,8 @@ Stage 1 is in progress:
 - [x] Metric specification, judgement rubric, deterministic scorer and synthetic validity suite ([evaluation/metric_spec.md](evaluation/metric_spec.md)).
 - [x] Gated development-baseline runner (needs the frozen evaluation set and a passing sanity suite; both gates now pass) with an offline self-test.
 - [x] Development baselines run (RAG and no-retrieval, 20/20 calls), judged (Claude first pass, user second review on 14 rows) and scored: RAG A 0.85 vs no-retrieval 0.15.
-- [ ] Weakness selection, hypotheses, experiments, final test, report.
+- [x] Observed weakness (product identity loss), four hypotheses and Experiment 1 pre-registration ([analysis/stage8_hypotheses_e1_preregistration.md](analysis/stage8_hypotheses_e1_preregistration.md)).
+- [ ] Experiments 1–2, final test, report.
 
 Decisions and their chronology are in [RESEARCH_LOG.md](RESEARCH_LOG.md).
 

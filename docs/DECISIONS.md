@@ -331,6 +331,27 @@ baseline; the project keeps `gemini-3.5-flash-lite` + `generateContent`, short I
   already shown; previously a truncated identity prefix (52 reviews) could hide the rest of the
   title. Found while writing the visibility adapter, before any baseline run.
 
+## Weakness, hypotheses and Experiment 1 (Stage 8)
+
+Input: Stage 8 report (GPT 6, [stage 8](stage8-hypothesis-research-report-tr.md)). The report had
+no dev results. It offers H1–H4 as conditional candidates for a hypothetical symptom, and its rule
+is to diagnose the real traces first and drop the classes they exclude. That diagnosis and the
+pre-registration are in
+[`analysis/stage8_hypotheses_e1_preregistration.md`](../analysis/stage8_hypotheses_e1_preregistration.md).
+
+**Conflict noted:** the report's "baseline to keep" table lists an older stack (gemini-3.8-flash,
+the Interactions API, long source IDs). The real frozen B stays as built.
+
+**Decisions (user):**
+
+| Area | Decision |
+|---|---|
+| Observed weakness | **Product identity is lost across the pipeline.** 3 of 10 dev questions, covering all of RAG's lost A: representation (q-719acc65), selection (q-74fe36fc), attribution to the asked product (q-966ed90a, q-74fe36fc). |
+| Hypotheses | H1 title-less metadata chunks in the embedding view; H2 product-incoherent top-5 selection; H3 weak product identity in review headers; H4 no identity-check instruction. The report's H1 (rank-1 anchor), H3 (packing loss) and H4 (sufficient packet, missing fact) are ruled out by the traces. |
+| Experiment 1 | **H2**: gold-free product-coherent selector over the same 10 candidates. The anchor is the product with the most chunks, ties going to the best rank; its chunks fill the slots first, then the rest in rank order. Everything else is as in B. Primary endpoints: paired ΔH@5 and the count of wrong-identity answers. |
+| q-74fe36fc ambiguity | The question wording also fits a second Hitachi Hada Crie model. Labels unchanged; recorded as a validity limitation. |
+| Time record | Wall clock written honestly: about 11 hours from repository start to Stage 8 registration, with no separate effort ledger and AI assistance throughout. The work continues on the minimum plan (E1, E2, final test, report). |
+
 ## Not decided yet
 
 - How much source evidence the assessment ZIP carries: the dataset has no explicit redistribution
@@ -348,6 +369,7 @@ baseline; the project keeps `gemini-3.5-flash-lite` + `generateContent`, short I
   ([stage 5](stage5-evaluation-dataset-research-report-tr.md)). All 30 evaluation questions and their
   draft gold were written by Claude from the canonical records; the user performed the blind second
   pass, using Codex as an assistant at one point.
+- The Stage 8 report was generated with GPT 6 ([stage 8](stage8-hypothesis-research-report-tr.md)); the trace diagnosis, hypothesis cards and E1 pre-registration were written by Claude from the dev records and decided by the user.
 - The Stage 6–7 report was generated with GPT 6 ([stage 6–7](stage6-7-evaluation-baseline-research-report-tr.md)).
   The metric spec, rubric, scorer, sanity suite and baseline runner were written by Claude; model
   answers will be judged first by Claude and second-reviewed by the user.
