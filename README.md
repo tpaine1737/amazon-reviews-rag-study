@@ -1,6 +1,6 @@
 # Build and Investigate a RAG System — Amazon Health & Personal Care
 
-An AIMultiple assessment. This project builds a dense RAG pipeline over 25,000 Amazon reviews and
+A RAG investigation. This project builds a dense RAG pipeline over 25,000 Amazon reviews and
 11,794 products and compares it with the same model running without retrieval. It finds one
 weakness, that **product identity gets lost across the pipeline**, and tests one pre-registered
 explanation for it in two connected experiments. The selected approach is then evaluated once on

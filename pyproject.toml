@@ -1,7 +1,7 @@
 [project]
 name = "rag-assessment"
 version = "0.1.0"
-description = "AIMultiple assessment: build and investigate a RAG system over Amazon Health & Personal Care reviews"
+description = "Build and investigate a RAG system over Amazon Health & Personal Care reviews"
 readme = "README.md"
 requires-python = "==3.12.*"
 dependencies = [

@@ -801,7 +801,7 @@ write-up and the packaging had gaps. They were closed as follows.
   Scores recomputed from the snapshot are byte-identical to the committed ones.
 - **Figures and results page:** nine deterministic figures (`scripts/make_figures.py`) and
   `results/index.html`.
-- **New private repository** `aimultiple-rag-investigation`, holding the full history.
+- **New repository** `amazon-reviews-rag-study`, holding the full history.
 
 **Clean-environment check** (fresh clone, no data, no key):
 - snapshot scoring byte-identical;
